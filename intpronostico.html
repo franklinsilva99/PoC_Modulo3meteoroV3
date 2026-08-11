@@ -310,37 +310,325 @@
         {value:"air",label:"Ventoso"}
     ];
 
-    var CATALOGO_ESTACIONES = {
-        "LORETO": [
-            {id:"IQUITOS",name:"IQUITOS",lat:-3.7500,lon:-73.2500,alt:126,tipo:"Automática",provincia:"Maynas"},
-            {id:"ANGAMOS",name:"ANGAMOS",lat:-3.7667,lon:-73.4167,alt:128,tipo:"Convencional",provincia:"Maynas"},
-            {id:"NAUTA",name:"NAUTA",lat:-4.4833,lon:-73.5833,alt:111,tipo:"Convencional",provincia:"Loreto"},
-            {id:"REQUENA",name:"REQUENA",lat:-5.0667,lon:-73.8500,alt:106,tipo:"Convencional",provincia:"Requena"},
-            {id:"LAGUNAS",name:"LAGUNAS",lat:-5.2333,lon:-75.6833,alt:149,tipo:"Convencional",provincia:"Alto Amazonas"},
-            {id:"YURIMAGUAS",name:"YURIMAGUAS",lat:-5.9000,lon:-76.0833,alt:184,tipo:"Automática",provincia:"Alto Amazonas"},
-            {id:"CONTAMANA",name:"CONTAMANA",lat:-7.3333,lon:-75.0167,alt:134,tipo:"Convencional",provincia:"Ucayali"},
-            {id:"CABALLOCOCHA",name:"CABALLOCOCHA",lat:-3.9000,lon:-70.5167,alt:74,tipo:"Convencional",provincia:"Mariscal Ramón Castilla"},
-            {id:"TAMSHIYACU",name:"TAMSHIYACU",lat:-4.0000,lon:-73.1667,alt:105,tipo:"Convencional",provincia:"Maynas"}
-        ],
-        "UCAYALI": [
-            {id:"PUCALLPA",name:"PUCALLPA",lat:-8.3833,lon:-74.5500,alt:149,tipo:"Automática",provincia:"Coronel Portillo"},
-            {id:"AGUAYTIA",name:"AGUAYTÍA",lat:-9.0333,lon:-75.5000,alt:300,tipo:"Convencional",provincia:"Padre Abad"},
-            {id:"ATALAYA",name:"ATALAYA",lat:-10.7333,lon:-73.7500,alt:450,tipo:"Convencional",provincia:"Atalaya"},
-            {id:"CURIMANA",name:"CURIMANÁ",lat:-8.4333,lon:-75.1500,alt:200,tipo:"Convencional",provincia:"Padre Abad"}
-        ],
-        "SAN MARTIN": [
-            {id:"TARAPOTO",name:"TARAPOTO",lat:-6.4833,lon:-76.3667,alt:333,tipo:"Automática",provincia:"San Martín"},
-            {id:"MOYOBAMBA",name:"MOYOBAMBA",lat:-6.0333,lon:-76.9667,alt:860,tipo:"Convencional",provincia:"Moyobamba"},
-            {id:"JUANJUI",name:"JUANJUÍ",lat:-7.1667,lon:-76.7167,alt:283,tipo:"Convencional",provincia:"Mariscal Cáceres"},
-            {id:"RIOJA",name:"RIOJA",lat:-6.0500,lon:-77.1500,alt:848,tipo:"Convencional",provincia:"Rioja"},
-            {id:"LAMAS",name:"LAMAS",lat:-6.4167,lon:-76.5167,alt:810,tipo:"Convencional",provincia:"Lamas"}
-        ],
-        "MADRE DE DIOS": [
-            {id:"PUERTO_MALDONADO",name:"PUERTO MALDONADO",lat:-12.6000,lon:-69.1833,alt:186,tipo:"Automática",provincia:"Tambopata"},
-            {id:"IBERIA",name:"IBERIA",lat:-11.3500,lon:-69.5500,alt:250,tipo:"Convencional",provincia:"Tahuamanu"},
-            {id:"INAPARI",name:"IÑAPARI",lat:-10.9500,lon:-69.5833,alt:240,tipo:"Convencional",provincia:"Tahuamanu"}
-        ]
-    };
+var CATALOGO_ESTACIONES = {
+  "SEDE CENTRAL": [
+    {id:"112181",name:"Campo de marte",depto:"Lima",provincia:"Lima",tipo:"A",tipoLabel:"Automática",alt:117,lat:-12.07056,lon:-77.04314},
+    {id:"472AC278",name:"Von Humboldt",depto:"Lima",provincia:"Lima",tipo:"A",tipoLabel:"Automática",alt:247,lat:-12.08221,lon:-76.93944}
+  ],
+  "DZ 01": [
+    {id:"104097",name:"ALTO DE POCLUS",depto:"Piura",provincia:"AYABACA",tipo:"CO",tipoLabel:"Convencional",alt:3080,lat:-4.9169,lon:-79.89047},
+    {id:"105055",name:"HUANCABAMBA",depto:"Piura",provincia:"HUANCABAMBA",tipo:"CP",tipoLabel:"Convencional Principal",alt:1959,lat:-5.24681,lon:-79.45399},
+    {id:"105070",name:"CHULUCANAS",depto:"Piura",provincia:"MORROPON",tipo:"CO - EMA",tipoLabel:"Convencional / EMA",alt:89,lat:-5.10843,lon:-80.16956},
+    {id:"105064",name:"HUARMACA",depto:"PIURA",provincia:"HUANCABAMBA",tipo:"CO - EMA",tipoLabel:"Convencional / EMA",alt:2232,lat:-5.56479,lon:-79.51975},
+    {id:"104090",name:"LA ESPERANZA",depto:"Piura",provincia:"PAITA",tipo:"CO",tipoLabel:"Convencional",alt:7,lat:-4.92114,lon:-81.05969},
+    {id:"105105",name:"CHUSIS",depto:"Piura",provincia:"SECHURA",tipo:"CO",tipoLabel:"Convencional",alt:8,lat:-5.52756,lon:-80.81275},
+    {id:"105100",name:"MIRAFLORES",depto:"Piura",provincia:"PIURA",tipo:"MAP",tipoLabel:"Agrícola Principal (MAP)",alt:34,lat:-5.17528,lon:-80.61654},
+    {id:"105063",name:"SAN MIGUEL",depto:"Piura",provincia:"PIURA",tipo:"MAP",tipoLabel:"Agrícola Principal (MAP)",alt:24,lat:-5.2462,lon:-80.68436},
+    {id:"108007",name:"MALACASI",depto:"Piura",provincia:"MORROPON",tipo:"CO",tipoLabel:"Convencional",alt:153,lat:-5.33977,lon:-79.85794},
+    {id:"104016",name:"LANCONES",depto:"Piura",provincia:"SULLANA",tipo:"CO - EMA",tipoLabel:"Convencional / EMA",alt:136,lat:-4.64288,lon:-80.54717},
+    {id:"103042",name:"CAÑAVERAL",depto:"Tumbes",provincia:"CONTRALMIRANTE VILLAR",tipo:"CO",tipoLabel:"Convencional",alt:133,lat:-3.9391,lon:-80.65058},
+    {id:"103038",name:"PUERTO PIZARRO",depto:"Tumbes",provincia:"TUMBES",tipo:"CO",tipoLabel:"Convencional",alt:6,lat:-3.5038,lon:-80.39504},
+    {id:"103040",name:"PAPAYAL",depto:"Tumbes",provincia:"ZARUMILLA",tipo:"CO",tipoLabel:"Convencional",alt:50,lat:-3.56732,lon:-80.23324}
+  ],
+  "DZ 02": [
+    {id:"106120",name:"Puchaca",depto:"Lambayeque",provincia:"Ferreñafe",tipo:"CO",tipoLabel:"Convencional",alt:336,lat:-6.37361,lon:-79.46951},
+    {id:"105076",name:"Pasabar",depto:"Lambayeque",provincia:"Lambayeque",tipo:"CP",tipoLabel:"Convencional Principal",alt:124,lat:-5.83722,lon:-79.81908},
+    {id:"106047",name:"Jayanca",depto:"Lambayeque",provincia:"Lambayeque",tipo:"CO",tipoLabel:"Convencional",alt:78,lat:-6.33159,lon:-79.76869},
+    {id:"106108",name:"Lambayeque",depto:"Lambayeque",provincia:"Lambayeque",tipo:"CP",tipoLabel:"Convencional Principal",alt:18,lat:-6.73438,lon:-79.90894},
+    {id:"106046",name:"Reque",depto:"Lambayeque",provincia:"Chiclayo",tipo:"CO",tipoLabel:"Convencional",alt:13,lat:-6.88613,lon:-79.8355},
+    {id:"106042",name:"Cayaltí",depto:"Lambayeque",provincia:"Chiclayo",tipo:"CO",tipoLabel:"Convencional",alt:90,lat:-6.8808,lon:-79.547},
+    {id:"106049",name:"Tinajones",depto:"Lambayeque",provincia:"Chiclayo",tipo:"CO",tipoLabel:"Convencional",alt:182,lat:-6.65493,lon:-79.4279},
+    {id:"106109",name:"Oyotún",depto:"Lambayeque",provincia:"Chiclayo",tipo:"CO",tipoLabel:"Convencional",alt:187,lat:-6.86394,lon:-79.32062},
+    {id:"105107",name:"Namballe",depto:"Cajamarca",provincia:"San Ignacio",tipo:"CO",tipoLabel:"Convencional",alt:722,lat:-4.99953,lon:-79.08862},
+    {id:"105058",name:"San Ignacio",depto:"Cajamarca",provincia:"San Ignacio",tipo:"CO",tipoLabel:"Convencional",alt:1243,lat:-5.14708,lon:-78.99512},
+    {id:"105074",name:"Chirinos",depto:"Cajamarca",provincia:"San Ignacio",tipo:"CO",tipoLabel:"Convencional",alt:1772,lat:-5.3085,lon:-78.89759},
+    {id:"105067",name:"Jaén",depto:"Cajamarca",provincia:"Jaén",tipo:"CP",tipoLabel:"Convencional Principal",alt:618,lat:-5.67664,lon:-78.77416},
+    {id:"105053",name:"Sallique",depto:"Cajamarca",provincia:"Jaén",tipo:"CO",tipoLabel:"Convencional",alt:1804,lat:-5.65886,lon:-79.31264},
+    {id:"106057",name:"Cutervo",depto:"Cajamarca",provincia:"Cutervo",tipo:"CO",tipoLabel:"Convencional",alt:2668,lat:-6.37964,lon:-78.80512},
+    {id:"106034",name:"Chota",depto:"Cajamarca",provincia:"Chota",tipo:"CO",tipoLabel:"Convencional",alt:2468,lat:-6.54713,lon:-78.64863},
+    {id:"106054",name:"Huambos",depto:"Cajamarca",provincia:"Chota",tipo:"CP",tipoLabel:"Convencional Principal",alt:2258,lat:-6.45368,lon:-78.96315},
+    {id:"106058",name:"Cochabamba",depto:"Cajamarca",provincia:"Chota",tipo:"CO",tipoLabel:"Convencional",alt:1653,lat:-6.46009,lon:-78.8886},
+    {id:"106053",name:"Llama",depto:"Cajamarca",provincia:"Chota",tipo:"CO",tipoLabel:"Convencional",alt:2096,lat:-6.51443,lon:-79.12262},
+    {id:"106022",name:"Chancay Baños",depto:"Cajamarca",provincia:"Santa Cruz",tipo:"CO",tipoLabel:"Convencional",alt:1638,lat:-6.575,lon:-78.86722},
+    {id:"106056",name:"Santa Cruz",depto:"Cajamarca",provincia:"Santa Cruz",tipo:"CO",tipoLabel:"Convencional",alt:2002,lat:-6.61657,lon:-78.94761},
+    {id:"100015",name:"Bambamarca",depto:"Cajamarca",provincia:"Hualgayoc",tipo:"CP",tipoLabel:"Convencional Principal",alt:2495,lat:-6.67655,lon:-78.51834},
+    {id:"104060",name:"Santa María de Nieva",depto:"Amazonas",provincia:"Condorcanqui",tipo:"CO",tipoLabel:"Convencional",alt:225,lat:-4.83039,lon:-77.93928},
+    {id:"105104",name:"Chiriaco",depto:"Amazonas",provincia:"Bagua",tipo:"CO",tipoLabel:"Convencional",alt:323,lat:-5.16144,lon:-78.28806},
+    {id:"105075",name:"Aramango",depto:"Amazonas",provincia:"Bagua",tipo:"CO",tipoLabel:"Convencional",alt:508,lat:-5.41994,lon:-78.43553},
+    {id:"105068",name:"Bagua Chica",depto:"Amazonas",provincia:"Utcubamba",tipo:"CO",tipoLabel:"Convencional",alt:397,lat:-5.66148,lon:-78.53396},
+    {id:"106121",name:"El Palto",depto:"Amazonas",provincia:"Utcubamba",tipo:"CO",tipoLabel:"Convencional",alt:1173,lat:-5.8927,lon:-78.2339},
+    {id:"105079",name:"Jazán",depto:"Amazonas",provincia:"Bongará",tipo:"CO",tipoLabel:"Convencional",alt:1354,lat:-5.94485,lon:-77.97569},
+    {id:"106011",name:"Chachapoyas",depto:"Amazonas",provincia:"Chachapoyas",tipo:"CO",tipoLabel:"Convencional",alt:2442,lat:-6.2083,lon:-77.86712}
+  ],
+  "DZ 03": [
+    {id:"472D30C8",name:"Casagrande",depto:"La Libertad",provincia:"Ascope",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:142,lat:-7.75030833333333,lon:-79.1886944444445},
+    {id:"108068",name:"Trujillo",depto:"La Libertad",provincia:"Trujillo",tipo:"CO",tipoLabel:"Convencional",alt:44,lat:-8.11203,lon:-78.9851},
+    {id:"472EA2A4",name:"Cascas",depto:"La Libertad",provincia:"Gran Chimú",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:1240,lat:-7.47986944,lon:-78.8236694},
+    {id:"472D8346",name:"Callancas",depto:"La Libertad",provincia:"Otuzco",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:1501,lat:-7.76747,lon:-78.47727},
+    {id:"108001",name:"Salpo",depto:"La Libertad",provincia:"Otuzco",tipo:"CO",tipoLabel:"Convencional",alt:3418,lat:-8.00527778,lon:-78.6072222},
+    {id:"107131",name:"La Fortuna",depto:"La Libertad",provincia:"Otuzco",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:3326,lat:-7.670425,lon:-78.4024166666666},
+    {id:"108043",name:"Julcán",depto:"La Libertad",provincia:"Julcán",tipo:"CO",tipoLabel:"Convencional",alt:3397,lat:-8.04229,lon:-78.48607},
+    {id:"4727319A",name:"Quiruvilca",depto:"La Libertad",provincia:"Santiago de Chuco",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:4047,lat:-8.00422,lon:-78.30791},
+    {id:"107009",name:"Huamachuco",depto:"La Libertad",provincia:"Sánchez Carrión",tipo:"CO",tipoLabel:"Convencional",alt:3186,lat:-7.81916,lon:-78.04013},
+    {id:"107130",name:"Ticapampa",depto:"La Libertad",provincia:"Sánchez Carrión",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:2819,lat:-7.91640833333333,lon:-77.9014805555555},
+    {id:"108046",name:"Mollepata",depto:"La Libertad",provincia:"Santiago de Chuco",tipo:"CO",tipoLabel:"Convencional",alt:2708,lat:-8.19137,lon:-77.95397},
+    {id:"108045",name:"Cachicadán",depto:"La Libertad",provincia:"Santiago de Chuco",tipo:"CO",tipoLabel:"Convencional",alt:2892,lat:-8.09166667,lon:-78.1494444},
+    {id:"107028",name:"Augusto Weberbauer",depto:"Cajamarca",provincia:"Cajamarca",tipo:"MAP",tipoLabel:"Agrícola Principal (MAP)",alt:2673,lat:-7.1675,lon:-78.49309},
+    {id:"107008",name:"Cajabamba",depto:"Cajamarca",provincia:"Cajabamba",tipo:"CO",tipoLabel:"Convencional",alt:2625,lat:-7.62166,lon:-78.05131},
+    {id:"107006",name:"San Marcos",depto:"Cajamarca",provincia:"San Marcos",tipo:"CO",tipoLabel:"Convencional",alt:2287,lat:-7.32249,lon:-78.1727},
+    {id:"106038",name:"San Miguel",depto:"Cajamarca",provincia:"San Miguel",tipo:"CO",tipoLabel:"Convencional",alt:2666,lat:-6.99684,lon:-78.85308},
+    {id:"106010",name:"Celendín",depto:"Cajamarca",provincia:"Celendín",tipo:"CO",tipoLabel:"Convencional",alt:2602,lat:-6.85292,lon:-78.14485},
+    {id:"107052",name:"Contumazá",depto:"Cajamarca",provincia:"Contumazá",tipo:"CO",tipoLabel:"Convencional",alt:2542,lat:-7.36521,lon:-78.82273},
+    {id:"107036",name:"San Pablo",depto:"Cajamarca",provincia:"San Pablo",tipo:"CO",tipoLabel:"Convencional",alt:2325,lat:-7.11775,lon:-78.83083},
+    {id:"107002",name:"Granja Porcón",depto:"Cajamarca",provincia:"Cajamarca",tipo:"CO",tipoLabel:"Convencional",alt:3149,lat:-7.13753,lon:-78.6334},
+    {id:"106039",name:"Quilcate",depto:"Cajamarca",provincia:"San Miguel",tipo:"CO",tipoLabel:"Convencional",alt:3076,lat:-6.82275,lon:-78.744},
+    {id:"107005",name:"San Juan",depto:"Cajamarca",provincia:"Cajamarca",tipo:"CO",tipoLabel:"Convencional",alt:2253,lat:-7.29756,lon:-78.49106},
+    {id:"107057",name:"San Benito",depto:"Cajamarca",provincia:"Contumazá",tipo:"CO",tipoLabel:"Convencional",alt:1317,lat:-7.42819,lon:-78.92673},
+    {id:"107093",name:"La Encañada",depto:"Cajamarca",provincia:"Cajamarca",tipo:"CO",tipoLabel:"Convencional",alt:2980,lat:-7.12333333,lon:-78.33305556}
+  ],
+  "DZ 04": [
+    {id:"110016",name:"HUARMEY",depto:"Áncash",provincia:"HUARMEY",tipo:"CO",tipoLabel:"Convencional",alt:8,lat:-10.06812,lon:-78.16232},
+    {id:"109017",name:"RECUAY",depto:"Áncash",provincia:"RECUAY",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:3431,lat:-9.72919,lon:-77.45365},
+    {id:"109018",name:"YUNGAY",depto:"Áncash",provincia:"YUNGAY",tipo:"CO",tipoLabel:"Convencional",alt:2466,lat:-9.14189,lon:-77.74998},
+    {id:"108047",name:"SIHUAS",depto:"Áncash",provincia:"SIHUAS",tipo:"CO",tipoLabel:"Convencional",alt:39,lat:-8.5667,lon:-77.65},
+    {id:"108017",name:"POMABAMBA",depto:"Áncash",provincia:"POMABAMBA",tipo:"CO",tipoLabel:"Convencional",alt:2985,lat:-8.8217,lon:-77.4573},
+    {id:"109019",name:"CHAVIN",depto:"Áncash",provincia:"CHAVIN DE HUANTAR",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:3140,lat:-9.58598,lon:-77.17526},
+    {id:"111022",name:"HUAYAN",depto:"Lima",provincia:"HUARAL",tipo:"CO",tipoLabel:"Convencional",alt:346,lat:-11.45281,lon:-77.122},
+    {id:"111163",name:"UNJF SANCHEZ CARRION",depto:"Lima",provincia:"HUACHO",tipo:"CO",tipoLabel:"Convencional",alt:45,lat:-11.12386,lon:-77.60603},
+    {id:"113140",name:"SOCSI CAÑETE",depto:"Lima",provincia:"CAÑETE",tipo:"CO",tipoLabel:"Convencional",alt:302,lat:-13.03051,lon:-76.20027},
+    {id:"47278214",name:"CHOSICA",depto:"Lima",provincia:"LIMA",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:867,lat:-11.92986,lon:-76.68964},
+    {id:"111023",name:"ÑAÑA",depto:"Lima",provincia:"LIMA",tipo:"CO",tipoLabel:"Convencional",alt:543,lat:-11.98744,lon:-76.84194},
+    {id:"111027",name:"MATUCANA",depto:"Lima",provincia:"HUAROCHIRÍ",tipo:"CO",tipoLabel:"Convencional",alt:2417,lat:-11.83913,lon:-76.37792},
+    {id:"472D73C2",name:"CASAPALCA",depto:"Lima",provincia:"HUAROCHIRÍ",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:4294,lat:-11.638,lon:-76.23325},
+    {id:"111026",name:"CANTA",depto:"Lima",provincia:"CANTA",tipo:"CO",tipoLabel:"Convencional",alt:2818,lat:-11.47121,lon:-76.62569},
+    {id:"112055",name:"HUAROCHIRÍ",depto:"Lima",provincia:"HUAROCHIRÍ",tipo:"CO",tipoLabel:"Convencional",alt:3120,lat:-12.13885556,lon:-76.23929444},
+    {id:"112057",name:"YAUYOS",depto:"Lima",provincia:"YAUYOS",tipo:"CO",tipoLabel:"Convencional",alt:2285,lat:-12.49173,lon:-75.91039}
+  ],
+  "DZ 05": [
+    {id:"156113",name:"San Juan de Yanac",depto:"ICA",provincia:"CHINCHA",tipo:"CO",tipoLabel:"Convencional",alt:2550,lat:-13.21058,lon:-75.78697},
+    {id:"857",name:"San Pedro de Huacarpana",depto:"ICA",provincia:"CHINCHA",tipo:"CO",tipoLabel:"Convencional",alt:3794,lat:-13.0479,lon:-75.6464},
+    {id:"639",name:"Huancano",depto:"ICA",provincia:"PISCO",tipo:"CO",tipoLabel:"Convencional",alt:1005,lat:-13.60118,lon:-75.62102},
+    {id:"700",name:"San Camilo",depto:"ICA",provincia:"ICA",tipo:"CO",tipoLabel:"Convencional",alt:407,lat:-14.07331,lon:-75.71101},
+    {id:"794",name:"Tacama",depto:"ICA",provincia:"ICA",tipo:"CO",tipoLabel:"Convencional",alt:429,lat:-13.99978,lon:-75.72052},
+    {id:"640",name:"Huamani",depto:"ICA",provincia:"ICA",tipo:"CO",tipoLabel:"Convencional",alt:794,lat:-13.843,lon:-75.60704},
+    {id:"157102",name:"Pampa Blanca",depto:"ICA",provincia:"PALPA",tipo:"CO",tipoLabel:"Convencional",alt:1020,lat:-14.23731,lon:-75.10407},
+    {id:"698",name:"Rio Grande",depto:"ICA",provincia:"PALPA",tipo:"CO",tipoLabel:"Convencional",alt:325,lat:-14.52648,lon:-75.21306},
+    {id:"727",name:"Copara",depto:"ICA",provincia:"NAZCA",tipo:"CO",tipoLabel:"Convencional",alt:587,lat:-14.97501,lon:-74.89082},
+    {id:"156123",name:"Santiago de Chocorvos",depto:"HUANCAVELICA",provincia:"HUAYTARA",tipo:"CO",tipoLabel:"Convencional",alt:2600,lat:-13.83308,lon:-75.25083},
+    {id:"156122",name:"Tambo",depto:"HUANCAVELICA",provincia:"HUAYTARA",tipo:"CO",tipoLabel:"Convencional",alt:3145,lat:-13.69163,lon:-75.27418},
+    {id:"156130",name:"Choclococha",depto:"HUANCAVELICA",provincia:"CASTROVIRREYNA",tipo:"CO",tipoLabel:"Convencional",alt:4547,lat:-13.15876,lon:-75.07143},
+    {id:"156114",name:"San Juan de Castrovirreyna",depto:"HUANCAVELICA",provincia:"CASTROVIRREYNA",tipo:"CO",tipoLabel:"Convencional",alt:1856,lat:-13.21198,lon:-75.62758},
+    {id:"151602",name:"Huac-huas",depto:"AYACUCHO",provincia:"LUCANAS",tipo:"CO",tipoLabel:"Convencional",alt:3180,lat:-14.1324,lon:-74.941},
+    {id:"736",name:"Puquio",depto:"AYACUCHO",provincia:"LUCANAS",tipo:"CO",tipoLabel:"Convencional",alt:3176,lat:-14.69928,lon:-74.1316},
+    {id:"743",name:"Coracora",depto:"AYACUCHO",provincia:"PARINACOCHAS",tipo:"CO",tipoLabel:"Convencional",alt:3149,lat:-15.01194,lon:-73.77945},
+    {id:"792",name:"Paucaray",depto:"AYACUCHO",provincia:"SUCRE",tipo:"CO",tipoLabel:"Convencional",alt:3232,lat:-14.0439,lon:-73.6386},
+    {id:"745",name:"Pauza",depto:"AYACUCHO",provincia:"PAUCAR DEL SARA SARA ",tipo:"CO",tipoLabel:"Convencional",alt:2489,lat:-15.2753,lon:-73.3411},
+    {id:"157200",name:"Llauta",depto:"AYACUCHO",provincia:"LUCANAS",tipo:"PLU",tipoLabel:"Pluviométrica",alt:2569,lat:-14.24658,lon:-74.92548},
+    {id:"157223",name:"Lampa",depto:"AYACUCHO",provincia:"PAUCAR DEL SARA SARA ",tipo:"PLU",tipoLabel:"Pluviométrica",alt:2797,lat:-15.18468,lon:-73.347863},
+    {id:"156218",name:"Huancasancos",depto:"AYACUCHO",provincia:"HUANCASANCOS",tipo:"CO",tipoLabel:"Convencional",alt:3440,lat:-13.91694,lon:-74.33361},
+    {id:"156212",name:"Chilcayoc",depto:"AYACUCHO",provincia:"SUCRE",tipo:"CO",tipoLabel:"Convencional",alt:3395,lat:-13.883,lon:-73.7268}
+  ],
+  "DZ 06": [
+    {id:"116006",name:"PAMPA DE MAJES",depto:"AREQUIPA",provincia:"CAYLLOMA",tipo:"C-MAP",tipoLabel:"Convencional / MAP",alt:1498,lat:-16.335653,lon:-72.152655},
+    {id:"4729E39A",name:"EMA PAMPA DE MAJES",depto:"AREQUIPA",provincia:"CAYLLOMA",tipo:"A",tipoLabel:"Automática",alt:1503,lat:-16.335653,lon:-72.152655},
+    {id:"116017",name:"LA PAMPILLA",depto:"AREQUIPA",provincia:"AREQUIPA",tipo:"C-MAP",tipoLabel:"Convencional / MAP",alt:2326,lat:-16.413794,lon:-71.53453},
+    {id:"116065",name:"EMA LA PAMPILLA",depto:"AREQUIPA",provincia:"AREQUIPA",tipo:"A",tipoLabel:"Automática",alt:2326,lat:-16.413794,lon:-71.53453},
+    {id:"4723D752",name:"CHIVAY",depto:"AREQUIPA",provincia:"CAYLLOMA",tipo:"C-CO",tipoLabel:"Convencional",alt:3644,lat:-15.64163,lon:-71.60169},
+    {id:"115025",name:"EMA CHIVAY",depto:"AREQUIPA",provincia:"CAYLLOMA",tipo:"A",tipoLabel:"Automática",alt:3644,lat:-15.64163,lon:-71.60169},
+    {id:"115029",name:"IMATA",depto:"AREQUIPA",provincia:"CAYLLOMA",tipo:"C-CO",tipoLabel:"Convencional",alt:4475,lat:-15.84266,lon:-71.09062},
+    {id:"47E3834A",name:"EMA IMATA",depto:"AREQUIPA",provincia:"CAYLLOMA",tipo:"A",tipoLabel:"Automática",alt:4475,lat:-15.84266,lon:-71.09062},
+    {id:"114119",name:"EMA VISCA VISCA",depto:"AREQUIPA",provincia:"CONDESUYOS",tipo:"A",tipoLabel:"Automática",alt:4247,lat:-14.7228,lon:-71.9787},
+    {id:"47280292",name:"EMA COTAHUASI",depto:"AREQUIPA",provincia:"LA UNION",tipo:"A",tipoLabel:"Automática",alt:2683,lat:-15.21134,lon:-72.89331}
+  ],
+  "DZ 07": [
+    {id:"47E2C2BA",name:"CANDARAVE",depto:"TACNA",provincia:"CANDARAVE",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:3410,lat:-17.2680177,lon:-70.25408969},
+    {id:"47E2B42A",name:"BOCATOMA EL AYRO",depto:"TACNA",provincia:"TACNA",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:4260,lat:-17.5801877,lon:-69.62673382},
+    {id:"47E292C6",name:"CHUAPALCA",depto:"TACNA",provincia:"TARATA",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:4250,lat:-17.3088235,lon:-69.6617902},
+    {id:"100059",name:"ICHUÑA",depto:"MOQUEGUA",provincia:"ICHUÑA",tipo:"CO",tipoLabel:"Convencional",alt:3778,lat:-70.5427,lon:-16.14109},
+    {id:"116021",name:"PUQUINA",depto:"MOQUEGUA",provincia:"PUQUINA",tipo:"CO",tipoLabel:"Convencional",alt:3109,lat:-16.62978,lon:-71.18476},
+    {id:"116025",name:"CARUMAS",depto:"MOQUEGUA",provincia:"CARUMAS",tipo:"CO",tipoLabel:"Convencional",alt:3055,lat:-16.811451,lon:-70.695433},
+    {id:"100142",name:"UBINAS",depto:"MOQUEGUA",provincia:"UBINAS",tipo:"CO",tipoLabel:"Convencional",alt:3381,lat:-70.8541,lon:-16.3888},
+    {id:"000846",name:"PUNTA COLES",depto:"MOQUEGUA",provincia:"ILO",tipo:"CO",tipoLabel:"Convencional",alt:25,lat:-17.69861111,lon:-71.37330556},
+    {id:"4723F1BE",name:"MOQUEGUA",depto:"MOQUEGUA",provincia:"MOQUEGUA",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:1446,lat:-17.17875,lon:-70.93269444},
+    {id:"858",name:"ITE",depto:"TACNA",provincia:"JORGE BASADRE",tipo:"CO",tipoLabel:"Convencional",alt:166,lat:-17.86008333,lon:-70.95169444},
+    {id:"000899",name:"LA YARADA",depto:"TACNA",provincia:"TACNA",tipo:"CP",tipoLabel:"Convencional Principal",alt:30,lat:-18.21065078,lon:-70.5259346},
+    {id:"000875",name:"SAMA GRANDE",depto:"TACNA",provincia:"TACNA",tipo:"CO",tipoLabel:"Convencional",alt:529,lat:-17.78758,lon:-70.48962},
+    {id:"000901",name:"JORGE BASADRE",depto:"TACNA",provincia:"TACNA",tipo:"MAP",tipoLabel:"Agrícola Principal (MAP)",alt:538,lat:-18.02688889,lon:-70.25152778},
+    {id:"000862",name:"CALIENTES",depto:"TACNA",provincia:"TACNA",tipo:"CO",tipoLabel:"Convencional",alt:1200,lat:-17.884019,lon:-70.142483}
+  ],
+  "DZ 08": [
+    {id:"103052",name:"SAN ROQUE",depto:"LORETO",provincia:"MAYNAS",tipo:"CO",tipoLabel:"Convencional",alt:118,lat:-3.786561,lon:-73.29325},
+    {id:"103046",name:"PUERTO ALMENDRA",depto:"LORETO",provincia:"MAYNAS",tipo:"CO",tipoLabel:"Convencional",alt:120,lat:-3.828611,lon:-73.377019},
+    {id:"103031",name:"CABALLOCOCHA",depto:"LORETO",provincia:"MARISCAL RAMÓN CASTILLA",tipo:"CO",tipoLabel:"Convencional",alt:107,lat:-3.911228,lon:-70.511894},
+    {id:"103054",name:"PEBAS",depto:"LORETO",provincia:"MARISCAL RAMÓN CASTILLA",tipo:"CO",tipoLabel:"Convencional",alt:106,lat:-3.318769,lon:-71.858828},
+    {id:"105095",name:"REQUENA",depto:"LORETO",provincia:"REQUENA",tipo:"CO",tipoLabel:"Convencional",alt:130,lat:-5.043072,lon:-73.836136},
+    {id:"104066",name:"SAN REGIS",depto:"LORETO",provincia:"LORETO",tipo:"PE",tipoLabel:"Pluviométrica Especial",alt:126,lat:-4.513008,lon:-73.907506},
+    {id:"100034",name:"CONTAMANA",depto:"LORETO",provincia:"UCAYALI",tipo:"CO",tipoLabel:"Convencional",alt:185,lat:-7.355331,lon:-75.006378},
+    {id:"100080",name:"LAGUNAS",depto:"LORETO",provincia:"ALTO AMAZONAS",tipo:"PE",tipoLabel:"Pluviométrica Especial",alt:132,lat:-5.219372,lon:-75.666097},
+    {id:"102006",name:"EL ESTRECHO",depto:"LORETO",provincia:"PUTUMAYO",tipo:"CO",tipoLabel:"Convencional",alt:240,lat:-2.44665,lon:-72.664336},
+    {id:"104057",name:"SAN LORENZO",depto:"LORETO",provincia:"DATEM DEL MARAÑÓN",tipo:"CO",tipoLabel:"Convencional",alt:250,lat:-4.826961,lon:-76.555136}
+  ],
+  "DZ 09": [
+    {id:"107012",name:"BELLAVISTA",depto:"SAN MARTIN",provincia:"BELLAVISTA",tipo:"CO",tipoLabel:"Convencional",alt:246,lat:-7.06,lon:-76.56},
+    {id:"106092",name:"ALAO",depto:"SAN MARTIN",provincia:"EL DORADO",tipo:"CO",tipoLabel:"Convencional",alt:421,lat:-6.52,lon:-76.74},
+    {id:"106032",name:"SAPOSOA",depto:"SAN MARTIN",provincia:"HUALLAGA",tipo:"CO",tipoLabel:"Convencional",alt:308,lat:-6.94,lon:-76.77},
+    {id:"106016",name:"LAMAS",depto:"SAN MARTIN",provincia:"LAMAS",tipo:"CO",tipoLabel:"Convencional",alt:840,lat:-6.42,lon:-76.53},
+    {id:"100019",name:"CAMPANILLA",depto:"SAN MARTIN",provincia:"MARISCAL CACERES",tipo:"CO",tipoLabel:"Convencional",alt:316,lat:-7.48,lon:-76.65},
+    {id:"106014",name:"MOYOBAMBA",depto:"SAN MARTIN",provincia:"MOYOBAMBA",tipo:"CO",tipoLabel:"Convencional",alt:879,lat:-6.04,lon:-76.97},
+    {id:"106119",name:"TINGO_DE_PONAZA",depto:"SAN MARTIN",provincia:"PICOTA",tipo:"CO",tipoLabel:"Convencional",alt:238,lat:-6.94,lon:-76.25},
+    {id:"105103",name:"NARANJILLO",depto:"SAN MARTIN",provincia:"RIOJA",tipo:"CO",tipoLabel:"Convencional",alt:880,lat:-5.81,lon:-77.39},
+    {id:"106040",name:"EL_PORVENIR",depto:"SAN MARTIN",provincia:"SAN MARTIN",tipo:"MAP",tipoLabel:"Agrícola Principal (MAP)",alt:223,lat:-6.59,lon:-76.32},
+    {id:"100137",name:"TANANTA",depto:"SAN MARTIN",provincia:"TOCACHE",tipo:"CO",tipoLabel:"Convencional",alt:480,lat:-8.07,lon:-76.34}
+  ],
+  "DZ 10": [
+    {id:"109077",name:"CO DOS DE MAYO ",depto:"HUANUCO",provincia:"DOS DE MAYO",tipo:"C",tipoLabel:"Convencional",alt:3442,lat:9,lon:76},
+    {id:"109022",name:"CO JACAS CHICO ",depto:"HUANUCO",provincia:"YAROWILCA",tipo:"C",tipoLabel:"Convencional",alt:3724,lat:9,lon:76},
+    {id:"110025",name:"CO SAN RAFAEL ",depto:"HUANUCO",provincia:"SAN RAFAEL",tipo:"C",tipoLabel:"Convencional",alt:2722,lat:10,lon:76},
+    {id:"109027",name:"CP TINGO MARÍA",depto:"HUANUCO",provincia:"LEONCIO PRADO",tipo:"C",tipoLabel:"Convencional",alt:660,lat:9,lon:76},
+    {id:"109032",name:"CO PUERTO INCA",depto:"HUANUCO",provincia:"PUERTO INCA",tipo:"C",tipoLabel:"Convencional",alt:249,lat:9,lon:74},
+    {id:"108034",name:"CO TOURNAVISTA ",depto:"HUANUCO",provincia:"PUERTO INCA",tipo:"C",tipoLabel:"Convencional",alt:213,lat:8,lon:74},
+    {id:"108028",name:"CO AGUAYTÍA ",depto:"UCAYALI",provincia:"PADRE ABAD",tipo:"C",tipoLabel:"Convencional",alt:319,lat:9,lon:75},
+    {id:"100121",name:"CP PUCALLPA",depto:"UCAYALI",provincia:"CORONEL PORTILLO",tipo:"C",tipoLabel:"Convencional",alt:162,lat:8,lon:74},
+    {id:"108021",name:"CO SAN ALEJANDRO ",depto:"UCAYALI",provincia:"PADRE ABAD",tipo:"C",tipoLabel:"Convencional",alt:211,lat:8,lon:75}
+  ],
+  "DZ 11": [
+    {id:"112067",name:"ACOBAMBA",depto:"HUANCAVELICA",provincia:"ACOBAMBA",tipo:"MAP",tipoLabel:"Agrícola Principal (MAP)",alt:3398,lat:12,lon:74},
+    {id:"112051",name:"ACOSTAMBO",depto:"HUANCAVELICA",provincia:"TAYACAJA",tipo:"CO",tipoLabel:"Convencional",alt:3603,lat:12,lon:75},
+    {id:"110037",name:"CERRO DE PASCO",depto:"PASCO",provincia:"PASCO",tipo:"CO",tipoLabel:"Convencional",alt:4357,lat:10,lon:76},
+    {id:"112163",name:"COLCABAMBA",depto:"HUANCAVELICA",provincia:"TAYACAJA",tipo:"CO",tipoLabel:"Convencional",alt:3019,lat:12,lon:74},
+    {id:"111031",name:"COMAS",depto:"JUNIN",provincia:"CONCEPCION",tipo:"CO",tipoLabel:"Convencional",alt:3603,lat:11,lon:75},
+    {id:"111583",name:"JUNIN",depto:"JUNIN",provincia:"JUNIN",tipo:"CO",tipoLabel:"Convencional",alt:4101,lat:11,lon:75},
+    {id:"113022",name:"HUANCAPI",depto:"AYACUCHO",provincia:"VICTOR FAJARDO",tipo:"CO",tipoLabel:"Convencional",alt:3117,lat:13,lon:74},
+    {id:"112142",name:"HUANCALPI",depto:"HUANCAVELICA",provincia:"HUANCAVELICA",tipo:"CO",tipoLabel:"Convencional",alt:3846,lat:12,lon:75},
+    {id:"112061",name:"HUANCAVELICA",depto:"HUANCAVELICA",provincia:"HUANCAVELICA",tipo:"CO",tipoLabel:"Convencional",alt:3717,lat:12,lon:75},
+    {id:"112068",name:"HUANTA",depto:"AYACUCHO",provincia:"HUANTA",tipo:"CO",tipoLabel:"Convencional",alt:2485,lat:12,lon:74},
+    {id:"111030",name:"HUASAHUASI",depto:"JUNIN",provincia:"TARMA",tipo:"CO",tipoLabel:"Convencional",alt:2747,lat:11,lon:75},
+    {id:"112056",name:"HUAYAO",depto:"JUNIN",provincia:"CHUPACA",tipo:"CP",tipoLabel:"Convencional Principal",alt:3321,lat:12,lon:75},
+    {id:"111097",name:"INGENIO",depto:"JUNIN",provincia:"CONCEPCION",tipo:"CO",tipoLabel:"Convencional",alt:3373,lat:11,lon:75},
+    {id:"111005",name:"JAUJA",depto:"JUNIN",provincia:"JAUJA",tipo:"CO",tipoLabel:"Convencional",alt:3604,lat:11,lon:75},
+    {id:"112059",name:"LAIVE",depto:"JUNIN",provincia:"CHUPACA",tipo:"CO",tipoLabel:"Convencional",alt:3833,lat:12,lon:75},
+    {id:"111046",name:"LA OROYA",depto:"JUNIN",provincia:"YAULI",tipo:"CO",tipoLabel:"Convencional",alt:3842,lat:11,lon:75},
+    {id:"113021",name:"LA QUINUA",depto:"AYACUCHO",provincia:"HUAMANGA",tipo:"CO",tipoLabel:"Convencional",alt:3215,lat:13,lon:74},
+    {id:"112065",name:"LIRCAY",depto:"HUANCAVELICA",provincia:"ANGARAES",tipo:"CO",tipoLabel:"Convencional",alt:3303,lat:12,lon:74},
+    {id:"110028",name:"OXAPAMPA",depto:"PASCO",provincia:"OXAPAMPA",tipo:"CO",tipoLabel:"Convencional",alt:1801,lat:10,lon:75},
+    {id:"112012",name:"PAMPAS",depto:"HUANCAVELICA",provincia:"TAYACAJA",tipo:"CO",tipoLabel:"Convencional",alt:3250,lat:12,lon:74},
+    {id:"112066",name:"PAUCARBAMBA",depto:"HUANCAVELICA",provincia:"CHURCAMPA",tipo:"CO",tipoLabel:"Convencional",alt:3380,lat:12,lon:74},
+    {id:"110008",name:"PICHANAKI",depto:"JUNIN",provincia:"CHANCHAMAYO",tipo:"CO",tipoLabel:"Convencional",alt:497,lat:10,lon:74},
+    {id:"112060",name:"PILCHACA",depto:"HUANCAVELICA",provincia:"HUANCAVELICA",tipo:"CO",tipoLabel:"Convencional",alt:3586,lat:12,lon:75},
+    {id:"110027",name:"POZUZO",depto:"PASCO",provincia:"OXAPAMPA",tipo:"CO",tipoLabel:"Convencional",alt:746,lat:10,lon:75},
+    {id:"111039",name:"PUERTO OCOPA",depto:"JUNIN",provincia:"SATIPO",tipo:"CO",tipoLabel:"Convencional",alt:319,lat:11,lon:74},
+    {id:"111095",name:"RICRAN",depto:"JUNIN",provincia:"JAUJA",tipo:"CO",tipoLabel:"Convencional",alt:3674,lat:11,lon:75},
+    {id:"100119",name:"RUNATULLO",depto:"JUNIN",provincia:"CONCEPCION",tipo:"CO",tipoLabel:"Convencional",alt:3473,lat:11,lon:75},
+    {id:"100120",name:"SALCABAMBA",depto:"HUANCAVELICA",provincia:"TAYACAJA",tipo:"CO",tipoLabel:"Convencional",alt:3005,lat:12,lon:74},
+    {id:"112028",name:"SAN JUAN DE JARPA",depto:"JUNIN",provincia:"CHUPACA",tipo:"CO",tipoLabel:"Convencional",alt:3660,lat:12,lon:75},
+    {id:"100127",name:"SAN PEDRO DE CACHI",depto:"AYACUCHO",provincia:"HUAMANGA",tipo:"CO",tipoLabel:"Convencional",alt:3247,lat:13,lon:74},
+    {id:"111038",name:"SATIPO",depto:"JUNIN",provincia:"SATIPO",tipo:"CO",tipoLabel:"Convencional",alt:577,lat:11,lon:74},
+    {id:"111029",name:"TARMA",depto:"JUNIN",provincia:"TARMA",tipo:"CO",tipoLabel:"Convencional",alt:3025,lat:11,lon:75},
+    {id:"113100",name:"VILCASHUAMAN",depto:"AYACUCHO",provincia:"VILCAS-HUAMAN",tipo:"CO",tipoLabel:"Convencional",alt:3518,lat:13,lon:73},
+    {id:"112037",name:"VIQUES",depto:"JUNIN",provincia:"HUANCAYO",tipo:"CO",tipoLabel:"Convencional",alt:3186,lat:12,lon:75},
+    {id:"112069",name:"WAYLLAPAMPA",depto:"AYACUCHO",provincia:"HUAMANGA",tipo:"CO",tipoLabel:"Convencional",alt:2470,lat:13,lon:74},
+    {id:"110007",name:"YANAHUANCA",depto:"PASCO",provincia:"DANIEL ALCIDES CARRION",tipo:"CO",tipoLabel:"Convencional",alt:3137,lat:10,lon:76},
+    {id:"111174",name:"ACOPALCA",depto:"JUNIN",provincia:"HUANCAYO",tipo:"CO",tipoLabel:"Convencional",alt:3897,lat:11,lon:75}
+  ],
+  "DZ 12": [
+    {id:"113029",name:"CURAHUASI",depto:"APURIMAC",provincia:"ABANCAY",tipo:"CP",tipoLabel:"Convencional Principal",alt:2737,lat:-13.5526,lon:-72.7349},
+    {id:"114117",name:"AYMARAES",depto:"APURIMAC",provincia:"AYMARAES",tipo:"CO",tipoLabel:"Convencional",alt:2963,lat:-14.2906,lon:-73.2517},
+    {id:"114108",name:"CURPAHUASI",depto:"APURIMAC",provincia:"GRAU",tipo:"CO",tipoLabel:"Convencional",alt:3535,lat:-14.0628,lon:-72.6669},
+    {id:"113059",name:"TAMBOBAMBA",depto:"APURIMAC",provincia:"COTABAMBAS",tipo:"CO",tipoLabel:"Convencional",alt:3279,lat:-13.9449,lon:-72.1752},
+    {id:"47263360",name:"ABANCAY (G. SAN ANTONIO)",depto:"APURIMAC",provincia:"ABANCAY",tipo:"EAMA",tipoLabel:"Agrometeorológica Automática",alt:2780,lat:-13.605,lon:-72.857},
+    {id:"113246",name:"TANCAYLLO",depto:"APURIMAC",provincia:"CHINCHEROS",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:3325,lat:-13.635,lon:-73.69},
+    {id:"110129",name:"IÑAPARI",depto:"MADRE DE DIOS",provincia:"TAHUAMANU",tipo:"CO",tipoLabel:"Convencional",alt:244,lat:-10.9559,lon:-69.578},
+    {id:"100109",name:"PUERTO_MALDONADO",depto:"MADRE DE DIOS",provincia:"TAMBOPATA",tipo:"CO-EMA",tipoLabel:"Convencional / EMA",alt:209,lat:-12.5873,lon:-69.2088},
+    {id:"472587",name:"IÑAPARI",depto:"MADRE DE DIOS",provincia:"TAHUAMANU",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:245,lat:-10.956,lon:-69.578},
+    {id:"47E8336C",name:"MALINOWSKY",depto:"MADRE DE DIOS",provincia:"TAMBOPATA",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:195,lat:-12.934,lon:-69.518},
+    {id:"47E8201A",name:"SALVACIÓN",depto:"MADRE DE DIOS",provincia:"MANU",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:531,lat:-12.831,lon:-71.364},
+    {id:"",name:"Puerto_Cachuela",depto:"MADRE DE DIOS",provincia:"TAMBOPATA",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:205,lat:-12.56078,lon:-69.189461},
+    {id:"",name:"Puerto_Bilingursth",depto:"MADRE DE DIOS",provincia:"TAMBOPATA",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:195,lat:-12.5925,lon:-69.17528},
+    {id:"",name:"Puerto_Puente Herrera",depto:"MADRE DE DIOS",provincia:"TAMBOPATA",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:183,lat:-12.6135944,lon:-69.19413},
+    {id:"113041",name:"CCATCCA",depto:"CUSCO",provincia:"QUISPICANCHI",tipo:"CO",tipoLabel:"Convencional",alt:3681,lat:-13.6099,lon:-71.5601},
+    {id:"100044",name:"GRANJA_KCAYRA",depto:"CUSCO",provincia:"CUSCO",tipo:"MAP",tipoLabel:"Agrícola Principal (MAP)",alt:3214,lat:-13.5567,lon:-71.8752},
+    {id:"113031",name:"MACHUPICCHU",depto:"CUSCO",provincia:"URUBAMBA",tipo:"CO",tipoLabel:"Convencional",alt:2399,lat:-13.1665,lon:-72.5458},
+    {id:"113037",name:"PARURO",depto:"CUSCO",provincia:"PARURO",tipo:"CO",tipoLabel:"Convencional",alt:3050,lat:-13.767,lon:-71.8447},
+    {id:"100101",name:"PISAC",depto:"CUSCO",provincia:"CALCA",tipo:"CO",tipoLabel:"Convencional",alt:3002,lat:-13.4195,lon:-71.8509},
+    {id:"114046",name:"POMACANCHI",depto:"CUSCO",provincia:"ACOMAYO",tipo:"CO",tipoLabel:"Convencional",alt:3681,lat:-14.0278,lon:-71.5726},
+    {id:"114033",name:"SICUANI",depto:"CUSCO",provincia:"CANCHIS",tipo:"CO",tipoLabel:"Convencional",alt:3534,lat:-14.2374,lon:-71.2367},
+    {id:"113034",name:"URUBAMBA",depto:"CUSCO",provincia:"URUBAMBA",tipo:"CP",tipoLabel:"Convencional Principal",alt:2850,lat:-13.3052,lon:-72.1246},
+    {id:"113035",name:"ANTA_ANCACHURO",depto:"CUSCO",provincia:"ANTA",tipo:"CO",tipoLabel:"Convencional",alt:3324,lat:-13.4724,lon:-72.2188},
+    {id:"113122",name:"CAY_CAY",depto:"CUSCO",provincia:"QUISPICANCHI",tipo:"CO",tipoLabel:"Convencional",alt:3117,lat:-13.6,lon:-71.6958},
+    {id:"100100",name:"PAUCARTAMBO",depto:"CUSCO",provincia:"PAUCARTAMBO",tipo:"CO",tipoLabel:"Convencional",alt:2931,lat:-13.3035,lon:-71.5967},
+    {id:"112154",name:"QUEBRADA_YANATILE",depto:"CUSCO",provincia:"CALCA",tipo:"CO",tipoLabel:"Convencional",alt:1183,lat:-12.6788,lon:-72.2785},
+    {id:"100114",name:"QUINCEMIL",depto:"CUSCO",provincia:"QUISPICANCHI",tipo:"CO",tipoLabel:"Convencional",alt:651,lat:-13.2289,lon:-70.7544},
+    {id:"114030",name:"SANTO_TOMAS",depto:"CUSCO",provincia:"LA CONVENCION",tipo:"CO",tipoLabel:"Convencional",alt:3212,lat:-14.3988,lon:-72.0877},
+    {id:"472897F0",name:"MACHUPICCHU",depto:"CUSCO",provincia:"URUBAMBA",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:2399,lat:-13.167,lon:-72.546},
+    {id:"4726158C",name:"SICUANI",depto:"CUSCO",provincia:"CANCHIS",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:3534,lat:-14.237,lon:-71.237},
+    {id:"4722A338",name:"ACJANACO",depto:"CUSCO",provincia:"PAUCARTAMBO",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:3466,lat:-13.197,lon:-71.619},
+    {id:"4720589A",name:"CALCA",depto:"CUSCO",provincia:"CALCA",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:2921,lat:-13.333,lon:-71.955},
+    {id:"114124",name:"HUAYHUAHUASI",depto:"CUSCO",provincia:"ESPINAR",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:3939,lat:-14.672,lon:-71.52},
+    {id:"4729950A",name:"PACAYMAYO",depto:"CUSCO",provincia:"URUBAMBA",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:3615,lat:-13.234,lon:-72.498},
+    {id:"47E880E2",name:"PICHARI",depto:"CUSCO",provincia:"LA CONVENCIÓN",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:570,lat:-12.522,lon:-73.84},
+    {id:"112264",name:"PONGO DE MAINIQUE",depto:"CUSCO",provincia:"LA CONVENCIÓN",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:479,lat:-12.25,lon:-72.825},
+    {id:"4729A090",name:"SANTO TOMAS",depto:"CUSCO",provincia:"CHUMBIVILCAS",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:3665,lat:-14.449,lon:-72.096},
+    {id:"47294362",name:"SORAYPAMPA",depto:"CUSCO",provincia:"ANTA",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:3842,lat:-13.395,lon:-72.574},
+    {id:"",name:"USI",depto:"CUSCO",provincia:"QUISPICANCHI",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:undefined,lat:-13879994,lon:-71.582856}
+  ],
+  "DZ 13": [
+    {id:"115138",name:"Juliaca",depto:"PUNO",provincia:"SAN ROMAN",tipo:"CO",tipoLabel:"Convencional",alt:3838,lat:15,lon:70},
+    {id:"115037",name:"Huancane",depto:"PUNO",provincia:"HUANCANE",tipo:"CO",tipoLabel:"Convencional",alt:3842,lat:15,lon:69},
+    {id:"117041",name:"Capazo",depto:"PUNO",provincia:"EL COLLAO",tipo:"CO",tipoLabel:"Convencional",alt:4423,lat:17,lon:69},
+    {id:"114096",name:"Cuyo Cuyo",depto:"PUNO",provincia:"SANDIA",tipo:"CO",tipoLabel:"Convencional",alt:3619,lat:14,lon:69},
+    {id:"116060",name:"Desaguadero",depto:"PUNO",provincia:"CHUCUITO",tipo:"CO",tipoLabel:"Convencional",alt:3833,lat:16,lon:69},
+    {id:"100088",name:"Los Uros",depto:"PUNO",provincia:"PUNO",tipo:"CO",tipoLabel:"Convencional",alt:3819,lat:15,lon:69},
+    {id:"100065",name:" Isla Soto",depto:"PUNO",provincia:"MOHO",tipo:"CO",tipoLabel:"Convencional",alt:3832,lat:15,lon:69},
+    {id:"115027",name:"Pampahuta",depto:"PUNO",provincia:"LAMPA",tipo:"CO",tipoLabel:"Convencional",alt:4311,lat:15,lon:70},
+    {id:"114040",name:"Progreso",depto:"PUNO",provincia:"AZANGARO",tipo:"CO",tipoLabel:"Convencional",alt:3925,lat:14,lon:70},
+    {id:"115052",name:"Rincón de la Cruz",depto:"PUNO",provincia:"PUNO",tipo:"CO",tipoLabel:"Convencional",alt:3887,lat:15,lon:69},
+    {id:"116080",name:"TAHUACO",depto:"PUNO",provincia:"YUNGUYO",tipo:"CO",tipoLabel:"Convencional",alt:3883,lat:16,lon:69},
+    {id:"472DD33A",name:"Puno",depto:"PUNO",provincia:"PUNO",tipo:"CO",tipoLabel:"Convencional",alt:3812,lat:15,lon:70},
+    {id:"472DE6A0",name:"Pampahuta",depto:"PUNO",provincia:"LAMPA",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:4311,lat:-15.483685,lon:-70.675987},
+    {id:"472E4156",name:"Illpa",depto:"PUNO",provincia:"PUNO",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:3827,lat:-15.687255,lon:-70.079874},
+    {id:"472DD33A",name:"Puno",depto:"PUNO",provincia:"PUNO",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:3812,lat:-15.826342,lon:-70.012133},
+    {id:"472E37C6",name:"Palca",depto:"PUNO",provincia:"LAMPA",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:4067,lat:-15.235895,lon:-70.593129},
+    {id:"472CF72C",name:"Juliaca",depto:"PUNO",provincia:"SAN ROMAN",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:3826,lat:-15.44414,lon:-70.207783},
+    {id:"472CB426",name:"Laraqueri",depto:"PUNO",provincia:"PUNO",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:3928,lat:-16.135957,lon:-70.045911},
+    {id:"4727B78E",name:"Ayaviri",depto:"PUNO",provincia:"MELGAR",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:3930,lat:-14.87192,lon:-70.59312},
+    {id:"47256412",name:"ENAFER",depto:"PUNO",provincia:"PUNO",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:3812,lat:-15.836493,lon:-70.01603},
+    {id:"47251282",name:"PUENTE_CARRETERA_RAMIS",depto:"PUNO",provincia:"HUANCANE",tipo:"EMA",tipoLabel:"Automática (EMA)",alt:3825,lat:-15.255309,lon:-69.873786}
+  ]
+};
+
+var TIPO_LABELS = {
+  "A":"Automática",
+  "C":"Convencional",
+  "CO":"Convencional",
+  "CP":"Convencional Principal",
+  "CO - EMA":"Convencional / EMA",
+  "CO-EMA":"Convencional / EMA",
+  "C-CO":"Convencional",
+  "C-MAP":"Convencional / MAP",
+  "EMA":"Automática (EMA)",
+  "EAMA":"Agrometeorológica Automática",
+  "MAP":"Agrícola Principal (MAP)",
+  "PE":"Pluviométrica Especial",
+  "PLU":"Pluviométrica"
+};
+
+// DZ order and counts
+var DZ_MAP = [
+  {dz:"SEDE CENTRAL",count:2,deptos:["Lima"]},
+  {dz:"DZ 01",count:13,deptos:["Piura","PIURA","Tumbes"]},
+  {dz:"DZ 02",count:28,deptos:["Lambayeque","Cajamarca","Amazonas"]},
+  {dz:"DZ 03",count:24,deptos:["La Libertad","Cajamarca"]},
+  {dz:"DZ 04",count:16,deptos:["Áncash","Lima"]},
+  {dz:"DZ 05",count:22,deptos:["ICA","HUANCAVELICA","AYACUCHO"]},
+  {dz:"DZ 06",count:10,deptos:["AREQUIPA"]},
+  {dz:"DZ 07",count:14,deptos:["TACNA","MOQUEGUA"]},
+  {dz:"DZ 08",count:10,deptos:["LORETO"]},
+  {dz:"DZ 09",count:10,deptos:["SAN MARTIN"]},
+  {dz:"DZ 10",count:9,deptos:["HUANUCO","UCAYALI"]},
+  {dz:"DZ 11",count:37,deptos:["HUANCAVELICA","PASCO","JUNIN","AYACUCHO"]},
+  {dz:"DZ 12",count:39,deptos:["APURIMAC","MADRE DE DIOS","CUSCO"]},
+  {dz:"DZ 13",count:21,deptos:["PUNO"]},
+];
 
     var idCounter = 0;
     function uid(){ return "id_"+Date.now()+"_"+(++idCounter); }
@@ -390,9 +678,8 @@
         return todas.filter(function(e){ return !usadas[e.id]; });
     }
 
-    function getStationTypeLabel(tipo){
-        if(tipo==="Automática") return '<span class="text-green-600 dark:text-green-400">Automática</span>';
-        return '<span class="text-on-surface-variant">Convencional</span>';
+    function getStationTypeLabel(tipo, tipoLabel){
+        return '<span class="text-body-sm">'+tipoLabel+'</span>';
     }
 
     var state = {
@@ -403,7 +690,7 @@
             avatarUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuBqSkhiv4-40JrBCg8WK0hS8zw_bHVArf3b7ZOfFlVkYy2QwhKJO39F6K-iriJz_TCjbSVtKddBRUL9-pHgtF9M7Vuw4n5M2S_WL2BsptO0fAiist9qxQNZJjgtAwulI8ezVq7xhuKJ1he-LIhQZw1PUPmw7toVUaT2vzFyJVMm-T097ZpjCaUUL5iN6oaNzDfGIYmfyZ7xkKbvyTZPO7YLDCE1HPdDE7k9nzqmNgzlInyfS5HkJg"
         },
         forecast: {
-            sector: "LORETO",
+            sector: "DZ 08",
             zone: "NORTE",
             emissionDate: fecha(0),
             openingDate: new Date(),
@@ -416,27 +703,35 @@
 
     function initForecastData(){
         var vf = state.forecast.validFrom;
-        state.forecast.locations = [
-            {
-                id: uid(),
-                stationId: "ANGAMOS",
-                name: "ANGAMOS",
-                registeredDate: new Date(),
-                days: [
-                    { id:uid(), date:new Date(vf), max:32, min:22, condition:"Cielo nublado parcial.", checked:true, icon:"partly_cloudy_day" },
-                    { id:uid(), date:(function(){var d=new Date(vf);d.setDate(d.getDate()+1);return d;})(), max:31, min:23, condition:"Lluvia ligera.", checked:false, icon:"rainy" }
-                ]
-            },
-            {
-                id: uid(),
-                stationId: "LAGUNAS",
-                name: "LAGUNAS",
-                registeredDate: new Date(),
-                days: [
-                    { id:uid(), date:new Date(vf), max:33, min:24, condition:"Despejado.", checked:true, icon:"sunny" }
-                ]
+        var sector = state.forecast.sector;
+        var estaciones = getEstacionesDZ(sector);
+        var initial = estaciones.slice(0, 3); // First 3 stations from the DZ
+        state.forecast.locations = [];
+        for(var i=0;i<initial.length;i++){
+            var s = initial[i];
+            var daysCount = 2;
+            var days = [];
+            for(var j=0;j<daysCount;j++){
+                var d = new Date(vf);
+                d.setDate(d.getDate()+j);
+                days.push({
+                    id: uid(),
+                    date: d,
+                    max: 30+Math.floor(Math.random()*6),
+                    min: 20+Math.floor(Math.random()*5),
+                    condition: j===0?"Cielo nublado parcial.":"Lluvia ligera.",
+                    checked: j===0,
+                    icon: j===0?"partly_cloudy_day":"rainy"
+                });
             }
-        ];
+            state.forecast.locations.push({
+                id: uid(),
+                stationId: s.id,
+                name: s.name,
+                registeredDate: new Date(),
+                days: days
+            });
+        }
     }
 
     function getDayLabel(date){ return fmtFecha(date); }
@@ -444,8 +739,10 @@
     function updatePageTitle(){
         var el = document.getElementById("page-title");
         if(el){
-            el.innerHTML = '<span class="material-symbols-outlined text-secondary">cloud_queue</span> Pronóstico DZ 8 - '+state.forecast.sector;
-            el.title = "Estaciones: "+state.forecast.locations.length;
+            var sector = state.forecast.sector;
+            var mapInfo = DZ_MAP.filter(function(m){return m.dz===sector;})[0];
+            var deptos = mapInfo ? mapInfo.deptos.join(", ") : sector;
+            el.innerHTML = '<span class="material-symbols-outlined text-secondary">cloud_queue</span> Pronóstico '+sector+' - '+deptos;
         }
     }
 
@@ -461,8 +758,6 @@
 
     function renderMetadata(){
         var f = state.forecast;
-        var optsSector = ["LORETO","UCAYALI","SAN MARTIN","MADRE DE DIOS"];
-        var optsZona = ["NORTE","SUR","CENTRO","ESTE","OESTE"];
         var totalEstaciones = getEstacionesDZ(f.sector).length;
         var h = "";
         h += '<div class="bg-surface-container-lowest border border-outline-variant rounded-DEFAULT p-4 grid grid-cols-1 md:grid-cols-3 gap-6 shadow-sm">';
@@ -470,11 +765,15 @@
         h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Fecha de emisión</label><div class="font-data-mono text-body-sm px-3 py-2 bg-surface-container-low border border-outline-variant rounded-DEFAULT">'+fmtFechaFull(f.emissionDate)+'</div></div>';
         h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Pronosticador</label><div class="font-body-md text-body-sm px-3 py-2 bg-surface-container-low border border-outline-variant rounded-DEFAULT truncate">'+f.pronosticador+'</div></div>';
         h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Sector (DZ)</label><select data-action="update-sector" class="form-select w-full font-body-md text-body-sm px-3 py-2 bg-surface-container-lowest border border-outline rounded-DEFAULT focus:border-secondary focus:ring-1 focus:ring-secondary outline-none">';
-        for(var i=0;i<optsSector.length;i++){ h += '<option'+(f.sector===optsSector[i]?' selected':'')+'>'+optsSector[i]+'</option>'; }
+        for(var i=0;i<DZ_MAP.length;i++){
+            var dz = DZ_MAP[i];
+            h += '<option value="'+dz.dz+'"'+(f.sector===dz.dz?' selected':'')+'>'+dz.dz+' - '+dz.deptos.join(", ")+' ('+dz.count+' est.)</option>';
+        }
         h += '</select><span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">'+totalEstaciones+' estaciones registradas en esta DZ</span></div></div>';
         h += '<div class="flex flex-col gap-4">';
         h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Fecha de apertura</label><div class="font-data-mono text-body-sm px-3 py-2 bg-surface-container-low border border-outline-variant rounded-DEFAULT">'+fmtDateTime(f.openingDate)+'</div></div>';
         h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Zona</label><select data-action="update-zone" class="form-select w-full font-body-md text-body-sm px-3 py-2 bg-surface-container-lowest border border-outline rounded-DEFAULT focus:border-secondary focus:ring-1 focus:ring-secondary outline-none">';
+        var optsZona = ["NORTE","SUR","CENTRO","ESTE","OESTE"];
         for(var j=0;j<optsZona.length;j++){ h += '<option'+(f.zone===optsZona[j]?' selected':'')+'>'+optsZona[j]+'</option>'; }
         h += '</select></div></div>';
         h += '<div class="flex flex-col gap-4">';
@@ -504,9 +803,10 @@
         h += '</div>';
         h += '<div class="p-3 border-t border-outline-variant flex justify-center items-center gap-3 flex-wrap">';
         if(unused.length>0){
-            h += '<select id="add-station-select" class="form-select font-body-md text-body-sm px-3 py-2 bg-surface-container-lowest border border-outline rounded-DEFAULT focus:border-secondary focus:ring-1 focus:ring-secondary outline-none min-w-[200px]"><option value="">-- Seleccionar estación de '+f.sector+' --</option>';
+            h += '<select id="add-station-select" class="form-select font-body-md text-body-sm px-3 py-2 bg-surface-container-lowest border border-outline rounded-DEFAULT focus:border-secondary focus:ring-1 focus:ring-secondary outline-none min-w-[260px]"><option value="">-- Seleccionar estación de '+f.sector+' --</option>';
             for(var k=0;k<unused.length;k++){
-                h += '<option value="'+unused[k].id+'">'+unused[k].name+' ('+unused[k].alt+'msnm, '+unused[k].tipo+')</option>';
+                var u = unused[k];
+                h += '<option value="'+u.id+'">'+u.name+' ('+u.alt+'msnm, '+u.tipoLabel+', '+u.provincia+')</option>';
             }
             h += '</select>';
             h += '<button id="btn-add-station" class="bg-secondary text-on-secondary hover:bg-secondary/80 px-4 py-2 rounded-DEFAULT flex items-center gap-2 transition-colors font-title-sm text-body-sm">';
@@ -527,7 +827,8 @@
         h += '<span class="font-title-sm text-body-md font-bold text-on-surface">'+loc.name+'</span>';
         if(info){
             h += '<span class="text-body-sm text-on-surface-variant">'+info.alt+'msnm</span>';
-            h += '<span class="text-body-sm">'+getStationTypeLabel(info.tipo)+'</span>';
+            h += '<span class="text-body-sm text-on-surface-variant">'+info.tipoLabel+'</span>';
+            h += '<span class="text-body-sm text-on-surface-variant text-xs">'+info.provincia+'</span>';
         }
         h += '<span class="font-body-sm text-body-sm text-primary">Pronóstico registrado el <span class="text-error font-data-mono">'+fmtFechaShort(loc.registeredDate)+'</span></span>';
         h += '</div>';
@@ -659,7 +960,7 @@
     function removeLocation(locationId){
         var loc = findLocation(locationId);
         if(!loc) return;
-        if(!confirm("¿Quitar la estación \""+loc.name+"\" del pronóstico actual?")) return;
+        if(!confirm("¿Quitar la estación "+loc.name+" del pronóstico actual?")) return;
         state.forecast.locations = state.forecast.locations.filter(function(l){return l.id!==locationId;});
         renderForecastTable();
         updatePageTitle();
@@ -708,7 +1009,9 @@
         h += '<div class="border-t border-outline-variant/50 my-1"></div>';
         h += '<div class="grid grid-cols-2 gap-2 text-body-sm">';
         h += '<span class="text-on-surface-variant">Provincia:</span><span class="text-on-surface">'+info.provincia+'</span>';
-        h += '<span class="text-on-surface-variant">Tipo:</span>'+getStationTypeLabel(info.tipo);
+        h += '<span class="text-on-surface-variant">Departamento:</span><span class="text-on-surface">'+info.depto+'</span>';
+        h += '<span class="text-on-surface-variant">Tipo:</span><span class="text-on-surface">'+info.tipoLabel+'</span>';
+        h += '<span class="text-on-surface-variant">Código:</span><span class="text-on-surface font-data-mono">'+info.id+'</span>';
         h += '<span class="text-on-surface-variant">Altitud:</span><span class="text-on-surface font-data-mono">'+info.alt+' msnm</span>';
         h += '<span class="text-on-surface-variant">Latitud:</span><span class="text-on-surface font-data-mono">'+info.lat.toFixed(4)+'°</span>';
         h += '<span class="text-on-surface-variant">Longitud:</span><span class="text-on-surface font-data-mono">'+info.lon.toFixed(4)+'°</span>';
@@ -738,12 +1041,12 @@
         var h = '<div class="flex flex-col gap-2">';
         h += '<div class="flex items-center justify-between"><span class="font-title-sm text-body-md font-bold text-on-surface">Estaciones cercanas a '+info.name+'</span><button onclick="(function(){var t=document.getElementById(\'station-tooltip\');if(t)t.parentNode.removeChild(t);})()" class="text-on-surface-variant hover:text-error"><span class="material-symbols-outlined text-sm">close</span></button></div>';
         h += '<div class="border-t border-outline-variant/50 my-1"></div>';
-        h += '<span class="text-body-sm text-on-surface-variant">DZ '+sector+' — '+cercanas.length+' estaciones</span>';
+        h += '<span class="text-body-sm text-on-surface-variant">'+sector+' — '+cercanas.length+' estaciones en la DZ</span>';
         h += '<div class="flex flex-col gap-1 max-h-[250px] overflow-y-auto">';
         for(var j=0;j<cercanas.length;j++){
             var c = cercanas[j];
             h += '<div class="flex items-center justify-between px-2 py-1.5 bg-surface-container-low rounded-DEFAULT text-body-sm">';
-            h += '<div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full '+(c.distancia<100?'bg-green-500':c.distancia<200?'bg-yellow-500':'bg-error')+'"></span><span class="text-on-surface font-medium">'+c.estacion.name+'</span><span class="text-on-surface-variant text-xs">('+c.estacion.alt+'msnm)</span></div>';
+            h += '<div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full '+(c.distancia<50?'bg-green-500':c.distancia<150?'bg-yellow-500':'bg-error')+'"></span><span class="text-on-surface font-medium">'+c.estacion.name+'</span><span class="text-on-surface-variant text-xs">('+c.estacion.alt+'msnm, '+c.estacion.tipoLabel+')</span></div>';
             h += '<span class="font-data-mono text-on-surface-variant text-xs">'+c.distancia+' km</span>';
             h += '</div>';
         }
@@ -765,7 +1068,7 @@
         h += '<option value="">-- Seleccionar --</option>';
         for(var i=0;i<todas.length;i++){
             var sel = todas[i].id===loc.stationId?' selected':'';
-            h += '<option value="'+todas[i].id+'"'+sel+'>'+todas[i].name+' ('+todas[i].alt+'msnm, '+todas[i].tipo+')</option>';
+            h += '<option value="'+todas[i].id+'"'+sel+'>'+todas[i].name+' ('+todas[i].alt+'msnm, '+todas[i].tipoLabel+')</option>';
         }
         h += '</select>';
         h += '<button id="btn-confirm-change" class="bg-secondary text-on-secondary px-3 py-1.5 rounded-DEFAULT flex items-center justify-center gap-2 text-body-sm font-body-md hover:bg-secondary/80 transition-colors mt-1">';
