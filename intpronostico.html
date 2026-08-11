@@ -1027,27 +1027,45 @@ var DZ_MAP = [
         if(!loc) return;
         var sector = state.forecast.sector;
         var info = getEstacionInfo(sector, loc.stationId);
-        var todas = getEstacionesDZ(sector);
         if(!info) return;
 
         var cercanas = [];
-        for(var i=0;i<todas.length;i++){
-            if(todas[i].id===loc.stationId) continue;
-            var dist = calcDistancia(info.lat, info.lon, todas[i].lat, todas[i].lon);
-            cercanas.push({estacion:todas[i], distancia:dist});
+        for(var dzKey in CATALOGO_ESTACIONES){
+            var estaciones = CATALOGO_ESTACIONES[dzKey];
+            for(var i=0;i<estaciones.length;i++){
+                if(estaciones[i].id===loc.stationId && dzKey===sector) continue;
+                var dist = calcDistancia(info.lat, info.lon, estaciones[i].lat, estaciones[i].lon);
+                cercanas.push({estacion:estaciones[i], distancia:dist, dz:dzKey, mismaDZ:(dzKey===sector)});
+            }
         }
         cercanas.sort(function(a,b){return a.distancia - b.distancia;});
+        cercanas = cercanas.slice(0, 30);
+
+        var enDZ = 0; var fueraDZ = 0;
+        for(var k=0;k<cercanas.length;k++){ if(cercanas[k].mismaDZ) enDZ++; else fueraDZ++; }
 
         var h = '<div class="flex flex-col gap-2">';
         h += '<div class="flex items-center justify-between"><span class="font-title-sm text-body-md font-bold text-on-surface">Estaciones cercanas a '+info.name+'</span><button onclick="(function(){var t=document.getElementById(\'station-tooltip\');if(t)t.parentNode.removeChild(t);})()" class="text-on-surface-variant hover:text-error"><span class="material-symbols-outlined text-sm">close</span></button></div>';
         h += '<div class="border-t border-outline-variant/50 my-1"></div>';
-        h += '<span class="text-body-sm text-on-surface-variant">'+sector+' — '+cercanas.length+' estaciones en la DZ</span>';
-        h += '<div class="flex flex-col gap-1 max-h-[250px] overflow-y-auto">';
+        h += '<span class="text-body-sm text-on-surface-variant">Top '+cercanas.length+' más cercanas — '+enDZ+' en '+sector+' + '+fueraDZ+' en otras DZ</span>';
+        if(fueraDZ>0){
+            h += '<div class="flex items-center gap-3 text-xs text-on-surface-variant"><span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary/30 border border-primary/50"></span> '+sector+'</span><span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-surface-container-high border border-outline-variant"></span> Otra DZ</span></div>';
+        }
+        h += '<div class="flex flex-col gap-1 max-h-[280px] overflow-y-auto">';
         for(var j=0;j<cercanas.length;j++){
             var c = cercanas[j];
-            h += '<div class="flex items-center justify-between px-2 py-1.5 bg-surface-container-low rounded-DEFAULT text-body-sm">';
-            h += '<div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full '+(c.distancia<50?'bg-green-500':c.distancia<150?'bg-yellow-500':'bg-error')+'"></span><span class="text-on-surface font-medium">'+c.estacion.name+'</span><span class="text-on-surface-variant text-xs">('+c.estacion.alt+'msnm, '+c.estacion.tipoLabel+')</span></div>';
-            h += '<span class="font-data-mono text-on-surface-variant text-xs">'+c.distancia+' km</span>';
+            var dotColor = c.distancia<50?'bg-green-500':c.distancia<150?'bg-yellow-500':'bg-error';
+            var bgClass = c.mismaDZ ? 'bg-surface-container-low' : 'bg-surface-container-high border border-outline-variant/40';
+            h += '<div class="flex items-center justify-between px-2 py-1.5 rounded-DEFAULT text-body-sm '+bgClass+'">';
+            h += '<div class="flex items-center gap-2 min-w-0">';
+            h += '<span class="w-1.5 h-1.5 rounded-full shrink-0 '+dotColor+'"></span>';
+            h += '<span class="text-on-surface font-medium truncate">'+c.estacion.name+'</span>';
+            if(!c.mismaDZ){
+                h += '<span class="text-xs shrink-0 px-1.5 py-0.5 rounded text-on-secondary bg-secondary/70 font-data-mono">'+c.dz+'</span>';
+            }
+            h += '<span class="text-on-surface-variant text-xs truncate">('+c.estacion.alt+'msnm, '+c.estacion.tipoLabel+')</span>';
+            h += '</div>';
+            h += '<span class="font-data-mono text-on-surface-variant text-xs shrink-0 ml-2">'+c.distancia+' km</span>';
             h += '</div>';
         }
         h += '</div></div>';
