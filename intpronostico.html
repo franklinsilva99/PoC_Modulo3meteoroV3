@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es" class="light">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Senamhi - Pronóstico DZ 8 - Loreto</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                "colors": {
+                    "background": "#f9f9f9",
+                    "surface-container-low": "#f3f3f3",
+                    "primary": "#001e40",
+                    "on-tertiary-fixed-variant": "#31495e",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#e8e8e8",
+                    "on-tertiary": "#ffffff",
+                    "inverse-primary": "#a7c8ff",
+                    "on-primary-fixed": "#001b3c",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#aac7ff",
+                    "on-secondary-fixed": "#001b3e",
+                    "on-primary-fixed-variant": "#1f477b",
+                    "surface-bright": "#f9f9f9",
+                    "on-tertiary-fixed": "#021d30",
+                    "secondary-container": "#5095fe",
+                    "surface-variant": "#e2e2e2",
+                    "surface": "#f9f9f9",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed": "#d5e3ff",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#a7c8ff",
+                    "surface-dim": "#dadada",
+                    "on-background": "#1a1c1c",
+                    "on-primary-container": "#799dd6",
+                    "on-secondary-container": "#002d61",
+                    "surface-container": "#eeeeee",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#3a5f94",
+                    "outline": "#737780",
+                    "tertiary-fixed-dim": "#b1c9e2",
+                    "inverse-on-surface": "#f1f1f1",
+                    "surface-container-highest": "#e2e2e2",
+                    "inverse-surface": "#2f3131",
+                    "on-primary": "#ffffff",
+                    "secondary": "#005cba",
+                    "tertiary-container": "#1d3549",
+                    "outline-variant": "#c3c6d1",
+                    "primary-container": "#003366",
+                    "tertiary-fixed": "#cde5ff",
+                    "on-secondary-fixed-variant": "#00458e",
+                    "error": "#ba1a1a",
+                    "tertiary": "#042033",
+                    "secondary-fixed": "#d7e3ff",
+                    "on-surface-variant": "#43474f",
+                    "on-surface": "#1a1c1c",
+                    "on-tertiary-container": "#869eb6"
+                },
+                "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+                },
+                "spacing": {
+                    "stack_md": "16px",
+                    "gutter": "16px",
+                    "header_height": "64px",
+                    "margin_page": "24px",
+                    "sidebar_width": "260px",
+                    "stack_sm": "8px",
+                    "stack_lg": "32px"
+                },
+                "fontFamily": {
+                    "body-md": ["Work Sans"],
+                    "title-sm": ["Work Sans"],
+                    "body-sm": ["Work Sans"],
+                    "headline-md": ["Work Sans"],
+                    "data-mono": ["JetBrains Mono"],
+                    "display-lg": ["Work Sans"],
+                    "label-caps": ["Work Sans"]
+                },
+                "fontSize": {
+                    "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                    "title-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                    "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                    "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                    "data-mono": ["13px", { "lineHeight": "16px", "fontWeight": "400" }],
+                    "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                    "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }]
+                }
+            }
+        }
+    }
+</script>
+<style>
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .material-symbols-outlined.fill {
+        font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .dark body { background: #121212; }
+    .dark .bg-background { background-color: #121212 !important; }
+    .dark .bg-surface-container-lowest { background-color: #1e1e1e !important; }
+    .dark .bg-surface-container-low { background-color: #252525 !important; }
+    .dark .bg-surface-container-high { background-color: #2a2a2a !important; }
+    .dark .bg-surface-container-high\/50 { background-color: rgba(42,42,42,0.5) !important; }
+    .dark .bg-surface-bright { background-color: #333 !important; }
+    .dark .text-on-background { color: #e0e0e0 !important; }
+    .dark .text-on-surface { color: #e0e0e0 !important; }
+    .dark .text-on-surface-variant { color: #b0b0b0 !important; }
+    .dark .text-primary { color: #a7c8ff !important; }
+    .dark .text-secondary { color: #aac7ff !important; }
+    .dark .border-outline-variant { border-color: #444 !important; }
+    .dark .border-outline { border-color: #555 !important; }
+    .dark .divide-outline-variant > :not([hidden]) ~ :not([hidden]) { border-color: #444 !important; }
+    .dark select,
+    .dark input[type="text"],
+    .dark input[type="number"],
+    .dark textarea { background-color: #2a2a2a !important; color: #e0e0e0 !important; border-color: #555 !important; }
+    .dark .shadow-sm { box-shadow: 0 1px 2px rgba(0,0,0,0.4) !important; }
+
+    #sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 35;
+        transition: opacity 0.3s ease;
+    }
+    #sidebar-overlay.active { display: block; }
+
+    @media (max-width: 767px) {
+        #sidebar {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+            z-index: 40;
+        }
+        #sidebar.open { transform: translateX(0); }
+    }
+
+    .toast {
+        animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s forwards;
+    }
+    @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes fadeOut {
+        from { opacity: 1; }
+        to { opacity: 0; }
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; }
+</style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+
+<header class="bg-primary text-on-primary font-body-md text-body-md docked full-width top-0 bg-primary flex justify-between items-center w-full px-margin_page h-header_height z-50 fixed shadow-[0_1px_3px_rgba(0,0,0,0.1)]">
+    <div class="flex items-center gap-4">
+        <button id="menu-toggle" class="md:hidden p-2 text-on-primary hover:bg-primary-fixed-dim/20 rounded transition-colors">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+        <h1 class="font-headline-md text-headline-md font-bold text-on-primary">METEOROLOGÍA</h1>
+    </div>
+    <div class="hidden md:flex flex-1 justify-center items-center font-display-lg text-display-lg font-bold">SENAMHI</div>
+    <div class="flex items-center gap-4 text-body-sm">
+        <div id="header-user-info" class="hidden lg:flex flex-col text-right opacity-90"></div>
+        <button id="btn-logout" class="flex items-center gap-2 hover:bg-primary-fixed-dim/20 transition-colors p-2 rounded" title="Cerrar Sesión">
+            <span class="material-symbols-outlined">logout</span>
+            <span class="hidden md:inline">Cerrar Sesión</span>
+        </button>
+        <div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden border border-on-primary/20">
+            <img id="user-avatar" alt="Avatar de usuario" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqSkhiv4-40JrBCg8WK0hS8zw_bHVArf3b7ZOfFlVkYy2QwhKJO39F6K-iriJz_TCjbSVtKddBRUL9-pHgtF9M7Vuw4n5M2S_WL2BsptO0fAiist9qxQNZJjgtAwulI8ezVq7xhuKJ1he-LIhQZw1PUPmw7toVUaT2vzFyJVMm-T097ZpjCaUUL5iN6oaNzDfGIYmfyZ7xkKbvyTZPO7YLDCE1HPdDE7k9nzqmNgzlInyfS5HkJg"/>
+        </div>
+    </div>
+</header>
+
+<div class="flex flex-1 pt-[64px]">
+    <div id="sidebar-overlay"></div>
+    <aside id="sidebar" class="hidden md:flex bg-surface-container-lowest text-secondary font-title-sm text-title-sm fixed left-0 top-header_height h-[calc(100vh-header_height)] w-sidebar_width border-r border-outline-variant flex-col w-sidebar_width h-full z-40">
+        <div class="p-6 pb-2 border-b border-outline-variant/30 flex items-center gap-3">
+            <div class="w-10 h-10 bg-primary/10 rounded flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined fill">admin_panel_settings</span>
+            </div>
+            <div>
+                <h2 class="font-headline-md text-title-sm text-primary font-bold">Administración</h2>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">Gestión Meteorológica</p>
+            </div>
+        </div>
+        <nav class="flex-1 overflow-y-auto py-4">
+            <ul class="flex flex-col gap-1 px-2">
+                <li>
+                    <a class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT bg-secondary-fixed text-on-secondary-fixed border-l-4 border-secondary font-semibold group transition-all hover:translate-x-1 nav-link" href="#">
+                        <span class="material-symbols-outlined text-secondary">analytics</span>
+                        <span>COGA</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high transition-all border-l-4 border-transparent group hover:translate-x-1 nav-link" href="#">
+                        <span class="material-symbols-outlined group-hover:text-primary transition-colors">cloud</span>
+                        <span>PRONÓSTICO</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high transition-all border-l-4 border-transparent group hover:translate-x-1 nav-link" href="#">
+                        <span class="material-symbols-outlined group-hover:text-primary transition-colors">description</span>
+                        <span>PUBLICACIONES</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high transition-all border-l-4 border-transparent group hover:translate-x-1 nav-link" href="#">
+                        <span class="material-symbols-outlined group-hover:text-primary transition-colors">web</span>
+                        <span>PÁGINA</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="border-t border-outline-variant p-4">
+            <ul class="flex flex-col gap-1">
+                <li>
+                    <a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high transition-all border-l-4 border-transparent group text-body-sm nav-link" href="#">
+                        <span class="material-symbols-outlined text-sm">settings</span>
+                        <span>Ajustes</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high transition-all border-l-4 border-transparent group text-body-sm nav-link" href="#">
+                        <span class="material-symbols-outlined text-sm">help</span>
+                        <span>Ayuda</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </aside>
+
+    <main class="flex-1 md:ml-sidebar_width p-margin_page w-full min-w-0 flex flex-col gap-stack_md">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-outline-variant bg-surface-container-lowest p-4 rounded-DEFAULT shadow-sm">
+            <h2 class="font-headline-md text-headline-md text-primary flex items-center gap-2">
+                <span class="material-symbols-outlined text-secondary">cloud_queue</span>
+                Pronóstico DZ 8 - Loreto
+            </h2>
+            <div class="flex items-center gap-2 flex-wrap">
+                <button id="btn-dark-mode" class="bg-surface-container-high text-on-surface-variant hover:bg-surface-dim p-2 rounded-DEFAULT flex items-center justify-center transition-colors border border-outline" title="Cambiar tema">
+                    <span id="dark-mode-icon" class="material-symbols-outlined text-sm">dark_mode</span>
+                </button>
+                <button id="btn-save" class="bg-primary text-on-primary hover:bg-primary-container px-4 py-2 rounded-DEFAULT flex items-center gap-2 transition-colors font-title-sm text-body-sm border border-primary">
+                    <span class="material-symbols-outlined text-sm">save</span>
+                    Guardar
+                </button>
+                <button id="btn-back" class="bg-surface-container-lowest text-primary hover:bg-surface-container-low px-4 py-2 rounded-DEFAULT flex items-center gap-2 transition-colors font-title-sm text-body-sm border border-outline">
+                    <span class="material-symbols-outlined text-sm">arrow_back</span>
+                    Atrás
+                </button>
+                <button id="btn-close" class="bg-error/10 text-error hover:bg-error/20 p-2 rounded-DEFAULT flex items-center justify-center transition-colors border border-error/30" title="Cerrar">
+                    <span class="material-symbols-outlined text-sm">close</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="metadata-container"></div>
+        <div id="forecast-container"></div>
+    </main>
+</div>
+
+<div id="toast-container" class="fixed bottom-4 right-4 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
+
+<script>
+(function(){
+    "use strict";
+
+    var DIAS_SEMANA = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+    var MESES = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+    var ICONOS_CLIMA = [
+        {value:"sunny",label:"Soleado"},
+        {value:"partly_cloudy_day",label:"Parcialmente nublado"},
+        {value:"cloud",label:"Nublado"},
+        {value:"rainy",label:"Lluvia"},
+        {value:"thunderstorm",label:"Tormenta"},
+        {value:"foggy",label:"Neblina"},
+        {value:"weather_snowy",label:"Nieve"},
+        {value:"air",label:"Ventoso"}
+    ];
+    var idCounter = 0;
+    function uid(){ return "id_"+Date.now()+"_"+(++idCounter); }
+
+    function fmtFecha(fecha){ return DIAS_SEMANA[fecha.getDay()]+" "+fecha.getDate()+" "+MESES[fecha.getMonth()].substring(0,3); }
+    function fmtFechaFull(fecha){ return fecha.getDate()+" de "+MESES[fecha.getMonth()]+" del "+fecha.getFullYear(); }
+    function fmtFechaShort(fecha){ return ("0"+fecha.getDate()).slice(-2)+"/"+("0"+(fecha.getMonth()+1)).slice(-2)+"/"+fecha.getFullYear(); }
+    function fmtHora(fecha){ return ("0"+fecha.getHours()).slice(-2)+":"+("0"+fecha.getMinutes()).slice(-2); }
+    function fmtDateTime(fecha){ return fmtFechaShort(fecha)+" "+fmtHora(fecha); }
+
+    function hoy(){ var d=new Date(); d.setHours(0,0,0,0); return d; }
+    function fecha(diasOffset){
+        var d = new Date();
+        d.setDate(d.getDate()+diasOffset);
+        d.setHours(0,0,0,0);
+        return d;
+    }
+
+    var state = {
+        darkMode: false,
+        currentUser: {
+            name: "JUAN BENITO VALDERRAMA ARTEAGA",
+            dependency: "DIRECCION GENERAL DE METEOROLOGIA",
+            avatarUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuBqSkhiv4-40JrBCg8WK0hS8zw_bHVArf3b7ZOfFlVkYy2QwhKJO39F6K-iriJz_TCjbSVtKddBRUL9-pHgtF9M7Vuw4n5M2S_WL2BsptO0fAiist9qxQNZJjgtAwulI8ezVq7xhuKJ1he-LIhQZw1PUPmw7toVUaT2vzFyJVMm-T097ZpjCaUUL5iN6oaNzDfGIYmfyZ7xkKbvyTZPO7YLDCE1HPdDE7k9nzqmNgzlInyfS5HkJg"
+        },
+        forecast: {
+            sector: "LORETO",
+            zone: "NORTE",
+            emissionDate: fecha(0),
+            openingDate: new Date(),
+            sendDate: null,
+            validFrom: fecha(1),
+            pronosticador: "JUAN BENITO VALDERRAMA ARTEAGA",
+            locations: []
+        }
+    };
+
+    function initForecastData(){
+        var vf = state.forecast.validFrom;
+        state.forecast.locations = [
+            {
+                id: uid(),
+                name: "ANGAMOS",
+                registeredDate: new Date(),
+                days: [
+                    { id:uid(), date:new Date(vf), max:32, min:22, condition:"Cielo nublado parcial.", checked:true, icon:"partly_cloudy_day" },
+                    { id:uid(), date:(function(){var d=new Date(vf);d.setDate(d.getDate()+1);return d;})(), max:31, min:23, condition:"Lluvia ligera.", checked:false, icon:"rainy" }
+                ]
+            },
+            {
+                id: uid(),
+                name: "LAGUNAS",
+                registeredDate: new Date(),
+                days: [
+                    { id:uid(), date:new Date(vf), max:33, min:24, condition:"Despejado.", checked:true, icon:"sunny" }
+                ]
+            }
+        ];
+    }
+
+    function getDayLabel(date){ return fmtFecha(date); }
+
+    // ===== RENDER =====
+    function renderHeaderInfo(){
+        var u = state.currentUser;
+        var d = new Date();
+        document.getElementById("header-user-info").innerHTML =
+            "<span>"+fmtFechaFull(d)+"</span>"+
+            "<span>Dependencia: "+u.dependency+"</span>"+
+            "<span>Usuario: "+u.name+"</span>";
+    }
+
+    function renderMetadata(){
+        var f = state.forecast;
+        var optsSector = ["LORETO","UCAYALI","SAN MARTIN","MADRE DE DIOS"];
+        var optsZona = ["NORTE","SUR","CENTRO","ESTE","OESTE"];
+        var h = "";
+        h += '<div class="bg-surface-container-lowest border border-outline-variant rounded-DEFAULT p-4 grid grid-cols-1 md:grid-cols-3 gap-6 shadow-sm">';
+        h += '<div class="flex flex-col gap-4">';
+        h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Fecha de emisión</label><div class="font-data-mono text-body-sm px-3 py-2 bg-surface-container-low border border-outline-variant rounded-DEFAULT">'+fmtFechaFull(f.emissionDate)+'</div></div>';
+        h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Pronosticador</label><div class="font-body-md text-body-sm px-3 py-2 bg-surface-container-low border border-outline-variant rounded-DEFAULT truncate">'+f.pronosticador+'</div></div>';
+        h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Sector</label><select data-action="update-sector" class="form-select w-full font-body-md text-body-sm px-3 py-2 bg-surface-container-lowest border border-outline rounded-DEFAULT focus:border-secondary focus:ring-1 focus:ring-secondary outline-none">';
+        for(var i=0;i<optsSector.length;i++){ h += '<option'+(f.sector===optsSector[i]?' selected':'')+'>'+optsSector[i]+'</option>'; }
+        h += '</select></div></div>';
+        h += '<div class="flex flex-col gap-4">';
+        h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Fecha de apertura</label><div class="font-data-mono text-body-sm px-3 py-2 bg-surface-container-low border border-outline-variant rounded-DEFAULT">'+fmtDateTime(f.openingDate)+'</div></div>';
+        h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Zona</label><select data-action="update-zone" class="form-select w-full font-body-md text-body-sm px-3 py-2 bg-surface-container-lowest border border-outline rounded-DEFAULT focus:border-secondary focus:ring-1 focus:ring-secondary outline-none">';
+        for(var j=0;j<optsZona.length;j++){ h += '<option'+(f.zone===optsZona[j]?' selected':'')+'>'+optsZona[j]+'</option>'; }
+        h += '</select></div></div>';
+        h += '<div class="flex flex-col gap-4">';
+        h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Fecha de envío</label><div class="font-data-mono text-body-sm px-3 py-2 bg-surface-container-low border border-outline-variant rounded-DEFAULT text-center">'+(f.sendDate?fmtDateTime(f.sendDate):"-")+'</div></div>';
+        h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Válido a partir de</label><div class="font-data-mono text-body-sm px-3 py-2 bg-surface-container-low border border-outline-variant rounded-DEFAULT">'+fmtFechaShort(f.validFrom)+'</div></div>';
+        h += '</div></div>';
+        document.getElementById("metadata-container").innerHTML = h;
+    }
+
+    function renderForecastTable(){
+        var f = state.forecast;
+        var h = "";
+        h += '<div class="bg-surface-container-lowest border border-outline-variant rounded-DEFAULT shadow-sm overflow-hidden flex flex-col">';
+        h += '<div class="grid grid-cols-[1.3fr_0.35fr_0.35fr_1.6fr_0.3fr_0.45fr_0.3fr] gap-2 bg-surface-container-low border-b border-outline-variant p-3 font-title-sm text-body-sm text-primary font-bold">';
+        h += '<div class="px-2">Pronóstico para los días</div>';
+        h += '<div class="px-2 text-center">Máx</div>';
+        h += '<div class="px-2 text-center">Mín</div>';
+        h += '<div class="px-2">Condición / Descripción</div>';
+        h += '<div class="px-2 text-center">Check</div>';
+        h += '<div class="px-2 text-center">Icono</div>';
+        h += '<div class="px-2 text-center"></div>';
+        h += '</div><div class="flex flex-col divide-y divide-outline-variant">';
+        for(var i=0;i<f.locations.length;i++){
+            h += renderLocation(f.locations[i]);
+        }
+        h += '</div>';
+        h += '<div class="p-3 border-t border-outline-variant flex justify-center">';
+        h += '<button data-action="add-location" class="bg-secondary text-on-secondary hover:bg-secondary/80 px-4 py-2 rounded-DEFAULT flex items-center gap-2 transition-colors font-title-sm text-body-sm">';
+        h += '<span class="material-symbols-outlined text-sm">add_location_alt</span> Agregar localidad</button>';
+        h += '</div></div>';
+        document.getElementById("forecast-container").innerHTML = h;
+    }
+
+    function renderLocation(loc){
+        var h = '<div class="flex flex-col">';
+        h += '<div class="bg-surface-container-high/50 p-2 px-4 flex justify-between items-center border-b border-outline-variant">';
+        h += '<div class="flex items-center gap-3">';
+        h += '<span class="font-title-sm text-body-md font-bold text-on-surface">'+loc.name+'</span>';
+        h += '<span class="font-body-sm text-body-sm text-primary">Pronóstico registrado el <span class="text-error font-data-mono">'+fmtFechaShort(loc.registeredDate)+'</span></span>';
+        h += '</div>';
+        h += '<div class="flex items-center gap-2">';
+        h += '<button data-action="add-day" data-location-id="'+loc.id+'" class="text-secondary hover:text-primary p-1 rounded transition-colors flex items-center gap-1 text-body-sm font-body-sm" title="Agregar día"><span class="material-symbols-outlined text-sm">add_circle</span></button>';
+        h += '<button data-action="remove-location" data-location-id="'+loc.id+'" class="text-error hover:text-on-error-container p-1 rounded transition-colors" title="Eliminar localidad"><span class="material-symbols-outlined text-sm">delete</span></button>';
+        h += '</div></div>';
+        for(var i=0;i<loc.days.length;i++){
+            h += renderDay(loc.id, loc.days[i]);
+        }
+        h += '</div>';
+        return h;
+    }
+
+    function renderDay(locationId, day){
+        var iconsOptions = "";
+        for(var i=0;i<ICONOS_CLIMA.length;i++){
+            iconsOptions += '<option value="'+ICONOS_CLIMA[i].value+'"'+(day.icon===ICONOS_CLIMA[i].value?' selected':'')+'>'+ICONOS_CLIMA[i].label+'</option>';
+        }
+        var h = '<div class="grid grid-cols-[1.3fr_0.35fr_0.35fr_1.6fr_0.3fr_0.45fr_0.3fr] gap-2 p-3 items-center hover:bg-surface-bright transition-colors border-b border-outline-variant border-dashed day-row">';
+        h += '<div class="px-2 font-body-md text-body-sm text-on-surface-variant flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-secondary block shrink-0"></span> '+getDayLabel(day.date)+'</div>';
+        h += '<div class="px-2"><input data-field="max" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="w-full text-center font-data-mono px-2 py-1 border border-outline rounded-DEFAULT focus:border-secondary focus:ring-1 focus:ring-secondary text-sm" type="number" value="'+day.max+'"></div>';
+        h += '<div class="px-2"><input data-field="min" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="w-full text-center font-data-mono px-2 py-1 border border-outline rounded-DEFAULT focus:border-secondary focus:ring-1 focus:ring-secondary text-sm" type="number" value="'+day.min+'"></div>';
+        h += '<div class="px-2"><textarea data-field="condition" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="w-full px-2 py-1 border border-outline rounded-DEFAULT focus:border-secondary focus:ring-1 focus:ring-secondary text-sm resize-y min-h-[36px] font-body-sm text-on-surface-variant" rows="1">'+day.condition+'</textarea></div>';
+        h += '<div class="px-2 flex justify-center"><input data-field="checked" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="w-4 h-4 text-secondary border-outline rounded focus:ring-secondary" type="checkbox"'+(day.checked?' checked':'')+'></div>';
+        h += '<div class="px-2"><select data-field="icon" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="w-full text-center font-body-sm px-1 py-1 border border-outline rounded-DEFAULT focus:border-secondary focus:ring-1 focus:ring-secondary text-sm bg-surface-container-lowest">'+iconsOptions+'</select></div>';
+        h += '<div class="px-2 flex justify-center"><button data-action="remove-day" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="text-error/70 hover:text-error p-1 rounded transition-colors" title="Eliminar día"><span class="material-symbols-outlined text-sm">close</span></button></div>';
+        h += '</div>';
+        return h;
+    }
+
+    function renderAll(){
+        renderHeaderInfo();
+        renderMetadata();
+        renderForecastTable();
+    }
+
+    // ===== ACTIONS =====
+    function findLocation(id){
+        return state.forecast.locations.filter(function(l){return l.id===id;})[0];
+    }
+
+    function findDay(locationId, dayId){
+        var loc = findLocation(locationId);
+        if(!loc) return null;
+        return loc.days.filter(function(d){return d.id===dayId;})[0];
+    }
+
+    function addLocation(){
+        var vf = state.forecast.validFrom;
+        var loc = {
+            id: uid(),
+            name: "NUEVA LOCALIDAD",
+            registeredDate: new Date(),
+            days: [{ id:uid(), date:new Date(vf), max:30, min:22, condition:"Sin pronóstico.", checked:false, icon:"cloud" }]
+        };
+        state.forecast.locations.push(loc);
+        renderForecastTable();
+        toast("Localidad agregada","success");
+    }
+
+    function removeLocation(locationId){
+        var loc = findLocation(locationId);
+        if(!loc) return;
+        if(!confirm("¿Eliminar la localidad \""+loc.name+"\" y todos sus días?")) return;
+        state.forecast.locations = state.forecast.locations.filter(function(l){return l.id!==locationId;});
+        renderForecastTable();
+        toast("Localidad eliminada","warning");
+    }
+
+    function addDay(locationId){
+        var loc = findLocation(locationId);
+        if(!loc) return;
+        var lastDay = loc.days[loc.days.length-1];
+        var newDate = new Date(lastDay.date);
+        newDate.setDate(newDate.getDate()+1);
+        loc.days.push({ id:uid(), date:newDate, max:30, min:22, condition:"Sin pronóstico.", checked:false, icon:"cloud" });
+        renderForecastTable();
+        toast("Día agregado a "+loc.name,"success");
+    }
+
+    function removeDay(locationId, dayId){
+        var loc = findLocation(locationId);
+        if(!loc) return;
+        if(loc.days.length<=1){ toast("Cada localidad debe tener al menos 1 día","warning"); return; }
+        if(!confirm("¿Eliminar este día de pronóstico?")) return;
+        loc.days = loc.days.filter(function(d){return d.id!==dayId;});
+        renderForecastTable();
+        toast("Día eliminado","warning");
+    }
+
+    function updateDayField(locationId, dayId, field, value){
+        var day = findDay(locationId, dayId);
+        if(!day) return;
+        if(field==="max"||field==="min"){ value = parseInt(value,10); if(isNaN(value)) value=0; }
+        if(field==="checked"){ value = !!value; }
+        day[field] = value;
+    }
+
+    function saveForecast(){
+        state.forecast.sendDate = new Date();
+        state.forecast.openingDate = new Date();
+        renderAll();
+        toast("Pronóstico guardado exitosamente","success");
+    }
+
+    // ===== DARK MODE =====
+    function initDarkMode(){
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if(prefersDark) setDarkMode(true);
+        window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(e){
+            setDarkMode(e.matches);
+        });
+    }
+
+    function toggleDarkMode(){
+        setDarkMode(!state.darkMode);
+    }
+
+    function setDarkMode(on){
+        state.darkMode = on;
+        var html = document.documentElement;
+        if(on){ html.classList.add("dark"); } else { html.classList.remove("dark"); }
+        var icon = document.getElementById("dark-mode-icon");
+        if(icon){ icon.textContent = on ? "light_mode" : "dark_mode"; }
+    }
+
+    // ===== SIDEBAR =====
+    function toggleSidebar(){
+        var sidebar = document.getElementById("sidebar");
+        var overlay = document.getElementById("sidebar-overlay");
+        var isOpen = sidebar.classList.contains("open");
+        if(isOpen){ sidebar.classList.remove("open"); overlay.classList.remove("active"); }
+        else { sidebar.classList.add("open"); overlay.classList.add("active"); }
+    }
+
+    function closeSidebar(){
+        var sidebar = document.getElementById("sidebar");
+        var overlay = document.getElementById("sidebar-overlay");
+        sidebar.classList.remove("open");
+        overlay.classList.remove("active");
+    }
+
+    // ===== TOASTS =====
+    function toast(message, type){
+        type = type || "info";
+        var colors = {success:"bg-green-600",warning:"bg-yellow-600",info:"bg-blue-600",error:"bg-error"};
+        var icons = {success:"check_circle",warning:"warning",info:"info",error:"error"};
+        var bg = colors[type]||colors.info;
+        var icn = icons[type]||icons.info;
+        var container = document.getElementById("toast-container");
+        var el = document.createElement("div");
+        el.className = "toast flex items-center gap-2 px-4 py-3 rounded-DEFAULT text-white text-body-sm font-body-md shadow-lg pointer-events-auto "+bg;
+        el.innerHTML = '<span class="material-symbols-outlined text-sm">'+icn+'</span><span>'+message+'</span>';
+        container.appendChild(el);
+        setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },3000);
+    }
+
+    // ===== EVENT DELEGATION =====
+    function setupEvents(){
+        document.getElementById("forecast-container").addEventListener("click",function(e){
+            var btn = e.target.closest("[data-action]");
+            if(!btn) return;
+            var action = btn.dataset.action;
+            var locId = btn.dataset.locationId;
+            var dayId = btn.dataset.dayId;
+            if(action==="add-location"){ addLocation(); return; }
+            if(action==="remove-location"){ removeLocation(locId); return; }
+            if(action==="add-day"){ addDay(locId); return; }
+            if(action==="remove-day"){ removeDay(locId, dayId); return; }
+        });
+
+        document.getElementById("forecast-container").addEventListener("change",function(e){
+            var el = e.target.closest("[data-field]");
+            if(!el) return;
+            var field = el.dataset.field;
+            var locId = el.dataset.locationId;
+            var dayId = el.dataset.dayId;
+            var value = el.type==="checkbox" ? el.checked : el.value;
+            updateDayField(locId, dayId, field, value);
+        });
+
+        document.getElementById("forecast-container").addEventListener("input",function(e){
+            var el = e.target.closest("[data-field]");
+            if(!el) return;
+            if(el.type==="checkbox") return;
+            var field = el.dataset.field;
+            var locId = el.dataset.locationId;
+            var dayId = el.dataset.dayId;
+            updateDayField(locId, dayId, field, el.value);
+        });
+
+        document.getElementById("metadata-container").addEventListener("change",function(e){
+            var el = e.target.closest("[data-action]");
+            if(!el) return;
+            var action = el.dataset.action;
+            if(action==="update-sector"){ state.forecast.sector = el.value; }
+            if(action==="update-zone"){ state.forecast.zone = el.value; }
+        });
+
+        document.getElementById("btn-save").addEventListener("click",saveForecast);
+        document.getElementById("btn-back").addEventListener("click",function(){ toast("Navegando atrás...","info"); });
+        document.getElementById("btn-close").addEventListener("click",function(){
+            if(confirm("¿Desea cerrar esta vista?")){ toast("Vista cerrada","info"); }
+        });
+        document.getElementById("btn-logout").addEventListener("click",function(){ toast("Sesión cerrada","info"); });
+        document.getElementById("btn-dark-mode").addEventListener("click",toggleDarkMode);
+        document.getElementById("menu-toggle").addEventListener("click",toggleSidebar);
+        document.getElementById("sidebar-overlay").addEventListener("click",closeSidebar);
+
+        var navLinks = document.querySelectorAll(".nav-link");
+        for(var i=0;i<navLinks.length;i++){
+            navLinks[i].addEventListener("click",function(e){
+                e.preventDefault();
+                closeSidebar();
+                toast("Navegando a "+this.textContent.trim(),"info");
+            });
+        }
+    }
+
+    function init(){
+        initDarkMode();
+        initForecastData();
+        renderAll();
+        setupEvents();
+    }
+
+    document.addEventListener("DOMContentLoaded",init);
+})();
+</script>
+</body>
+</html>
