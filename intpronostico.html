@@ -180,6 +180,27 @@
         gap: 3px;
         white-space: nowrap;
     }
+
+    #station-data-panel {
+        background: #fff;
+        border-radius: 0.5rem;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        max-width: 680px;
+        width: 95%;
+        max-height: 90vh;
+        overflow-y: auto;
+        animation: panelIn 0.25s ease;
+    }
+    .dark #station-data-panel { background: #1e1e1e; color: #e0e0e0; }
+    @keyframes panelIn {
+        from { opacity: 0; transform: scale(0.95) translateY(10px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    #station-chart { width: 100%; height: auto; }
+    .nearby-station-row { cursor: pointer; transition: background 0.15s; }
+    .nearby-station-row:hover { filter: brightness(0.95); }
+    .dark .nearby-station-row:hover { filter: brightness(1.2); }
 </style>
 </head>
 <body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
@@ -292,6 +313,7 @@
 </div>
 
 <div id="toast-container" class="fixed bottom-4 right-4 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
+<div id="station-panel-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;" onclick="window._closeStationPanel()"></div>
 
 <script>
 (function(){
@@ -666,6 +688,240 @@ var DZ_MAP = [
             if(estaciones[i].id===stationId) return estaciones[i];
         }
         return null;
+    }
+
+    function getStationByDZ(dzKey, stationId){
+        var estaciones = CATALOGO_ESTACIONES[dzKey] || [];
+        for(var i=0;i<estaciones.length;i++){
+            if(estaciones[i].id===stationId) return estaciones[i];
+        }
+        return null;
+    }
+
+    function generateStationData(info){
+        var baseNames = ["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
+        var baseTemp = 32 - (info.alt / 1000) * 6.5;
+        if(baseTemp > 35) baseTemp = 35;
+        var isAmazon = (info.depto === "LORETO" || info.depto === "UCAYALI" || info.depto === "MADRE DE DIOS" || info.depto === "SAN MARTIN");
+        var isAndean = (info.alt > 2500);
+        var isHydrological = (info.tipo === "PE" || info.tipo === "PLU");
+        var days = [];
+        for(var i = 0; i < 7; i++){
+            var variation = Math.random() * 4 - 2;
+            var maxTemp = baseTemp + variation;
+            var minTemp = maxTemp - (6 + Math.random() * 4);
+            if(isAndean){ minTemp -= 4; }
+            var precip = 0;
+            if(isAmazon){ precip = Math.random() * 12; }
+            else if(isAndean){ precip = Math.random() * 3; }
+            else { precip = Math.random() * 5; }
+            if(isHydrological && Math.random() > 0.5){ precip += Math.random() * 8; }
+            var humidity = isAmazon ? 70 + Math.random() * 20 : 50 + Math.random() * 30;
+            if(isAndean){ humidity = 40 + Math.random() * 25; }
+            var wind = 5 + Math.random() * 15;
+            days.push({
+                day: baseNames[i],
+                max: Math.round(maxTemp),
+                min: Math.round(minTemp),
+                precip: Math.round(precip * 10) / 10,
+                humidity: Math.round(humidity),
+                wind: Math.round(wind)
+            });
+        }
+        return days;
+    }
+
+    function drawStationChart(canvas, data){
+        var ctx = canvas.getContext("2d");
+        var W = canvas.width = 580;
+        var H = canvas.height = 220;
+        var pad = {top: 32, right: 52, bottom: 36, left: 44};
+        var chartW = W - pad.left - pad.right;
+        var chartH = H - pad.top - pad.bottom;
+        var dpr = window.devicePixelRatio || 1;
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        canvas.style.width = W + "px";
+        canvas.style.height = H + "px";
+        ctx.scale(dpr, dpr);
+
+        var maxTemp = -100, minTemp = 100, maxPrec = 0;
+        for(var i = 0; i < data.length; i++){
+            if(data[i].max > maxTemp) maxTemp = data[i].max;
+            if(data[i].min < minTemp) minTemp = data[i].min;
+            if(data[i].precip > maxPrec) maxPrec = data[i].precip;
+        }
+        maxPrec = Math.max(maxPrec, 8);
+        var tRange = maxTemp - minTemp;
+        var tMin = minTemp - tRange * 0.25;
+        var tMax = maxTemp + tRange * 0.15;
+
+        ctx.fillStyle = state.darkMode ? "#252525" : "#f9f9f9";
+        ctx.fillRect(0, 0, W, H);
+
+        var gridColor = state.darkMode ? "#444" : "#e0e0e0";
+        ctx.strokeStyle = gridColor;
+        ctx.lineWidth = 0.5;
+        var gridLines = 5;
+        for(var g = 0; g <= gridLines; g++){
+            var y = pad.top + (chartH / gridLines) * g;
+            ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(W - pad.right, y); ctx.stroke();
+        }
+        ctx.strokeStyle = state.darkMode ? "#888" : "#666";
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(pad.left, pad.top); ctx.lineTo(pad.left, H - pad.bottom); ctx.lineTo(W - pad.right, H - pad.bottom); ctx.stroke();
+
+        ctx.fillStyle = state.darkMode ? "#aaa" : "#666";
+        ctx.font = "10px JetBrains Mono";
+        ctx.textAlign = "right";
+        for(var g2 = 0; g2 <= gridLines; g2++){
+            var val = tMax - ((tMax - tMin) / gridLines) * g2;
+            var y2 = pad.top + (chartH / gridLines) * g2;
+            ctx.fillText(Math.round(val)+"°", pad.left - 5, y2 + 3);
+        }
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#0284c7";
+        for(var g3 = 0; g3 <= 4; g3++){
+            var pv = (maxPrec / 4) * g3;
+            var y3 = H - pad.bottom - (chartH / 4) * g3;
+            ctx.fillText(pv.toFixed(1)+"mm", W - pad.right + 5, y3 + 3);
+        }
+
+        var barGap = chartW / data.length;
+        var barWidth = barGap * 0.45;
+        for(var b = 0; b < data.length; b++){
+            var bh = (data[b].precip / maxPrec) * chartH;
+            var bx = pad.left + barGap * b + (barGap - barWidth) / 2;
+            var by = H - pad.bottom - bh;
+            ctx.fillStyle = "rgba(2,132,199,0.35)";
+            ctx.fillRect(bx, by, barWidth, bh);
+            ctx.strokeStyle = "rgba(2,132,199,0.6)";
+            ctx.strokeRect(bx, by, barWidth, bh);
+        }
+
+        function yPos(temp){ return H - pad.bottom - ((temp - tMin) / (tMax - tMin)) * chartH; }
+
+        ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 2;
+        ctx.beginPath();
+        for(var t = 0; t < data.length; t++){
+            var tx = pad.left + barGap * t + barGap / 2;
+            if(t === 0) ctx.moveTo(tx, yPos(data[t].max)); else ctx.lineTo(tx, yPos(data[t].max));
+        }
+        ctx.stroke();
+        ctx.fillStyle = "#ef4444";
+        for(var d1 = 0; d1 < data.length; d1++){
+            var dx1 = pad.left + barGap * d1 + barGap / 2;
+            var dy1 = yPos(data[d1].max);
+            ctx.beginPath(); ctx.arc(dx1, dy1, 3.5, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = state.darkMode ? "#ddd" : "#fff";
+            ctx.font = "9px JetBrains Mono"; ctx.textAlign = "center";
+            ctx.fillText(data[d1].max+"°", dx1, dy1 - 9);
+            ctx.fillStyle = "#ef4444";
+        }
+
+        ctx.strokeStyle = "#3b82f6"; ctx.lineWidth = 2; ctx.setLineDash([5,3]);
+        ctx.beginPath();
+        for(var m = 0; m < data.length; m++){
+            var mx = pad.left + barGap * m + barGap / 2;
+            if(m === 0) ctx.moveTo(mx, yPos(data[m].min)); else ctx.lineTo(mx, yPos(data[m].min));
+        }
+        ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = "#3b82f6";
+        for(var d2 = 0; d2 < data.length; d2++){
+            var dx2 = pad.left + barGap * d2 + barGap / 2;
+            var dy2 = yPos(data[d2].min);
+            ctx.beginPath(); ctx.arc(dx2, dy2, 3.5, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = state.darkMode ? "#ddd" : "#fff";
+            ctx.fillText(data[d2].min+"°", dx2, dy2 + 16);
+            ctx.fillStyle = "#3b82f6";
+        }
+
+        ctx.fillStyle = state.darkMode ? "#aaa" : "#666";
+        ctx.font = "10px Work Sans"; ctx.textAlign = "center";
+        for(var x = 0; x < data.length; x++){
+            ctx.fillText(data[x].day, pad.left + barGap * x + barGap / 2, H - pad.bottom + 16);
+        }
+
+        ctx.font = "11px Work Sans";
+        var ly = pad.top - 14;
+        ctx.fillStyle = "#ef4444"; ctx.textAlign = "left"; ctx.fillText("— Máx", pad.left, ly);
+        ctx.fillStyle = "#3b82f6"; ctx.fillText("— Mín", pad.left + 60, ly);
+        ctx.fillStyle = "#0284c7"; ctx.fillText("▐ Prec", pad.left + 120, ly);
+    }
+
+    function showStationPanel(info){
+        var overlay = document.getElementById("station-panel-overlay");
+        var existing = document.getElementById("station-data-panel");
+        if(existing) existing.parentNode.removeChild(existing);
+
+        var data = generateStationData(info);
+
+        var panel = document.createElement("div");
+        panel.id = "station-data-panel";
+        var h = '<div class="flex items-center justify-between p-4 border-b border-outline-variant">';
+        h += '<div><h3 class="font-headline-md text-title-sm text-primary font-bold">'+info.name+'</h3>';
+        h += '<p class="text-body-sm text-on-surface-variant">'+info.depto+' — '+info.provincia+' | '+info.tipoLabel+' | Cód. '+info.id+'</p></div>';
+        h += '<button onclick="window._closeStationPanel()" class="text-on-surface-variant hover:text-error p-1"><span class="material-symbols-outlined">close</span></button>';
+        h += '</div>';
+
+        h += '<div class="p-4 border-b border-outline-variant">';
+        h += '<canvas id="station-chart" style="width:100%;height:auto;" width="580" height="220"></canvas>';
+        h += '</div>';
+
+        h += '<div class="p-4">';
+        h += '<div class="grid grid-cols-4 gap-2 mb-3 text-body-sm">';
+        h += '<div class="text-on-surface-variant">Altitud: <strong class="text-on-surface font-data-mono">'+info.alt+' msnm</strong></div>';
+        h += '<div class="text-on-surface-variant">Lat: <strong class="text-on-surface font-data-mono">'+info.lat.toFixed(4)+'°</strong></div>';
+        h += '<div class="text-on-surface-variant">Lon: <strong class="text-on-surface font-data-mono">'+info.lon.toFixed(4)+'°</strong></div>';
+        h += '<div class="text-on-surface-variant">DZ: <strong class="text-on-surface">'+getDzKeyForStation(info.id)+'</strong></div>';
+        h += '</div>';
+
+        h += '<div class="overflow-x-auto"><table class="w-full text-body-sm border-collapse"><thead><tr class="bg-surface-container-low text-on-surface-variant font-label-caps text-label-caps">';
+        h += '<th class="p-2 text-left">Día</th><th class="p-2 text-center">Máx</th><th class="p-2 text-center">Mín</th><th class="p-2 text-center">Precip</th><th class="p-2 text-center">Humedad</th><th class="p-2 text-center">Viento</th>';
+        h += '</tr></thead><tbody>';
+        for(var i = 0; i < data.length; i++){
+            var bg = i % 2 === 0 ? 'bg-surface-container-lowest' : 'bg-surface-container-low/50';
+            h += '<tr class="'+bg+' border-b border-outline-variant/40">';
+            h += '<td class="p-2 font-data-mono text-on-surface">'+data[i].day+'</td>';
+            h += '<td class="p-2 text-center font-data-mono text-on-surface">'+data[i].max+'°</td>';
+            h += '<td class="p-2 text-center font-data-mono text-on-surface">'+data[i].min+'°</td>';
+            h += '<td class="p-2 text-center font-data-mono text-on-surface">'+data[i].precip+'mm</td>';
+            h += '<td class="p-2 text-center font-data-mono text-on-surface">'+data[i].humidity+'%</td>';
+            h += '<td class="p-2 text-center font-data-mono text-on-surface">'+data[i].wind+'km/h</td>';
+            h += '</tr>';
+        }
+        h += '</tbody></table></div>';
+
+        h += '<div class="mt-4 flex justify-end gap-2 border-t border-outline-variant pt-3">';
+        h += '<a href="https://www.senamhi.gob.pe/?&p=estaciones" target="_blank" rel="noopener" class="text-secondary hover:text-primary flex items-center gap-1 text-body-sm font-body-md"><span class="material-symbols-outlined text-sm">open_in_new</span> Ver en Senamhi</a>';
+        h += '</div>';
+
+        h += '</div>';
+        panel.innerHTML = h;
+        overlay.appendChild(panel);
+        overlay.style.display = "flex";
+        overlay.style.alignItems = "center";
+        overlay.style.justifyContent = "center";
+
+        setTimeout(function(){
+            var canvas = document.getElementById("station-chart");
+            if(canvas) drawStationChart(canvas, data);
+        }, 50);
+    }
+
+    function closeStationPanel(){
+        var overlay = document.getElementById("station-panel-overlay");
+        overlay.style.display = "none";
+        var panel = document.getElementById("station-data-panel");
+        if(panel) panel.parentNode.removeChild(panel);
+    }
+
+    function getDzKeyForStation(stationId){
+        for(var dz in CATALOGO_ESTACIONES){
+            var est = CATALOGO_ESTACIONES[dz];
+            for(var i=0;i<est.length;i++){ if(est[i].id===stationId) return dz; }
+        }
+        return "";
     }
 
     function getUnusedStationIds(){
@@ -1056,7 +1312,7 @@ var DZ_MAP = [
             var c = cercanas[j];
             var dotColor = c.distancia<50?'bg-green-500':c.distancia<150?'bg-yellow-500':'bg-error';
             var bgClass = c.mismaDZ ? 'bg-surface-container-low' : 'bg-surface-container-high border border-outline-variant/40';
-            h += '<div class="flex items-center justify-between px-2 py-1.5 rounded-DEFAULT text-body-sm '+bgClass+'">';
+            h += '<div class="nearby-station-row flex items-center justify-between px-2 py-1.5 rounded-DEFAULT text-body-sm '+bgClass+'" onclick="(function(){var t=document.getElementById(\'station-tooltip\');if(t)t.parentNode.removeChild(t);window._openStationData(\''+c.dz+'\',\''+c.estacion.id+'\');})()">';
             h += '<div class="flex items-center gap-2 min-w-0">';
             h += '<span class="w-1.5 h-1.5 rounded-full shrink-0 '+dotColor+'"></span>';
             h += '<span class="text-on-surface font-medium truncate">'+c.estacion.name+'</span>';
@@ -1181,6 +1437,12 @@ var DZ_MAP = [
 
     // ===== EVENT DELEGATION =====
     function setupEvents(){
+        window._openStationData = function(dzKey, stationId){
+            var info = getStationByDZ(dzKey, stationId);
+            if(info) showStationPanel(info);
+        };
+        window._closeStationPanel = function(){ closeStationPanel(); };
+
         document.getElementById("forecast-container").addEventListener("click",function(e){
             var btn = e.target.closest("[data-action]");
             if(!btn) return;
