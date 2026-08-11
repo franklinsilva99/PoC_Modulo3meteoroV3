@@ -1,0 +1,68 @@
+# PoC Módulo 3 — Pronóstico Meteorológico SENAMHI
+
+Prototipo funcional de panel de pronóstico meteorológico por Dirección Zonal (DZ) del SENAMHI Perú, usando datos reales de 269 estaciones.
+
+## Funcionalidades
+
+- **14 DZ reales** con 269 estaciones del SENAMHI (datos de `Estaciones.json`)
+- **Tabla de pronóstico dinámica**: agregar/quitar estaciones, editar temperaturas, condición, check e ícono por día
+- **5 botones por estación**: Cercanas (cross-DZ con Haversine), Cambiar estación, Detalles (coordenadas, altitud, tipo), Limpiar pronóstico, Quitar
+- **Panel modal con gráfica**: clic en estación cercana → canvas con temperaturas máx/mín y precipitación de 7 días + tabla de datos simulados
+- **Simulación inteligente**: datos generados según altitud, región (Amazonía/Andes) y tipo de estación (hidrológica, convencional, automática)
+- **Dark mode**: detección automática del sistema + toggle manual
+- **Sidebar responsivo**: colapsable en móvil con overlay
+- **Notificaciones toast**: feedback para todas las acciones
+
+## Cómo ejecutar
+
+Abrir `intpronostico.html` directamente en el navegador (no requiere servidor).
+
+## Estructura
+
+| Archivo | Descripción |
+|---------|-------------|
+| `intpronostico.html` | App principal (~1540 líneas, HTML+CSS+JS vanilla) |
+| `Estaciones.json` | Datos crudos de 269 estaciones (fuente: SENAMHI) |
+| `generar_catalogo.js` | Script Node.js que parsea el JSON, convierte DMS→decimal y agrupa por DZ |
+| `catalogo_data.js` | Catálogo procesado como JS (generado por `generar_catalogo.js`) |
+| `actualizar_html.js` | Script que inyecta el catálogo en el HTML |
+
+## Stack
+
+- **HTML5 + CSS3 + Vanilla JavaScript** (sin frameworks)
+- **Tailwind CSS** (CDN) para estilos
+- **Canvas API** para gráficas del panel de estación
+- **Material Symbols** para iconografía
+- **Google Fonts**: Work Sans, JetBrains Mono
+
+## DZ incluidas
+
+| DZ | Departamentos |
+|----|---------------|
+| SEDE CENTRAL | Lima |
+| DZ 01 | Piura, Tumbes |
+| DZ 02 | Cajamarca, Amazonas, Lambayeque |
+| DZ 03 | La Libertad, Cajamarca |
+| DZ 04 | Áncash, Lima |
+| DZ 05 | Ica, Ayacucho, Huancavelica |
+| DZ 06 | Arequipa |
+| DZ 07 | Tacna, Moquegua |
+| DZ 08 | Loreto |
+| DZ 09 | San Martín |
+| DZ 10 | Huánuco, Ucayali |
+| DZ 11 | Junín, Pasco, Ayacucho, Huancavelica |
+| DZ 12 | Cusco, Apurímac, Madre de Dios |
+| DZ 13 | Puno |
+
+## Tipos de estación
+
+| Código | Descripción |
+|--------|-------------|
+| CO | Convencional |
+| EMA | Automática |
+| MAP | Agrícola Principal |
+| CP | Convencional Principal |
+| PE | Pluviométrica Especial |
+| PLU | Pluviométrica |
+| A | Automática |
+| C | Convencional |
