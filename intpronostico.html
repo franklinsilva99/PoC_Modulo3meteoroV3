@@ -1089,6 +1089,7 @@ var DZ_MAP = [
         h += '<span class="font-body-sm text-body-sm text-primary">Pronóstico registrado el <span class="text-error font-data-mono">'+fmtFechaShort(loc.registeredDate)+'</span></span>';
         h += '</div>';
         h += '<div class="flex items-center gap-1 flex-wrap">';
+        h += '<button data-action="ver-datos" data-location-id="'+loc.id+'" class="station-action-btn text-primary border border-outline-variant hover:bg-surface-container-high bg-primary/10" title="Ver datos de la estación"><span class="material-symbols-outlined text-sm">bar_chart</span> Gráfica</button>';
         h += '<button data-action="nearby" data-location-id="'+loc.id+'" class="station-action-btn text-primary border border-outline-variant hover:bg-surface-container-high" title="Estaciones cercanas"><span class="material-symbols-outlined text-sm">near_me</span> Cercanas</button>';
         h += '<button data-action="change-station" data-location-id="'+loc.id+'" class="station-action-btn text-secondary border border-outline-variant hover:bg-surface-container-high" title="Cambiar estación"><span class="material-symbols-outlined text-sm">swap_horiz</span> Cambiar</button>';
         h += '<button data-action="details" data-location-id="'+loc.id+'" class="station-action-btn text-on-surface-variant border border-outline-variant hover:bg-surface-container-high" title="Detalles de la estación"><span class="material-symbols-outlined text-sm">info</span> Detalles</button>';
@@ -1453,6 +1454,7 @@ var DZ_MAP = [
             if(action==="remove-location"){ removeLocation(locId); return; }
             if(action==="add-day"){ addDay(locId); return; }
             if(action==="remove-day"){ removeDay(locId, dayId); return; }
+            if(action==="ver-datos"){ var stInfo = getEstacionInfo(state.forecast.sector, findLocation(locId).stationId); if(stInfo) showStationPanel(stInfo); return; }
             if(action==="nearby"){ showNearbyStations(locId, btn); return; }
             if(action==="details"){ showStationDetails(locId, btn); return; }
             if(action==="change-station"){ showChangeStationDropdown(locId, btn); return; }
