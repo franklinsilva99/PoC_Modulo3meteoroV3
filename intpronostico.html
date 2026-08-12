@@ -1036,7 +1036,9 @@ var DZ_MAP = [
         h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Fecha de envío</label><div class="font-data-mono text-body-sm px-3 py-2 bg-surface-container-low border border-outline-variant rounded-DEFAULT text-center">'+(f.sendDate?fmtDateTime(f.sendDate):"-")+'</div></div>';
         h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Válido a partir de</label><div class="font-data-mono text-body-sm px-3 py-2 bg-surface-container-low border border-outline-variant rounded-DEFAULT">'+fmtFechaShort(f.validFrom)+'</div></div>';
         h += '</div></div>';
+        h += '<div id="confirm-summary" class="mt-4 pt-4 border-t border-outline-variant col-span-full"></div>';
         document.getElementById("metadata-container").innerHTML = h;
+        renderConfirmationSummary();
     }
 
     function renderForecastTable(){
@@ -1072,6 +1074,7 @@ var DZ_MAP = [
         }
         h += '</div></div>';
         document.getElementById("forecast-container").innerHTML = h;
+        renderConfirmationSummary();
     }
 
     function renderLocation(loc){
@@ -1370,6 +1373,34 @@ var DZ_MAP = [
         day[field] = value;
     }
 
+    function getConfirmationSummary(){
+        var locs = state.forecast.locations;
+        var total = 0, confirmed = 0;
+        for(var i=0;i<locs.length;i++){
+            for(var j=0;j<locs[i].days.length;j++){
+                total++;
+                if(locs[i].days[j].checked) confirmed++;
+            }
+        }
+        return { total: total, confirmed: confirmed };
+    }
+
+    function renderConfirmationSummary(){
+        var el = document.getElementById("confirm-summary");
+        if(!el) return;
+        var s = getConfirmationSummary();
+        var pct = s.total > 0 ? Math.round((s.confirmed / s.total) * 100) : 0;
+        var h = '<div class="flex flex-col gap-2">';
+        h += '<div class="flex items-center justify-between">';
+        h += '<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Días confirmados</span>';
+        h += '<span class="font-data-mono text-body-sm text-on-surface">'+s.confirmed+' / '+s.total+' ('+pct+'%)</span>';
+        h += '</div>';
+        h += '<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">';
+        h += '<div class="h-full bg-secondary transition-all" style="width:'+pct+'%"></div>';
+        h += '</div></div>';
+        el.innerHTML = h;
+    }
+
     function saveForecast(){
         state.forecast.sendDate = new Date();
         state.forecast.openingDate = new Date();
@@ -1469,6 +1500,7 @@ var DZ_MAP = [
             var dayId = el.dataset.dayId;
             var value = el.type==="checkbox" ? el.checked : el.value;
             updateDayField(locId, dayId, field, value);
+            if(field==="checked") renderConfirmationSummary();
         });
 
         document.getElementById("forecast-container").addEventListener("input",function(e){
