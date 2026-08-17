@@ -32,6 +32,25 @@ function titleCase(s) {
   }).join(" ");
 }
 
+// Normalizes names: underscores → spaces and collapses whitespace.
+function normalizeText(s) {
+  if (!s) return s;
+  return String(s).replace(/_/g, " ").replace(/\s+/g, " ").trim();
+}
+
+// Fixes common missing accents (applied after titleCase).
+function fixAccents(s) {
+  if (!s) return s;
+  return String(s)
+    .replace(/\bMartin\b/g, "Martín")
+    .replace(/\bRamon\b/g, "Ramón")
+    .replace(/\bHuanuco\b/g, "Huánuco")
+    .replace(/\bJunin\b/g, "Junín")
+    .replace(/\bApurimac\b/g, "Apurímac")
+    .replace(/\bMaranon\b/g, "Marañón")
+    .replace(/\bAncash\b/g, "Áncash");
+}
+
 // Parses a coordinate that may be decimal or DMS.
 // Peru is entirely in the S/W hemisphere, so when no direction letter
 // is present the value is assumed negative (lat: S, lon: O).
@@ -120,9 +139,9 @@ for (const row of data) {
 
   dzData[currentDZ].push({
     id: makeId(row),
-    name: row["ESTACIÓN"],
-    depto: titleCase(row.DEPARTAMENTO),
-    provincia: row.PROVINCIA,
+    name: fixAccents(titleCase(normalizeText(row["ESTACIÓN"]))),
+    depto: fixAccents(titleCase(normalizeText(row.DEPARTAMENTO))),
+    provincia: fixAccents(titleCase(normalizeText(row.PROVINCIA))),
     tipo: tipo,
     tipoLabel: tipoLabel,
     alt: (Number(row["ALTITUD (m)"]) || 0),
