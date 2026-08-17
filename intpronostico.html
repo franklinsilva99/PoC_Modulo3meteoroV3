@@ -335,6 +335,15 @@
     var idCounter = 0;
     function uid(){ return "id_"+Date.now()+"_"+(++idCounter); }
 
+    function esc(s){
+        return String(s == null ? "" : s)
+            .replace(/&/g,"&amp;")
+            .replace(/</g,"&lt;")
+            .replace(/>/g,"&gt;")
+            .replace(/"/g,"&quot;")
+            .replace(/'/g,"&#39;");
+    }
+
     function fmtFecha(fecha){ return DIAS_SEMANA[fecha.getDay()]+" "+fecha.getDate()+" "+MESES[fecha.getMonth()].substring(0,3); }
     function fmtFechaFull(fecha){ return fecha.getDate()+" de "+MESES[fecha.getMonth()]+" del "+fecha.getFullYear(); }
     function fmtFechaShort(fecha){ return ("0"+fecha.getDate()).slice(-2)+"/"+("0"+(fecha.getMonth()+1)).slice(-2)+"/"+fecha.getFullYear(); }
@@ -541,8 +550,8 @@
         var panel = document.createElement("div");
         panel.id = "station-data-panel";
         var h = '<div class="flex items-center justify-between p-4 border-b border-outline-variant">';
-        h += '<div><h3 class="font-headline-md text-title-sm text-primary font-bold">'+info.name+'</h3>';
-        h += '<p class="text-body-sm text-on-surface-variant">'+info.depto+' — '+info.provincia+' | '+info.tipoLabel+' | Cód. '+info.id+'</p></div>';
+        h += '<div><h3 class="font-headline-md text-title-sm text-primary font-bold">'+esc(info.name)+'</h3>';
+        h += '<p class="text-body-sm text-on-surface-variant">'+esc(info.depto)+' — '+esc(info.provincia)+' | '+esc(info.tipoLabel)+' | Cód. '+esc(info.id)+'</p></div>';
         h += '<button onclick="window._closeStationPanel()" class="text-on-surface-variant hover:text-error p-1"><span class="material-symbols-outlined">close</span></button>';
         h += '</div>';
 
@@ -552,10 +561,10 @@
 
         h += '<div class="p-4">';
         h += '<div class="grid grid-cols-4 gap-2 mb-3 text-body-sm">';
-        h += '<div class="text-on-surface-variant">Altitud: <strong class="text-on-surface font-data-mono">'+info.alt+' msnm</strong></div>';
-        h += '<div class="text-on-surface-variant">Lat: <strong class="text-on-surface font-data-mono">'+info.lat.toFixed(4)+'°</strong></div>';
-        h += '<div class="text-on-surface-variant">Lon: <strong class="text-on-surface font-data-mono">'+info.lon.toFixed(4)+'°</strong></div>';
-        h += '<div class="text-on-surface-variant">DZ: <strong class="text-on-surface">'+getDzKeyForStation(info.id)+'</strong></div>';
+        h += '<div class="text-on-surface-variant">Altitud: <strong class="text-on-surface font-data-mono">'+esc(info.alt)+' msnm</strong></div>';
+        h += '<div class="text-on-surface-variant">Lat: <strong class="text-on-surface font-data-mono">'+esc(info.lat.toFixed(4))+'°</strong></div>';
+        h += '<div class="text-on-surface-variant">Lon: <strong class="text-on-surface font-data-mono">'+esc(info.lon.toFixed(4))+'°</strong></div>';
+        h += '<div class="text-on-surface-variant">DZ: <strong class="text-on-surface">'+esc(getDzKeyForStation(info.id))+'</strong></div>';
         h += '</div>';
 
         h += '<div class="overflow-x-auto"><table class="w-full text-body-sm border-collapse"><thead><tr class="bg-surface-container-low text-on-surface-variant font-label-caps text-label-caps">';
@@ -697,11 +706,11 @@
         h += '<div class="bg-surface-container-lowest border border-outline-variant rounded p-4 grid grid-cols-1 md:grid-cols-3 gap-6 shadow-sm">';
         h += '<div class="flex flex-col gap-4">';
         h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Fecha de emisión</label><div class="font-data-mono text-body-sm px-3 py-2 bg-surface-container-low border border-outline-variant rounded">'+fmtFechaFull(f.emissionDate)+'</div></div>';
-        h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Pronosticador</label><div class="font-body-md text-body-sm px-3 py-2 bg-surface-container-low border border-outline-variant rounded truncate">'+f.pronosticador+'</div></div>';
+        h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Pronosticador</label><div class="font-body-md text-body-sm px-3 py-2 bg-surface-container-low border border-outline-variant rounded truncate">'+esc(f.pronosticador)+'</div></div>';
         h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Sector (DZ)</label><select data-action="update-sector" class="form-select w-full font-body-md text-body-sm px-3 py-2 bg-surface-container-lowest border border-outline rounded focus:border-secondary focus:ring-1 focus:ring-secondary outline-none">';
         for(var i=0;i<DZ_MAP.length;i++){
             var dz = DZ_MAP[i];
-            h += '<option value="'+dz.dz+'"'+(f.sector===dz.dz?' selected':'')+'>'+dz.dz+' - '+dz.deptos.join(", ")+' ('+dz.count+' est.)</option>';
+            h += '<option value="'+dz.dz+'"'+(f.sector===dz.dz?' selected':'')+'>'+esc(dz.dz)+' - '+esc(dz.deptos.join(", "))+' ('+dz.count+' est.)</option>';
         }
         h += '</select><span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">'+totalEstaciones+' estaciones registradas en esta DZ</span></div></div>';
         h += '<div class="flex flex-col gap-4">';
@@ -739,16 +748,16 @@
         h += '</div>';
         h += '<div class="p-3 border-t border-outline-variant flex justify-center items-center gap-3 flex-wrap">';
         if(unused.length>0){
-            h += '<select id="add-station-select" class="form-select font-body-md text-body-sm px-3 py-2 bg-surface-container-lowest border border-outline rounded focus:border-secondary focus:ring-1 focus:ring-secondary outline-none min-w-[260px]"><option value="">-- Seleccionar estación de '+f.sector+' --</option>';
+            h += '<select id="add-station-select" class="form-select font-body-md text-body-sm px-3 py-2 bg-surface-container-lowest border border-outline rounded focus:border-secondary focus:ring-1 focus:ring-secondary outline-none min-w-[260px]"><option value="">-- Seleccionar estación de '+esc(f.sector)+' --</option>';
             for(var k=0;k<unused.length;k++){
                 var u = unused[k];
-                h += '<option value="'+u.id+'">'+u.name+' ('+u.alt+'msnm, '+u.tipoLabel+', '+u.provincia+')</option>';
+                h += '<option value="'+u.id+'">'+esc(u.name)+' ('+esc(u.alt)+'msnm, '+esc(u.tipoLabel)+', '+esc(u.provincia)+')</option>';
             }
             h += '</select>';
             h += '<button id="btn-add-station" class="bg-secondary text-on-secondary hover:bg-secondary/80 px-4 py-2 rounded flex items-center gap-2 transition-colors font-title-sm text-body-sm">';
             h += '<span class="material-symbols-outlined text-sm">add_location_alt</span> Agregar estación</button>';
         } else {
-            h += '<span class="text-on-surface-variant text-body-sm font-body-sm">Todas las estaciones de '+f.sector+' han sido agregadas</span>';
+            h += '<span class="text-on-surface-variant text-body-sm font-body-sm">Todas las estaciones de '+esc(f.sector)+' han sido agregadas</span>';
         }
         h += '</div></div>';
         document.getElementById("forecast-container").innerHTML = h;
@@ -761,11 +770,11 @@
         var h = '<div class="flex flex-col">';
         h += '<div class="bg-surface-container-high/50 p-2 px-4 flex justify-between items-center border-b border-outline-variant flex-wrap gap-y-2">';
         h += '<div class="flex items-center gap-3 flex-wrap">';
-        h += '<span class="font-title-sm text-body-md font-bold text-on-surface">'+loc.name+'</span>';
+        h += '<span class="font-title-sm text-body-md font-bold text-on-surface">'+esc(loc.name)+'</span>';
         if(info){
-            h += '<span class="text-body-sm text-on-surface-variant">'+info.alt+'msnm</span>';
-            h += '<span class="text-body-sm text-on-surface-variant">'+info.tipoLabel+'</span>';
-            h += '<span class="text-body-sm text-on-surface-variant text-xs">'+info.provincia+'</span>';
+            h += '<span class="text-body-sm text-on-surface-variant">'+esc(info.alt)+'msnm</span>';
+            h += '<span class="text-body-sm text-on-surface-variant">'+esc(info.tipoLabel)+'</span>';
+            h += '<span class="text-body-sm text-on-surface-variant text-xs">'+esc(info.provincia)+'</span>';
         }
         h += '<span class="font-body-sm text-body-sm text-primary">Pronóstico registrado el <span class="text-error font-data-mono">'+fmtFechaShort(loc.registeredDate)+'</span></span>';
         h += '</div>';
@@ -794,7 +803,7 @@
         h += '<div class="px-2 font-body-md text-body-sm text-on-surface-variant flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-secondary block shrink-0"></span> '+getDayLabel(day.date)+'</div>';
         h += '<div class="px-2"><input data-field="max" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="w-full text-center font-data-mono px-2 py-1 border border-outline rounded focus:border-secondary focus:ring-1 focus:ring-secondary text-sm" type="number" value="'+day.max+'"></div>';
         h += '<div class="px-2"><input data-field="min" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="w-full text-center font-data-mono px-2 py-1 border border-outline rounded focus:border-secondary focus:ring-1 focus:ring-secondary text-sm" type="number" value="'+day.min+'"></div>';
-        h += '<div class="px-2"><textarea data-field="condition" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="w-full px-2 py-1 border border-outline rounded focus:border-secondary focus:ring-1 focus:ring-secondary text-sm resize-y min-h-[36px] font-body-sm text-on-surface-variant" rows="1">'+day.condition+'</textarea></div>';
+        h += '<div class="px-2"><textarea data-field="condition" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="w-full px-2 py-1 border border-outline rounded focus:border-secondary focus:ring-1 focus:ring-secondary text-sm resize-y min-h-[36px] font-body-sm text-on-surface-variant" rows="1">'+esc(day.condition)+'</textarea></div>';
         h += '<div class="px-2 flex justify-center"><input data-field="checked" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="w-4 h-4 text-secondary border-outline rounded focus:ring-secondary" type="checkbox"'+(day.checked?' checked':'')+'></div>';
         h += '<div class="px-2"><select data-field="icon" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="w-full text-center font-body-sm px-1 py-1 border border-outline rounded focus:border-secondary focus:ring-1 focus:ring-secondary text-sm bg-surface-container-lowest">'+iconsOptions+'</select></div>';
         h += '<div class="px-2 flex justify-center"><button data-action="remove-day" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="text-error/70 hover:text-error p-1 rounded transition-colors" title="Eliminar día"><span class="material-symbols-outlined text-sm">close</span></button></div>';
@@ -950,16 +959,16 @@
         var info = getEstacionInfo(state.forecast.sector, loc.stationId);
         if(!info) return;
         var h = '<div class="flex flex-col gap-2">';
-        h += '<div class="flex items-center justify-between"><span class="font-title-sm text-body-md font-bold text-on-surface">'+info.name+'</span><button onclick="(function(){var t=document.getElementById(\'station-tooltip\');if(t)t.parentNode.removeChild(t);})()" class="text-on-surface-variant hover:text-error"><span class="material-symbols-outlined text-sm">close</span></button></div>';
+        h += '<div class="flex items-center justify-between"><span class="font-title-sm text-body-md font-bold text-on-surface">'+esc(info.name)+'</span><button onclick="(function(){var t=document.getElementById(\'station-tooltip\');if(t)t.parentNode.removeChild(t);})()" class="text-on-surface-variant hover:text-error"><span class="material-symbols-outlined text-sm">close</span></button></div>';
         h += '<div class="border-t border-outline-variant/50 my-1"></div>';
         h += '<div class="grid grid-cols-2 gap-2 text-body-sm">';
-        h += '<span class="text-on-surface-variant">Provincia:</span><span class="text-on-surface">'+info.provincia+'</span>';
-        h += '<span class="text-on-surface-variant">Departamento:</span><span class="text-on-surface">'+info.depto+'</span>';
-        h += '<span class="text-on-surface-variant">Tipo:</span><span class="text-on-surface">'+info.tipoLabel+'</span>';
-        h += '<span class="text-on-surface-variant">Código:</span><span class="text-on-surface font-data-mono">'+info.id+'</span>';
-        h += '<span class="text-on-surface-variant">Altitud:</span><span class="text-on-surface font-data-mono">'+info.alt+' msnm</span>';
-        h += '<span class="text-on-surface-variant">Latitud:</span><span class="text-on-surface font-data-mono">'+info.lat.toFixed(4)+'°</span>';
-        h += '<span class="text-on-surface-variant">Longitud:</span><span class="text-on-surface font-data-mono">'+info.lon.toFixed(4)+'°</span>';
+        h += '<span class="text-on-surface-variant">Provincia:</span><span class="text-on-surface">'+esc(info.provincia)+'</span>';
+        h += '<span class="text-on-surface-variant">Departamento:</span><span class="text-on-surface">'+esc(info.depto)+'</span>';
+        h += '<span class="text-on-surface-variant">Tipo:</span><span class="text-on-surface">'+esc(info.tipoLabel)+'</span>';
+        h += '<span class="text-on-surface-variant">Código:</span><span class="text-on-surface font-data-mono">'+esc(info.id)+'</span>';
+        h += '<span class="text-on-surface-variant">Altitud:</span><span class="text-on-surface font-data-mono">'+esc(info.alt)+' msnm</span>';
+        h += '<span class="text-on-surface-variant">Latitud:</span><span class="text-on-surface font-data-mono">'+esc(info.lat.toFixed(4))+'°</span>';
+        h += '<span class="text-on-surface-variant">Longitud:</span><span class="text-on-surface font-data-mono">'+esc(info.lon.toFixed(4))+'°</span>';
         h += '</div>';
         h += '<div class="border-t border-outline-variant/50 my-1"></div>';
         h += '<span class="text-body-sm text-on-surface-variant">Días de pronóstico: <strong>'+loc.days.length+'</strong></span>';
@@ -990,11 +999,11 @@
         for(var k=0;k<cercanas.length;k++){ if(cercanas[k].mismaDZ) enDZ++; else fueraDZ++; }
 
         var h = '<div class="flex flex-col gap-2">';
-        h += '<div class="flex items-center justify-between"><span class="font-title-sm text-body-md font-bold text-on-surface">Estaciones cercanas a '+info.name+'</span><button onclick="(function(){var t=document.getElementById(\'station-tooltip\');if(t)t.parentNode.removeChild(t);})()" class="text-on-surface-variant hover:text-error"><span class="material-symbols-outlined text-sm">close</span></button></div>';
+        h += '<div class="flex items-center justify-between"><span class="font-title-sm text-body-md font-bold text-on-surface">Estaciones cercanas a '+esc(info.name)+'</span><button onclick="(function(){var t=document.getElementById(\'station-tooltip\');if(t)t.parentNode.removeChild(t);})()" class="text-on-surface-variant hover:text-error"><span class="material-symbols-outlined text-sm">close</span></button></div>';
         h += '<div class="border-t border-outline-variant/50 my-1"></div>';
-        h += '<span class="text-body-sm text-on-surface-variant">Top '+cercanas.length+' más cercanas — '+enDZ+' en '+sector+' + '+fueraDZ+' en otras DZ</span>';
+        h += '<span class="text-body-sm text-on-surface-variant">Top '+cercanas.length+' más cercanas — '+enDZ+' en '+esc(sector)+' + '+fueraDZ+' en otras DZ</span>';
         if(fueraDZ>0){
-            h += '<div class="flex items-center gap-3 text-xs text-on-surface-variant"><span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary/30 border border-primary/50"></span> '+sector+'</span><span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-surface-container-high border border-outline-variant"></span> Otra DZ</span></div>';
+            h += '<div class="flex items-center gap-3 text-xs text-on-surface-variant"><span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary/30 border border-primary/50"></span> '+esc(sector)+'</span><span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-surface-container-high border border-outline-variant"></span> Otra DZ</span></div>';
         }
         h += '<div class="flex flex-col gap-1 max-h-[280px] overflow-y-auto">';
         for(var j=0;j<cercanas.length;j++){
@@ -1004,11 +1013,11 @@
             h += '<div class="nearby-station-row flex items-center justify-between px-2 py-1.5 rounded text-body-sm '+bgClass+'" onclick="(function(){var t=document.getElementById(\'station-tooltip\');if(t)t.parentNode.removeChild(t);window._openStationData(\''+c.dz+'\',\''+c.estacion.id+'\');})()">';
             h += '<div class="flex items-center gap-2 min-w-0">';
             h += '<span class="w-1.5 h-1.5 rounded-full shrink-0 '+dotColor+'"></span>';
-            h += '<span class="text-on-surface font-medium truncate">'+c.estacion.name+'</span>';
+            h += '<span class="text-on-surface font-medium truncate">'+esc(c.estacion.name)+'</span>';
             if(!c.mismaDZ){
-                h += '<span class="text-xs shrink-0 px-1.5 py-0.5 rounded text-on-secondary bg-secondary/70 font-data-mono">'+c.dz+'</span>';
+                h += '<span class="text-xs shrink-0 px-1.5 py-0.5 rounded text-on-secondary bg-secondary/70 font-data-mono">'+esc(c.dz)+'</span>';
             }
-            h += '<span class="text-on-surface-variant text-xs truncate">('+c.estacion.alt+'msnm, '+c.estacion.tipoLabel+')</span>';
+            h += '<span class="text-on-surface-variant text-xs truncate">('+esc(c.estacion.alt)+'msnm, '+esc(c.estacion.tipoLabel)+')</span>';
             h += '</div>';
             h += '<span class="font-data-mono text-on-surface-variant text-xs shrink-0 ml-2">'+c.distancia+' km</span>';
             h += '</div>';
@@ -1026,12 +1035,12 @@
         var h = '<div class="flex flex-col gap-2">';
         h += '<span class="font-title-sm text-body-md font-bold text-on-surface">Cambiar estación</span>';
         h += '<div class="border-t border-outline-variant/50 my-1"></div>';
-        h += '<span class="text-body-sm text-on-surface-variant">Seleccione la estación por la cual reemplazar <strong>'+loc.name+'</strong>:</span>';
+        h += '<span class="text-body-sm text-on-surface-variant">Seleccione la estación por la cual reemplazar <strong>'+esc(loc.name)+'</strong>:</span>';
         h += '<select id="change-station-select" class="form-select w-full font-body-md text-body-sm px-3 py-1.5 bg-surface-container-lowest border border-outline rounded focus:border-secondary outline-none">';
         h += '<option value="">-- Seleccionar --</option>';
         for(var i=0;i<todas.length;i++){
             var sel = todas[i].id===loc.stationId?' selected':'';
-            h += '<option value="'+todas[i].id+'"'+sel+'>'+todas[i].name+' ('+todas[i].alt+'msnm, '+todas[i].tipoLabel+')</option>';
+            h += '<option value="'+todas[i].id+'"'+sel+'>'+esc(todas[i].name)+' ('+esc(todas[i].alt)+'msnm, '+esc(todas[i].tipoLabel)+')</option>';
         }
         h += '</select>';
         h += '<button id="btn-confirm-change" class="bg-secondary text-on-secondary px-3 py-1.5 rounded flex items-center justify-center gap-2 text-body-sm font-body-md hover:bg-secondary/80 transition-colors mt-1">';
@@ -1088,15 +1097,84 @@
 
     function saveForecast(){
         state.forecast.sendDate = new Date();
+        try {
+            var payload = {
+                sector: state.forecast.sector,
+                zone: state.forecast.zone,
+                emissionDate: state.forecast.emissionDate.getTime(),
+                openingDate: state.forecast.openingDate.getTime(),
+                sendDate: state.forecast.sendDate.getTime(),
+                validFrom: state.forecast.validFrom.getTime(),
+                pronosticador: state.forecast.pronosticador,
+                locations: state.forecast.locations.map(function(l){
+                    return {
+                        id: l.id,
+                        stationId: l.stationId,
+                        name: l.name,
+                        registeredDate: l.registeredDate.getTime(),
+                        days: l.days.map(function(d){
+                            return {
+                                id: d.id,
+                                date: d.date.getTime(),
+                                max: d.max,
+                                min: d.min,
+                                condition: d.condition,
+                                checked: d.checked,
+                                icon: d.icon
+                            };
+                        })
+                    };
+                })
+            };
+            localStorage.setItem("pronostico_dz", JSON.stringify(payload));
+        } catch(e) {}
         renderAll();
         toast("Pronóstico guardado exitosamente","success");
     }
 
+    function loadForecast(){
+        try {
+            var raw = localStorage.getItem("pronostico_dz");
+            if(!raw) return false;
+            var d = JSON.parse(raw);
+            if(!d || !d.locations) return false;
+            state.forecast.sector = d.sector;
+            state.forecast.zone = d.zone;
+            state.forecast.emissionDate = new Date(d.emissionDate);
+            state.forecast.openingDate = new Date(d.openingDate);
+            state.forecast.sendDate = d.sendDate ? new Date(d.sendDate) : null;
+            state.forecast.validFrom = new Date(d.validFrom);
+            state.forecast.pronosticador = d.pronosticador;
+            state.forecast.locations = d.locations.map(function(l){
+                return {
+                    id: l.id,
+                    stationId: l.stationId,
+                    name: l.name,
+                    registeredDate: new Date(l.registeredDate),
+                    days: l.days.map(function(day){
+                        return {
+                            id: day.id,
+                            date: new Date(day.date),
+                            max: day.max,
+                            min: day.min,
+                            condition: day.condition,
+                            checked: day.checked,
+                            icon: day.icon
+                        };
+                    })
+                };
+            });
+            return true;
+        } catch(e){
+            return false;
+        }
+    }
+
     function onChangeSector(newSector){
         state.forecast.sector = newSector;
-        state.forecast.locations = [];
+        initForecastData();
         renderAll();
-        toast("DZ cambiada a "+newSector+". Agregue estaciones para iniciar el pronóstico.","info");
+        toast("DZ cambiada a "+newSector+". Se cargaron las 3 primeras estaciones.","info");
     }
 
     // ===== DARK MODE =====
@@ -1146,7 +1224,7 @@
         var container = document.getElementById("toast-container");
         var el = document.createElement("div");
         el.className = "toast flex items-center gap-2 px-4 py-3 rounded text-white text-body-sm font-body-md shadow-lg pointer-events-auto "+bg;
-        el.innerHTML = '<span class="material-symbols-outlined text-sm">'+icn+'</span><span>'+message+'</span>';
+        el.innerHTML = '<span class="material-symbols-outlined text-sm">'+icn+'</span><span>'+esc(message)+'</span>';
         container.appendChild(el);
         setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },3000);
     }
@@ -1248,7 +1326,9 @@
 
     function init(){
         initDarkMode();
-        initForecastData();
+        if(!loadForecast()){
+            initForecastData();
+        }
         renderAll();
         setupEvents();
     }
