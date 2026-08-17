@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="light">
+<html lang="es">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -64,8 +64,7 @@
                 "borderRadius": {
                     "DEFAULT": "0.125rem",
                     "lg": "0.25rem",
-                    "xl": "0.5rem",
-                    "full": "0.75rem"
+                    "xl": "0.5rem"
                 },
                 "spacing": {
                     "stack_md": "16px",
@@ -227,7 +226,7 @@
 
 <div class="flex flex-1 pt-[64px]">
     <div id="sidebar-overlay"></div>
-    <aside id="sidebar" class="hidden md:flex bg-surface-container-lowest text-secondary font-title-sm text-title-sm fixed left-0 top-header_height h-[calc(100vh-header_height)] w-sidebar_width border-r border-outline-variant flex-col w-sidebar_width h-full z-40">
+    <aside id="sidebar" class="hidden md:flex bg-surface-container-lowest text-secondary font-title-sm text-title-sm fixed left-0 top-header_height h-[calc(100vh-64px)] w-sidebar_width border-r border-outline-variant flex-col z-40">
         <div class="p-6 pb-2 border-b border-outline-variant/30 flex items-center gap-3">
             <div class="w-10 h-10 bg-primary/10 rounded flex items-center justify-center text-primary">
                 <span class="material-symbols-outlined fill">admin_panel_settings</span>
@@ -240,25 +239,25 @@
         <nav class="flex-1 overflow-y-auto py-4">
             <ul class="flex flex-col gap-1 px-2">
                 <li>
-                    <a class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT bg-secondary-fixed text-on-secondary-fixed border-l-4 border-secondary font-semibold group transition-all hover:translate-x-1 nav-link" href="#">
+                    <a class="flex items-center gap-3 px-4 py-3 rounded bg-secondary-fixed text-on-secondary-fixed border-l-4 border-secondary font-semibold group transition-all hover:translate-x-1 nav-link" href="#">
                         <span class="material-symbols-outlined text-secondary">analytics</span>
                         <span>COGA</span>
                     </a>
                 </li>
                 <li>
-                    <a class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high transition-all border-l-4 border-transparent group hover:translate-x-1 nav-link" href="#">
+                    <a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant hover:bg-surface-container-high transition-all border-l-4 border-transparent group hover:translate-x-1 nav-link" href="#">
                         <span class="material-symbols-outlined group-hover:text-primary transition-colors">cloud</span>
                         <span>PRONÓSTICO</span>
                     </a>
                 </li>
                 <li>
-                    <a class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high transition-all border-l-4 border-transparent group hover:translate-x-1 nav-link" href="#">
+                    <a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant hover:bg-surface-container-high transition-all border-l-4 border-transparent group hover:translate-x-1 nav-link" href="#">
                         <span class="material-symbols-outlined group-hover:text-primary transition-colors">description</span>
                         <span>PUBLICACIONES</span>
                     </a>
                 </li>
                 <li>
-                    <a class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high transition-all border-l-4 border-transparent group hover:translate-x-1 nav-link" href="#">
+                    <a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant hover:bg-surface-container-high transition-all border-l-4 border-transparent group hover:translate-x-1 nav-link" href="#">
                         <span class="material-symbols-outlined group-hover:text-primary transition-colors">web</span>
                         <span>PÁGINA</span>
                     </a>
@@ -268,13 +267,13 @@
         <div class="border-t border-outline-variant p-4">
             <ul class="flex flex-col gap-1">
                 <li>
-                    <a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high transition-all border-l-4 border-transparent group text-body-sm nav-link" href="#">
+                    <a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high transition-all border-l-4 border-transparent group text-body-sm nav-link" href="#">
                         <span class="material-symbols-outlined text-sm">settings</span>
                         <span>Ajustes</span>
                     </a>
                 </li>
                 <li>
-                    <a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high transition-all border-l-4 border-transparent group text-body-sm nav-link" href="#">
+                    <a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high transition-all border-l-4 border-transparent group text-body-sm nav-link" href="#">
                         <span class="material-symbols-outlined text-sm">help</span>
                         <span>Ayuda</span>
                     </a>
@@ -284,24 +283,24 @@
     </aside>
 
     <main class="flex-1 md:ml-sidebar_width p-margin_page w-full min-w-0 flex flex-col gap-stack_md">
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-outline-variant bg-surface-container-lowest p-4 rounded-DEFAULT shadow-sm">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-outline-variant bg-surface-container-lowest p-4 rounded shadow-sm">
             <h2 id="page-title" class="font-headline-md text-headline-md text-primary flex items-center gap-2">
                 <span class="material-symbols-outlined text-secondary">cloud_queue</span>
                 Pronóstico DZ 8 - Loreto
             </h2>
             <div class="flex items-center gap-2 flex-wrap">
-                <button id="btn-dark-mode" class="bg-surface-container-high text-on-surface-variant hover:bg-surface-dim p-2 rounded-DEFAULT flex items-center justify-center transition-colors border border-outline" title="Cambiar tema">
+                <button id="btn-dark-mode" class="bg-surface-container-high text-on-surface-variant hover:bg-surface-dim p-2 rounded flex items-center justify-center transition-colors border border-outline" title="Cambiar tema">
                     <span id="dark-mode-icon" class="material-symbols-outlined text-sm">dark_mode</span>
                 </button>
-                <button id="btn-save" class="bg-primary text-on-primary hover:bg-primary-container px-4 py-2 rounded-DEFAULT flex items-center gap-2 transition-colors font-title-sm text-body-sm border border-primary">
+                <button id="btn-save" class="bg-primary text-on-primary hover:bg-primary-container px-4 py-2 rounded flex items-center gap-2 transition-colors font-title-sm text-body-sm border border-primary">
                     <span class="material-symbols-outlined text-sm">save</span>
                     Guardar
                 </button>
-                <button id="btn-back" class="bg-surface-container-lowest text-primary hover:bg-surface-container-low px-4 py-2 rounded-DEFAULT flex items-center gap-2 transition-colors font-title-sm text-body-sm border border-outline">
+                <button id="btn-back" class="bg-surface-container-lowest text-primary hover:bg-surface-container-low px-4 py-2 rounded flex items-center gap-2 transition-colors font-title-sm text-body-sm border border-outline">
                     <span class="material-symbols-outlined text-sm">arrow_back</span>
                     Atrás
                 </button>
-                <button id="btn-close" class="bg-error/10 text-error hover:bg-error/20 p-2 rounded-DEFAULT flex items-center justify-center transition-colors border border-error/30" title="Cerrar">
+                <button id="btn-close" class="bg-error/10 text-error hover:bg-error/20 p-2 rounded flex items-center justify-center transition-colors border border-error/30" title="Cerrar">
                     <span class="material-symbols-outlined text-sm">close</span>
                 </button>
             </div>
@@ -695,25 +694,25 @@
         var f = state.forecast;
         var totalEstaciones = getEstacionesDZ(f.sector).length;
         var h = "";
-        h += '<div class="bg-surface-container-lowest border border-outline-variant rounded-DEFAULT p-4 grid grid-cols-1 md:grid-cols-3 gap-6 shadow-sm">';
+        h += '<div class="bg-surface-container-lowest border border-outline-variant rounded p-4 grid grid-cols-1 md:grid-cols-3 gap-6 shadow-sm">';
         h += '<div class="flex flex-col gap-4">';
-        h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Fecha de emisión</label><div class="font-data-mono text-body-sm px-3 py-2 bg-surface-container-low border border-outline-variant rounded-DEFAULT">'+fmtFechaFull(f.emissionDate)+'</div></div>';
-        h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Pronosticador</label><div class="font-body-md text-body-sm px-3 py-2 bg-surface-container-low border border-outline-variant rounded-DEFAULT truncate">'+f.pronosticador+'</div></div>';
-        h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Sector (DZ)</label><select data-action="update-sector" class="form-select w-full font-body-md text-body-sm px-3 py-2 bg-surface-container-lowest border border-outline rounded-DEFAULT focus:border-secondary focus:ring-1 focus:ring-secondary outline-none">';
+        h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Fecha de emisión</label><div class="font-data-mono text-body-sm px-3 py-2 bg-surface-container-low border border-outline-variant rounded">'+fmtFechaFull(f.emissionDate)+'</div></div>';
+        h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Pronosticador</label><div class="font-body-md text-body-sm px-3 py-2 bg-surface-container-low border border-outline-variant rounded truncate">'+f.pronosticador+'</div></div>';
+        h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Sector (DZ)</label><select data-action="update-sector" class="form-select w-full font-body-md text-body-sm px-3 py-2 bg-surface-container-lowest border border-outline rounded focus:border-secondary focus:ring-1 focus:ring-secondary outline-none">';
         for(var i=0;i<DZ_MAP.length;i++){
             var dz = DZ_MAP[i];
             h += '<option value="'+dz.dz+'"'+(f.sector===dz.dz?' selected':'')+'>'+dz.dz+' - '+dz.deptos.join(", ")+' ('+dz.count+' est.)</option>';
         }
         h += '</select><span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">'+totalEstaciones+' estaciones registradas en esta DZ</span></div></div>';
         h += '<div class="flex flex-col gap-4">';
-        h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Fecha de apertura</label><div class="font-data-mono text-body-sm px-3 py-2 bg-surface-container-low border border-outline-variant rounded-DEFAULT">'+fmtDateTime(f.openingDate)+'</div></div>';
-        h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Zona</label><select data-action="update-zone" class="form-select w-full font-body-md text-body-sm px-3 py-2 bg-surface-container-lowest border border-outline rounded-DEFAULT focus:border-secondary focus:ring-1 focus:ring-secondary outline-none">';
+        h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Fecha de apertura</label><div class="font-data-mono text-body-sm px-3 py-2 bg-surface-container-low border border-outline-variant rounded">'+fmtDateTime(f.openingDate)+'</div></div>';
+        h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Zona</label><select data-action="update-zone" class="form-select w-full font-body-md text-body-sm px-3 py-2 bg-surface-container-lowest border border-outline rounded focus:border-secondary focus:ring-1 focus:ring-secondary outline-none">';
         var optsZona = ["NORTE","SUR","CENTRO","ESTE","OESTE"];
         for(var j=0;j<optsZona.length;j++){ h += '<option'+(f.zone===optsZona[j]?' selected':'')+'>'+optsZona[j]+'</option>'; }
         h += '</select></div></div>';
         h += '<div class="flex flex-col gap-4">';
-        h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Fecha de envío</label><div class="font-data-mono text-body-sm px-3 py-2 bg-surface-container-low border border-outline-variant rounded-DEFAULT text-center">'+(f.sendDate?fmtDateTime(f.sendDate):"-")+'</div></div>';
-        h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Válido a partir de</label><div class="font-data-mono text-body-sm px-3 py-2 bg-surface-container-low border border-outline-variant rounded-DEFAULT">'+fmtFechaShort(f.validFrom)+'</div></div>';
+        h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Fecha de envío</label><div class="font-data-mono text-body-sm px-3 py-2 bg-surface-container-low border border-outline-variant rounded text-center">'+(f.sendDate?fmtDateTime(f.sendDate):"-")+'</div></div>';
+        h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Válido a partir de</label><div class="font-data-mono text-body-sm px-3 py-2 bg-surface-container-low border border-outline-variant rounded">'+fmtFechaShort(f.validFrom)+'</div></div>';
         h += '</div></div>';
         h += '<div id="confirm-summary" class="mt-4 pt-4 border-t border-outline-variant col-span-full"></div>';
         document.getElementById("metadata-container").innerHTML = h;
@@ -724,7 +723,7 @@
         var f = state.forecast;
         var unused = getUnusedStationIds();
         var h = "";
-        h += '<div class="bg-surface-container-lowest border border-outline-variant rounded-DEFAULT shadow-sm overflow-hidden flex flex-col">';
+        h += '<div class="bg-surface-container-lowest border border-outline-variant rounded shadow-sm overflow-hidden flex flex-col">';
         h += '<div class="grid grid-cols-[1.3fr_0.35fr_0.35fr_1.6fr_0.3fr_0.45fr_0.3fr] gap-2 bg-surface-container-low border-b border-outline-variant p-3 font-title-sm text-body-sm text-primary font-bold">';
         h += '<div class="px-2">Pronóstico para los días</div>';
         h += '<div class="px-2 text-center">Máx</div>';
@@ -740,13 +739,13 @@
         h += '</div>';
         h += '<div class="p-3 border-t border-outline-variant flex justify-center items-center gap-3 flex-wrap">';
         if(unused.length>0){
-            h += '<select id="add-station-select" class="form-select font-body-md text-body-sm px-3 py-2 bg-surface-container-lowest border border-outline rounded-DEFAULT focus:border-secondary focus:ring-1 focus:ring-secondary outline-none min-w-[260px]"><option value="">-- Seleccionar estación de '+f.sector+' --</option>';
+            h += '<select id="add-station-select" class="form-select font-body-md text-body-sm px-3 py-2 bg-surface-container-lowest border border-outline rounded focus:border-secondary focus:ring-1 focus:ring-secondary outline-none min-w-[260px]"><option value="">-- Seleccionar estación de '+f.sector+' --</option>';
             for(var k=0;k<unused.length;k++){
                 var u = unused[k];
                 h += '<option value="'+u.id+'">'+u.name+' ('+u.alt+'msnm, '+u.tipoLabel+', '+u.provincia+')</option>';
             }
             h += '</select>';
-            h += '<button id="btn-add-station" class="bg-secondary text-on-secondary hover:bg-secondary/80 px-4 py-2 rounded-DEFAULT flex items-center gap-2 transition-colors font-title-sm text-body-sm">';
+            h += '<button id="btn-add-station" class="bg-secondary text-on-secondary hover:bg-secondary/80 px-4 py-2 rounded flex items-center gap-2 transition-colors font-title-sm text-body-sm">';
             h += '<span class="material-symbols-outlined text-sm">add_location_alt</span> Agregar estación</button>';
         } else {
             h += '<span class="text-on-surface-variant text-body-sm font-body-sm">Todas las estaciones de '+f.sector+' han sido agregadas</span>';
@@ -793,11 +792,11 @@
         }
         var h = '<div class="grid grid-cols-[1.3fr_0.35fr_0.35fr_1.6fr_0.3fr_0.45fr_0.3fr] gap-2 p-3 items-center hover:bg-surface-bright transition-colors border-b border-outline-variant border-dashed day-row">';
         h += '<div class="px-2 font-body-md text-body-sm text-on-surface-variant flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-secondary block shrink-0"></span> '+getDayLabel(day.date)+'</div>';
-        h += '<div class="px-2"><input data-field="max" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="w-full text-center font-data-mono px-2 py-1 border border-outline rounded-DEFAULT focus:border-secondary focus:ring-1 focus:ring-secondary text-sm" type="number" value="'+day.max+'"></div>';
-        h += '<div class="px-2"><input data-field="min" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="w-full text-center font-data-mono px-2 py-1 border border-outline rounded-DEFAULT focus:border-secondary focus:ring-1 focus:ring-secondary text-sm" type="number" value="'+day.min+'"></div>';
-        h += '<div class="px-2"><textarea data-field="condition" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="w-full px-2 py-1 border border-outline rounded-DEFAULT focus:border-secondary focus:ring-1 focus:ring-secondary text-sm resize-y min-h-[36px] font-body-sm text-on-surface-variant" rows="1">'+day.condition+'</textarea></div>';
+        h += '<div class="px-2"><input data-field="max" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="w-full text-center font-data-mono px-2 py-1 border border-outline rounded focus:border-secondary focus:ring-1 focus:ring-secondary text-sm" type="number" value="'+day.max+'"></div>';
+        h += '<div class="px-2"><input data-field="min" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="w-full text-center font-data-mono px-2 py-1 border border-outline rounded focus:border-secondary focus:ring-1 focus:ring-secondary text-sm" type="number" value="'+day.min+'"></div>';
+        h += '<div class="px-2"><textarea data-field="condition" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="w-full px-2 py-1 border border-outline rounded focus:border-secondary focus:ring-1 focus:ring-secondary text-sm resize-y min-h-[36px] font-body-sm text-on-surface-variant" rows="1">'+day.condition+'</textarea></div>';
         h += '<div class="px-2 flex justify-center"><input data-field="checked" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="w-4 h-4 text-secondary border-outline rounded focus:ring-secondary" type="checkbox"'+(day.checked?' checked':'')+'></div>';
-        h += '<div class="px-2"><select data-field="icon" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="w-full text-center font-body-sm px-1 py-1 border border-outline rounded-DEFAULT focus:border-secondary focus:ring-1 focus:ring-secondary text-sm bg-surface-container-lowest">'+iconsOptions+'</select></div>';
+        h += '<div class="px-2"><select data-field="icon" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="w-full text-center font-body-sm px-1 py-1 border border-outline rounded focus:border-secondary focus:ring-1 focus:ring-secondary text-sm bg-surface-container-lowest">'+iconsOptions+'</select></div>';
         h += '<div class="px-2 flex justify-center"><button data-action="remove-day" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="text-error/70 hover:text-error p-1 rounded transition-colors" title="Eliminar día"><span class="material-symbols-outlined text-sm">close</span></button></div>';
         h += '</div>';
         return h;
@@ -820,7 +819,7 @@
         closeTooltip();
         var tip = document.createElement("div");
         tip.id = "station-tooltip";
-        tip.className = "fixed z-[100] bg-surface-container-lowest border border-outline rounded-DEFAULT shadow-lg p-4 text-body-sm font-body-sm";
+        tip.className = "fixed z-[100] bg-surface-container-lowest border border-outline rounded shadow-lg p-4 text-body-sm font-body-sm";
         tip.style.minWidth = "300px";
         tip.style.maxWidth = "420px";
         tip.innerHTML = contentHTML;
@@ -1002,7 +1001,7 @@
             var c = cercanas[j];
             var dotColor = c.distancia<50?'bg-green-500':c.distancia<150?'bg-yellow-500':'bg-error';
             var bgClass = c.mismaDZ ? 'bg-surface-container-low' : 'bg-surface-container-high border border-outline-variant/40';
-            h += '<div class="nearby-station-row flex items-center justify-between px-2 py-1.5 rounded-DEFAULT text-body-sm '+bgClass+'" onclick="(function(){var t=document.getElementById(\'station-tooltip\');if(t)t.parentNode.removeChild(t);window._openStationData(\''+c.dz+'\',\''+c.estacion.id+'\');})()">';
+            h += '<div class="nearby-station-row flex items-center justify-between px-2 py-1.5 rounded text-body-sm '+bgClass+'" onclick="(function(){var t=document.getElementById(\'station-tooltip\');if(t)t.parentNode.removeChild(t);window._openStationData(\''+c.dz+'\',\''+c.estacion.id+'\');})()">';
             h += '<div class="flex items-center gap-2 min-w-0">';
             h += '<span class="w-1.5 h-1.5 rounded-full shrink-0 '+dotColor+'"></span>';
             h += '<span class="text-on-surface font-medium truncate">'+c.estacion.name+'</span>';
@@ -1028,14 +1027,14 @@
         h += '<span class="font-title-sm text-body-md font-bold text-on-surface">Cambiar estación</span>';
         h += '<div class="border-t border-outline-variant/50 my-1"></div>';
         h += '<span class="text-body-sm text-on-surface-variant">Seleccione la estación por la cual reemplazar <strong>'+loc.name+'</strong>:</span>';
-        h += '<select id="change-station-select" class="form-select w-full font-body-md text-body-sm px-3 py-1.5 bg-surface-container-lowest border border-outline rounded-DEFAULT focus:border-secondary outline-none">';
+        h += '<select id="change-station-select" class="form-select w-full font-body-md text-body-sm px-3 py-1.5 bg-surface-container-lowest border border-outline rounded focus:border-secondary outline-none">';
         h += '<option value="">-- Seleccionar --</option>';
         for(var i=0;i<todas.length;i++){
             var sel = todas[i].id===loc.stationId?' selected':'';
             h += '<option value="'+todas[i].id+'"'+sel+'>'+todas[i].name+' ('+todas[i].alt+'msnm, '+todas[i].tipoLabel+')</option>';
         }
         h += '</select>';
-        h += '<button id="btn-confirm-change" class="bg-secondary text-on-secondary px-3 py-1.5 rounded-DEFAULT flex items-center justify-center gap-2 text-body-sm font-body-md hover:bg-secondary/80 transition-colors mt-1">';
+        h += '<button id="btn-confirm-change" class="bg-secondary text-on-secondary px-3 py-1.5 rounded flex items-center justify-center gap-2 text-body-sm font-body-md hover:bg-secondary/80 transition-colors mt-1">';
         h += '<span class="material-symbols-outlined text-sm">swap_horiz</span> Confirmar cambio</button>';
         h += '</div>';
         showTooltip(anchorEl, h);
@@ -1146,7 +1145,7 @@
         var icn = icons[type]||icons.info;
         var container = document.getElementById("toast-container");
         var el = document.createElement("div");
-        el.className = "toast flex items-center gap-2 px-4 py-3 rounded-DEFAULT text-white text-body-sm font-body-md shadow-lg pointer-events-auto "+bg;
+        el.className = "toast flex items-center gap-2 px-4 py-3 rounded text-white text-body-sm font-body-md shadow-lg pointer-events-auto "+bg;
         el.innerHTML = '<span class="material-symbols-outlined text-sm">'+icn+'</span><span>'+message+'</span>';
         container.appendChild(el);
         setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },3000);
@@ -1217,7 +1216,7 @@
         document.getElementById("sidebar-overlay").addEventListener("click",closeSidebar);
 
         document.getElementById("forecast-container").addEventListener("click",function(e){
-            if(e.target.id==="btn-add-station"){
+            if(e.target.closest && e.target.closest("#btn-add-station")){
                 var select = document.getElementById("add-station-select");
                 if(select && select.value){
                     addStationFromCatalog(select.value);
