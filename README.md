@@ -21,11 +21,12 @@ Abrir `intpronostico.html` directamente en el navegador (no requiere servidor).
 
 | Archivo | Descripción |
 |---------|-------------|
-| `intpronostico.html` | App principal (~1540 líneas, HTML+CSS+JS vanilla) |
+| `intpronostico.html` | App principal (HTML+CSS+JS vanilla, carga `catalogo_data.js`) |
 | `Estaciones.json` | Datos crudos de 269 estaciones (fuente: SENAMHI) |
-| `generar_catalogo.js` | Script Node.js que parsea el JSON, convierte DMS→decimal y agrupa por DZ |
+| `generar_catalogo.js` | Script Node.js que parsea el JSON, convierte DMS→decimal, normaliza coordenadas/ids y agrupa por DZ |
 | `catalogo_data.js` | Catálogo procesado como JS (generado por `generar_catalogo.js`) |
-| `actualizar_html.js` | Script que inyecta el catálogo en el HTML |
+
+> Para regenerar el catálogo tras editar `Estaciones.json`: `node generar_catalogo.js`.
 
 ## Stack
 
@@ -66,3 +67,7 @@ Abrir `intpronostico.html` directamente en el navegador (no requiere servidor).
 | PLU | Pluviométrica |
 | A | Automática |
 | C | Convencional |
+| CO - EMA / CO-EMA | Convencional / EMA |
+| C-CO | Convencional |
+| C-MAP | Convencional / MAP |
+| EAMA | Agrometeorológica Automática |

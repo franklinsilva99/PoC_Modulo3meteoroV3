@@ -22,35 +22,81 @@ const TIPO_LABELS = {
   "CO ": "Convencional"
 };
 
+function titleCase(s) {
+  if (!s) return s;
+  const lower = ["de", "del", "la", "las", "los", "y", "el"];
+  return String(s).trim().split(/\s+/).map(function (w, i) {
+    const lw = w.toLowerCase();
+    if (i > 0 && lower.indexOf(lw) >= 0) return lw;
+    return lw.charAt(0).toUpperCase() + lw.slice(1);
+  }).join(" ");
+}
+
+// Parses a coordinate that may be decimal or DMS.
+// Peru is entirely in the S/W hemisphere, so when no direction letter
+// is present the value is assumed negative (lat: S, lon: O).
 function parseDMS(dms) {
   if (typeof dms !== "string") {
     const n = parseFloat(dms);
     return isNaN(n) ? 0 : n;
   }
-  // Handle decimal strings like "-12.07053"
-  if (/^-?\d+\.?\d*$/.test(dms.trim())) {
-    return parseFloat(dms);
+  const t = dms.trim();
+  // Decimal strings like "-12.07053"
+  if (/^-?\d+(\.\d+)?$/.test(t)) {
+    return parseFloat(t);
   }
-  // Handle DMS format: "3°47'11.62''S" or "73°17'35.70''O"
-  const match = dms.match(/(\d+)°(\d+)'([\d.]+)''\s*([NSOE])/);
-  if (!match) {
-    // Try without direction (just degrees)
-    const num = parseFloat(dms);
-    return isNaN(num) ? 0 : num;
+  // DMS with optional direction and seconds marker ('' or ")
+  const m = t.match(/^\s*(\d{1,2})\s*°\s*(\d{1,2})\s*'?\s*([\d.]*)\s*(?:''|")?\s*([NSOE])?\s*$/i);
+  if (m) {
+    const deg = parseInt(m[1], 10);
+    const min = parseInt(m[2], 10);
+    const sec = parseFloat(m[3]) || 0;
+    const dir = (m[4] || "").toUpperCase();
+    let decimal = deg + min / 60 + sec / 3600;
+    if (dir === "N" || dir === "E") decimal = decimal;
+    else decimal = -decimal; // S, O, or no direction -> negative (Peru)
+    return Math.round(decimal * 1e6) / 1e6;
   }
-  const deg = parseInt(match[1]);
-  const min = parseInt(match[2]);
-  const sec = parseFloat(match[3]);
-  const dir = match[4].trim();
-  let decimal = deg + min / 60 + sec / 3600;
-  if (dir === "S" || dir === "O") decimal = -decimal;
-  return Math.round(decimal * 1e6) / 1e6;
+  // Fallback: leading number only
+  const num = parseFloat(t);
+  return isNaN(num) ? 0 : num;
 }
 
-// Group by DZ
+// Swaps lat/lon when lat is out of range but lon is plausible.
+function fixCoords(lat, lon, name) {
+  if (Math.abs(lat) > 90 && Math.abs(lon) <= 90) {
+    console.warn(`[warn] ${name}: lat/lon invertidas, intercambiando (${lat}, ${lon})`);
+    return { lat: lon, lon: lat };
+  }
+  return { lat, lon };
+}
+
+// Group by DZ (header rows carry the first station of the group)
 const dzData = {};
 const dzOrder = [];
 let currentDZ = null;
+
+// Id helpers: guarantee unique, non-empty ids
+const usedIds = {};
+let syntheticCounter = 0;
+
+function makeId(row) {
+  let id = String(
+    (row["CÓDIGO"] !== undefined && row["CÓDIGO"] !== null && row["CÓDIGO"] !== "")
+      ? row["CÓDIGO"]
+      : (row["CÓDIGO ANTERIOR"] !== undefined && row["CÓDIGO ANTERIOR"] !== null && row["CÓDIGO ANTERIOR"] !== "")
+        ? row["CÓDIGO ANTERIOR"]
+        : ""
+  ).replace(/^#/, "").trim();
+  if (!id) id = "SIN-" + (++syntheticCounter);
+  if (usedIds[id]) {
+    let n = 2;
+    while (usedIds[id + "-" + n]) n++;
+    id = id + "-" + n;
+  }
+  usedIds[id] = true;
+  return id;
+}
 
 for (const row of data) {
   if (row.__EMPTY) {
@@ -61,21 +107,25 @@ for (const row of data) {
     }
   }
   if (!currentDZ) continue;
-  if (row.__EMPTY) continue; // skip header-only rows
+  if (!row["ESTACIÓN"]) continue; // skip rows without station (pure separators)
 
-  const lat = parseDMS(row.LATITUD);
-  const lon = parseDMS(row.LONGITUD);
+  let lat = parseDMS(row.LATITUD);
+  let lon = parseDMS(row.LONGITUD);
+  const fixed = fixCoords(lat, lon, row["ESTACIÓN"]);
+  lat = fixed.lat;
+  lon = fixed.lon;
+
   const tipo = (row.TIPO || "").trim();
   const tipoLabel = TIPO_LABELS[row.TIPO] || tipo;
 
   dzData[currentDZ].push({
-    id: String(row["CÓDIGO"] || row["CÓDIGO ANTERIOR"] || "").replace(/^#/, ""),
+    id: makeId(row),
     name: row["ESTACIÓN"],
-    depto: row.DEPARTAMENTO,
+    depto: titleCase(row.DEPARTAMENTO),
     provincia: row.PROVINCIA,
     tipo: tipo,
     tipoLabel: tipoLabel,
-    alt: row["ALTITUD (m)"],
+    alt: (Number(row["ALTITUD (m)"]) || 0),
     lat: lat,
     lon: lon
   });
@@ -110,11 +160,20 @@ for (let i = 0; i < tlKeys.length; i++) {
 }
 js += "};\n\n";
 
-// DZ to sector mapping and summary
+// DZ to sector mapping and summary (dedup deptos case-insensitively)
 js += "// DZ order and counts\n";
 js += "var DZ_MAP = [\n";
 for (const dz of dzOrder) {
-  const deptos = [...new Set(dzData[dz].map(s => s.depto).filter(Boolean))];
+  const seen = new Set();
+  const deptos = [];
+  for (const s of dzData[dz]) {
+    if (!s.depto) continue;
+    const key = s.depto.trim().toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      deptos.push(s.depto.trim());
+    }
+  }
   js += `  {dz:"${dz}",count:${dzData[dz].length},deptos:[${deptos.map(d => `"${d}"`).join(",")}]},\n`;
 }
 js += "];\n";
@@ -123,7 +182,8 @@ const outPath = path.join(__dirname, "catalogo_data.js");
 fs.writeFileSync(outPath, js, "utf-8");
 console.log(`Generated ${outPath}`);
 console.log(`Total DZ groups: ${dzOrder.length}`);
-console.log(`Total stations: ${data.filter(r => !r.__EMPTY && r["ESTACIÓN"]).length}`);
+const total = dzOrder.reduce((a, dz) => a + dzData[dz].length, 0);
+console.log(`Total stations: ${total}`);
 
 // Also print DZ 08 summary
 console.log("\n=== DZ 08 detail ===");
