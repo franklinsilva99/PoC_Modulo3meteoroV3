@@ -296,6 +296,10 @@
                     <span class="material-symbols-outlined text-sm">save</span>
                     Guardar
                 </button>
+                <button id="btn-publico" class="bg-secondary text-on-secondary hover:bg-secondary/80 px-4 py-2 rounded flex items-center gap-2 transition-colors font-title-sm text-body-sm" title="Abrir la vista pública del pronóstico (mapa)">
+                    <span class="material-symbols-outlined text-sm">public</span>
+                    <span class="hidden lg:inline">Ver público</span>
+                </button>
                 <button id="btn-back" class="bg-surface-container-lowest text-primary hover:bg-surface-container-low px-4 py-2 rounded flex items-center gap-2 transition-colors font-title-sm text-body-sm border border-outline">
                     <span class="material-symbols-outlined text-sm">arrow_back</span>
                     Atrás
@@ -708,9 +712,10 @@
         h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Fecha de emisión</label><div class="font-data-mono text-body-sm px-3 py-2 bg-surface-container-low border border-outline-variant rounded">'+fmtFechaFull(f.emissionDate)+'</div></div>';
         h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Pronosticador</label><div class="font-body-md text-body-sm px-3 py-2 bg-surface-container-low border border-outline-variant rounded truncate">'+esc(f.pronosticador)+'</div></div>';
         h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Sector (DZ)</label><select data-action="update-sector" class="form-select w-full font-body-md text-body-sm px-3 py-2 bg-surface-container-lowest border border-outline rounded focus:border-secondary focus:ring-1 focus:ring-secondary outline-none">';
+        var publicadas = getPublishedSectorsMap();
         for(var i=0;i<DZ_MAP.length;i++){
             var dz = DZ_MAP[i];
-            h += '<option value="'+dz.dz+'"'+(f.sector===dz.dz?' selected':'')+'>'+esc(dz.dz)+' - '+esc(dz.deptos.join(", "))+' ('+dz.count+' est.)</option>';
+            h += '<option value="'+dz.dz+'"'+(f.sector===dz.dz?' selected':'')+'>'+(publicadas[dz.dz]?'✔ ':'')+esc(dz.dz)+' - '+esc(dz.deptos.join(", "))+' ('+dz.count+' est.)</option>';
         }
         h += '</select><span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">'+totalEstaciones+' estaciones registradas en esta DZ</span></div></div>';
         h += '<div class="flex flex-col gap-4">';
@@ -1095,48 +1100,92 @@
         el.innerHTML = h;
     }
 
+    var STORAGE_KEY = "pronostico_publicados";
+    var LEGACY_KEY = "pronostico_dz";
+
+    function readStore(){
+        var store = {};
+        try {
+            var raw = localStorage.getItem(STORAGE_KEY);
+            if(raw) store = JSON.parse(raw) || {};
+        } catch(e){ store = {}; }
+        try {
+            var legacy = localStorage.getItem(LEGACY_KEY);
+            if(legacy){
+                var d = JSON.parse(legacy);
+                if(d && d.sector && d.locations){
+                    if(!store[d.sector]) store[d.sector] = d;
+                    localStorage.removeItem(LEGACY_KEY);
+                    writeStore(store);
+                }
+            }
+        } catch(e){}
+        return store;
+    }
+
+    function writeStore(store){
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+            return true;
+        } catch(e){
+            return false;
+        }
+    }
+
+    function getPublishedSectorsMap(){
+        var map = {};
+        var store = readStore();
+        for(var k in store){
+            if(store[k] && store[k].locations) map[k] = true;
+        }
+        return map;
+    }
+
     function saveForecast(){
         state.forecast.sendDate = new Date();
-        try {
-            var payload = {
-                sector: state.forecast.sector,
-                zone: state.forecast.zone,
-                emissionDate: state.forecast.emissionDate.getTime(),
-                openingDate: state.forecast.openingDate.getTime(),
-                sendDate: state.forecast.sendDate.getTime(),
-                validFrom: state.forecast.validFrom.getTime(),
-                pronosticador: state.forecast.pronosticador,
-                locations: state.forecast.locations.map(function(l){
-                    return {
-                        id: l.id,
-                        stationId: l.stationId,
-                        name: l.name,
-                        registeredDate: l.registeredDate.getTime(),
-                        days: l.days.map(function(d){
-                            return {
-                                id: d.id,
-                                date: d.date.getTime(),
-                                max: d.max,
-                                min: d.min,
-                                condition: d.condition,
-                                checked: d.checked,
-                                icon: d.icon
-                            };
-                        })
-                    };
-                })
-            };
-            localStorage.setItem("pronostico_dz", JSON.stringify(payload));
-        } catch(e) {}
+        var payload = {
+            sector: state.forecast.sector,
+            zone: state.forecast.zone,
+            emissionDate: state.forecast.emissionDate.getTime(),
+            openingDate: state.forecast.openingDate.getTime(),
+            sendDate: state.forecast.sendDate.getTime(),
+            validFrom: state.forecast.validFrom.getTime(),
+            pronosticador: state.forecast.pronosticador,
+            locations: state.forecast.locations.map(function(l){
+                return {
+                    id: l.id,
+                    stationId: l.stationId,
+                    name: l.name,
+                    registeredDate: l.registeredDate.getTime(),
+                    days: l.days.map(function(d){
+                        return {
+                            id: d.id,
+                            date: d.date.getTime(),
+                            max: d.max,
+                            min: d.min,
+                            condition: d.condition,
+                            checked: d.checked,
+                            icon: d.icon
+                        };
+                    })
+                };
+            })
+        };
+        var store = readStore();
+        store[state.forecast.sector] = payload;
+        if(writeStore(store)){
+            var total = Object.keys(store).length;
+            toast("Pronóstico "+state.forecast.sector+" guardado ("+total+" DZ publicada"+(total===1?"":"s")+")","success");
+        } else {
+            toast("No se pudo guardar el pronóstico (localStorage no disponible)","error");
+        }
         renderAll();
-        toast("Pronóstico guardado exitosamente","success");
     }
 
     function loadForecast(){
         try {
-            var raw = localStorage.getItem("pronostico_dz");
-            if(!raw) return false;
-            var d = JSON.parse(raw);
+            var store = readStore();
+            var d = store[state.forecast.sector];
             if(!d || !d.locations) return false;
             state.forecast.sector = d.sector;
             state.forecast.zone = d.zone;
@@ -1171,10 +1220,18 @@
     }
 
     function onChangeSector(newSector){
+        if(newSector === state.forecast.sector) return;
         state.forecast.sector = newSector;
-        initForecastData();
-        renderAll();
-        toast("DZ cambiada a "+newSector+". Se cargaron las 3 primeras estaciones.","info");
+        var store = readStore();
+        if(store[newSector]){
+            loadForecast();
+            renderAll();
+            toast("Se cargó el pronóstico guardado de "+newSector+".","info");
+        } else {
+            initForecastData();
+            renderAll();
+            toast("DZ cambiada a "+newSector+". Sin pronóstico guardado; se cargaron las 3 primeras estaciones.","info");
+        }
     }
 
     // ===== DARK MODE =====
@@ -1284,6 +1341,7 @@
         });
 
         document.getElementById("btn-save").addEventListener("click",saveForecast);
+        document.getElementById("btn-publico").addEventListener("click",function(){ window.open("publico.html","_blank"); });
         document.getElementById("btn-back").addEventListener("click",function(){ toast("Navegando atrás...","info"); });
         document.getElementById("btn-close").addEventListener("click",function(){
             if(confirm("¿Desea cerrar esta vista?")){ toast("Vista cerrada","info"); }

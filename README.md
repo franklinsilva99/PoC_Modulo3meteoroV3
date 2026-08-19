@@ -5,6 +5,7 @@ Prototipo funcional de panel de pronóstico meteorológico por Dirección Zonal 
 ## Funcionalidades
 
 - **14 DZ reales** con 269 estaciones del SENAMHI (datos de `Estaciones.json`)
+- **Vista pública en mapa**: `publico.html` muestra en Leaflet/OSM las estaciones con pronóstico guardado (máx/mín, ícono y condición por día al hacer clic)
 - **Tabla de pronóstico dinámica**: agregar/quitar estaciones, editar temperaturas, condición, check e ícono por día
 - **5 botones por estación**: Cercanas (cross-DZ con Haversine), Cambiar estación, Detalles (coordenadas, altitud, tipo), Limpiar pronóstico, Quitar
 - **Panel modal con gráfica**: clic en estación cercana → canvas con temperaturas máx/mín y precipitación de 7 días + tabla de datos simulados
@@ -17,11 +18,14 @@ Prototipo funcional de panel de pronóstico meteorológico por Dirección Zonal 
 
 Abrir `intpronostico.html` directamente en el navegador (no requiere servidor).
 
+**Publicar un pronóstico**: desde la vista del pronosticador, editar las estaciones/días y presionar **Guardar** (persiste en `localStorage` bajo la clave `pronostico_publicados`, una por cada DZ, sin sobrescribir las demás). El dropdown de DZ marca con **✔** las que ya tienen pronóstico guardado y, al cambiar de DZ, se carga el pronóstico guardado de esa DZ si existe. Luego abrir `publico.html` (o el botón **Ver público**) para ver en el mapa las estaciones de **todas** las DZ publicadas. Ambas páginas comparten `localStorage` porque se abren desde la misma carpeta (mismo origen en `file://`).
+
 ## Estructura
 
 | Archivo | Descripción |
 |---------|-------------|
-| `intpronostico.html` | App principal (HTML+CSS+JS vanilla, carga `catalogo_data.js`) |
+| `intpronostico.html` | App del pronosticador (HTML+CSS+JS vanilla, carga `catalogo_data.js`) |
+| `publico.html` | Vista pública de solo lectura: mapa Leaflet/OSM con las estaciones de todas las DZ publicadas (lee `localStorage` clave `pronostico_publicados`, con fallback a `pronostico_dz`) |
 | `Estaciones.json` | Datos crudos de 269 estaciones (fuente: SENAMHI) |
 | `generar_catalogo.js` | Script Node.js que parsea el JSON, convierte DMS→decimal, normaliza coordenadas/ids y agrupa por DZ |
 | `catalogo_data.js` | Catálogo procesado como JS (generado por `generar_catalogo.js`) |
@@ -33,6 +37,7 @@ Abrir `intpronostico.html` directamente en el navegador (no requiere servidor).
 - **HTML5 + CSS3 + Vanilla JavaScript** (sin frameworks)
 - **Tailwind CSS** (CDN) para estilos
 - **Canvas API** para gráficas del panel de estación
+- **Leaflet + OpenStreetMap** (CDN) para el mapa público
 - **Material Symbols** para iconografía
 - **Google Fonts**: Work Sans, JetBrains Mono
 
