@@ -119,20 +119,17 @@
     .dark .border-outline { border-color: #555 !important; }
     .dark .shadow-sm { box-shadow: 0 1px 2px rgba(0,0,0,0.4) !important; }
 
-    .p-marker {
-        width: 34px;
-        height: 34px;
-        border-radius: 9999px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #fff;
-        background: #64748b;
+    .p-marker-img {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        background: #fff;
         border: 2px solid #fff;
         box-shadow: 0 2px 6px rgba(0,0,0,0.35);
-        font-size: 17px;
     }
-    .dark .p-marker { border-color: #1e1e1e; }
+    .dark .p-marker-img { border-color: #1e1e1e; }
+    .pub-icon { width: 18px; height: 18px; border-radius: 4px; }
+    .leg-icon { width: 18px; height: 18px; border-radius: 4px; }
 
     .p-marker-wrap {
         display: flex;
@@ -173,6 +170,8 @@
     .dark .leaflet-control-zoom a:hover { background: #333; }
 
     #legend-panel { box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+    .leaflet-control-container .leaflet-top,
+    .leaflet-control-container .leaflet-bottom { z-index: 660; }
 
     .tab-btn {
         display: inline-flex;
@@ -267,7 +266,7 @@
                         </div>
                     </div>
 
-                    <div id="legend-panel" class="hidden absolute bottom-3 left-3 z-[500] bg-surface-container-lowest border border-outline-variant rounded-lg p-3 text-body-sm shadow-sm max-w-[200px]"></div>
+                    <div id="legend-panel" class="hidden pointer-events-none bg-surface-container-lowest border border-outline-variant rounded-lg p-3 text-body-sm shadow-sm max-w-[200px]"></div>
                 </div>
             </div>
             <div class="flex flex-col gap-stack_md">
@@ -293,6 +292,10 @@
         </div>
     </section>
 </main>
+
+<footer class="shrink-0 bg-surface-container-lowest border-t border-outline-variant px-margin_page py-2 text-center text-body-sm text-on-surface-variant">
+    Iconos meteorológicos: <a href="https://www.senamhi.gob.pe/?p=pronostico-meteorologico" target="_blank" rel="noopener" class="text-secondary hover:underline">SENAMHI</a>
+</footer>
 
 <script src="catalogo_data.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -324,6 +327,22 @@
         weather_snowy: "#7dd3fc",
         air: "#22c55e"
     };
+
+    var ICONO_SENAMHI = {
+        sunny: "icon001",
+        partly_cloudy_day: "icon003",
+        cloud: "icon004",
+        rainy: "icon008",
+        thunderstorm: "icon010",
+        foggy: "icon005",
+        weather_snowy: "icon024",
+        air: "icon029"
+    };
+
+    function iconoPath(value){
+        var ic = ICONO_SENAMHI[value] || "icon003";
+        return "iconos_senamhi/" + ic + ".png";
+    }
 
     function esc(s){
         return String(s == null ? "" : s)
@@ -393,12 +412,11 @@
     }
 
     function markerIcon(iconValue, maxTemp, minTemp){
-        var color = ICONO_COLORS[iconValue] || "#64748b";
         var html = '<div class="p-marker-wrap">';
-        html += '<div class="p-marker" style="background:'+color+'"><span class="material-symbols-outlined">'+esc(iconValue)+'</span></div>';
+        html += '<img class="p-marker-img" src="'+iconoPath(iconValue)+'" alt="'+esc(ICONOS_CLIMA[iconValue]||iconValue)+'"/>';
         html += '<div class="p-marker-temp"><span style="color:#ef4444">'+esc(maxTemp)+'°</span> / <span style="color:#3b82f6">'+esc(minTemp)+'°</span></div>';
         html += '</div>';
-        return L.divIcon({ html: html, className: "", iconSize: [54,52], iconAnchor: [27,34], popupAnchor: [0,-32] });
+        return L.divIcon({ html: html, className: "", iconSize: [56,58], iconAnchor: [28,20], popupAnchor: [0,-20] });
     }
 
     function buildPopup(station, dzKey, days){
@@ -409,10 +427,9 @@
         for(var i=0;i<days.length;i++){
             var d = new Date(days[i].date);
             var ic = safeIcon(days[i].icon);
-            var color = ICONO_COLORS[ic];
             h += '<div class="flex items-center gap-2 py-0.5">';
             h += '<span class="mono text-body-sm text-on-surface-variant w-16">'+esc(getDayLabel(d))+'</span>';
-            h += '<span class="material-symbols-outlined" style="color:'+color+';font-size:16px">'+esc(ic)+'</span>';
+            h += '<img class="pub-icon" src="'+iconoPath(ic)+'" alt="'+esc(ICONOS_CLIMA[ic]||ic)+'"/>';
             h += '<span class="mono text-body-sm text-[#ef4444]">'+esc(Number(days[i].max))+'°</span>';
             h += '<span class="mono text-body-sm text-[#3b82f6]">'+esc(Number(days[i].min))+'°</span>';
             h += '</div>';
@@ -444,8 +461,7 @@
         for(var i=0;i<keys.length;i++){
             var k = keys[i];
             h += '<li class="flex items-center gap-2 text-body-sm text-on-surface">';
-            h += '<span class="w-3 h-3 rounded-full shrink-0" style="background:'+ICONO_COLORS[k]+'"></span>';
-            h += '<span class="material-symbols-outlined text-base" style="color:'+ICONO_COLORS[k]+'">'+esc(k)+'</span>';
+            h += '<img class="leg-icon" src="'+iconoPath(k)+'" alt="'+esc(ICONOS_CLIMA[k]||k)+'"/>';
             h += '<span>'+esc(ICONOS_CLIMA[k]||k)+'</span>';
             h += '</li>';
         }
@@ -466,26 +482,28 @@
             }
             var locations = p.locations || [];
             for(var i=0;i<locations.length;i++){
-                var loc = locations[i];
-                if(!loc || !loc.stationId) continue;
-                var r = findStationInCatalog(loc.stationId);
-                if(!r) continue;
-                var days = (loc.days || []).map(function(d){
-                    return { date:new Date(d.date), max:d.max, min:d.min, condition:d.condition, icon:d.icon };
-                });
-                if(days.length === 0) continue;
+                try {
+                    var loc = locations[i];
+                    if(!loc || !loc.stationId) continue;
+                    var r = findStationInCatalog(loc.stationId);
+                    if(!r) continue;
+                    var days = (loc.days || []).map(function(d){
+                        return { date:new Date(d.date), max:d.max, min:d.min, condition:d.condition, icon:d.icon };
+                    });
+                    if(days.length === 0) continue;
 
-                var todayIdx = getTodayIndex(days);
-                var ic = safeIcon(days[todayIdx].icon);
-                iconSet[ic] = true;
+                    var todayIdx = getTodayIndex(days);
+                    var ic = safeIcon(days[todayIdx].icon);
+                    iconSet[ic] = true;
 
-                var marker = L.marker([r.info.lat, r.info.lon], {
-                    icon: markerIcon(ic, days[todayIdx].max, days[todayIdx].min),
-                    title: r.info.name
-                });
-                marker.bindPopup(buildPopup(r.info, sector, days), { maxWidth: 320 });
-                marker.addTo(state.map);
-                latlngs.push([r.info.lat, r.info.lon]);
+                    var marker = L.marker([r.info.lat, r.info.lon], {
+                        icon: markerIcon(ic, days[todayIdx].max, days[todayIdx].min),
+                        title: r.info.name
+                    });
+                    marker.bindPopup(buildPopup(r.info, sector, days), { maxWidth: 320 });
+                    marker.addTo(state.map);
+                    latlngs.push([r.info.lat, r.info.lon]);
+                } catch(err){}
             }
         }
 
@@ -551,6 +569,10 @@
             maxZoom: 18,
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         }).addTo(state.map);
+
+        var legendCtrl = L.control({ position: "bottomleft" });
+        legendCtrl.onAdd = function(){ return document.getElementById("legend-panel"); };
+        legendCtrl.addTo(state.map);
 
         var tabBtns = document.querySelectorAll(".tab-btn");
         for(var i=0;i<tabBtns.length;i++){

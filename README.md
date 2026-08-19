@@ -6,6 +6,7 @@ Prototipo funcional de panel de pronóstico meteorológico por Dirección Zonal 
 
 - **14 DZ reales** con 269 estaciones del SENAMHI (datos de `Estaciones.json`)
 - **Vista pública con menú interno**: `publico.html` con pestañas **Pronóstico** (mapa Leaflet/OSM con las estaciones publicadas: máx/mín, ícono y condición por día al hacer clic) y **Avisos** (sección base a personalizar), con espacio reservado para futuros elementos alrededor del mapa
+- **Iconos oficiales SENAMHI**: las condiciones meteorológicas usan los iconos originales de la institución (carpeta `iconos_senamhi/`, descargados de `senamhi.gob.pe`) en el mapa público y en la tabla del pronosticador
 - **Tabla de pronóstico dinámica**: agregar/quitar estaciones, editar temperaturas, condición, check e ícono por día
 - **5 botones por estación**: Cercanas (cross-DZ con Haversine), Cambiar estación, Detalles (coordenadas, altitud, tipo), Limpiar pronóstico, Quitar
 - **Panel modal con gráfica**: clic en estación cercana → canvas con temperaturas máx/mín y precipitación de 7 días + tabla de datos simulados
@@ -29,6 +30,7 @@ Abrir `intpronostico.html` directamente en el navegador (no requiere servidor).
 | `Estaciones.json` | Datos crudos de 269 estaciones (fuente: SENAMHI) |
 | `generar_catalogo.js` | Script Node.js que parsea el JSON, convierte DMS→decimal, normaliza coordenadas/ids y agrupa por DZ |
 | `catalogo_data.js` | Catálogo procesado como JS (generado por `generar_catalogo.js`) |
+| `iconos_senamhi/` | Iconos meteorológicos oficiales de SENAMHI (PNG, 43 condiciones) |
 
 > Para regenerar el catálogo tras editar `Estaciones.json`: `node generar_catalogo.js`.
 

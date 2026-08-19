@@ -191,6 +191,14 @@
         animation: panelIn 0.25s ease;
     }
     .dark #station-data-panel { background: #1e1e1e; color: #e0e0e0; }
+    .icon-preview {
+        width: 20px;
+        height: 20px;
+        border-radius: 4px;
+        background: #fff;
+        border: 1px solid #c3c6d1;
+    }
+    .dark .icon-preview { border-color: #555; }
     @keyframes panelIn {
         from { opacity: 0; transform: scale(0.95) translateY(10px); }
         to { opacity: 1; transform: scale(1) translateY(0); }
@@ -335,6 +343,22 @@
         {value:"weather_snowy",label:"Nieve"},
         {value:"air",label:"Ventoso"}
     ];
+
+    var ICONO_SENAMHI = {
+        sunny: "icon001",
+        partly_cloudy_day: "icon003",
+        cloud: "icon004",
+        rainy: "icon008",
+        thunderstorm: "icon010",
+        foggy: "icon005",
+        weather_snowy: "icon024",
+        air: "icon029"
+    };
+
+    function iconoSenamhi(value){
+        var ic = ICONO_SENAMHI[value] || "icon003";
+        return "iconos_senamhi/" + ic + ".png";
+    }
 
     var idCounter = 0;
     function uid(){ return "id_"+Date.now()+"_"+(++idCounter); }
@@ -810,7 +834,7 @@
         h += '<div class="px-2"><input data-field="min" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="w-full text-center font-data-mono px-2 py-1 border border-outline rounded focus:border-secondary focus:ring-1 focus:ring-secondary text-sm" type="number" value="'+day.min+'"></div>';
         h += '<div class="px-2"><textarea data-field="condition" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="w-full px-2 py-1 border border-outline rounded focus:border-secondary focus:ring-1 focus:ring-secondary text-sm resize-y min-h-[36px] font-body-sm text-on-surface-variant" rows="1">'+esc(day.condition)+'</textarea></div>';
         h += '<div class="px-2 flex justify-center"><input data-field="checked" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="w-4 h-4 text-secondary border-outline rounded focus:ring-secondary" type="checkbox"'+(day.checked?' checked':'')+'></div>';
-        h += '<div class="px-2"><select data-field="icon" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="w-full text-center font-body-sm px-1 py-1 border border-outline rounded focus:border-secondary focus:ring-1 focus:ring-secondary text-sm bg-surface-container-lowest">'+iconsOptions+'</select></div>';
+        h += '<div class="px-2 flex items-center gap-1.5"><img data-icon-preview data-day-id="'+day.id+'" class="icon-preview shrink-0" src="'+iconoSenamhi(day.icon)+'" alt="Icono clima"/><select data-field="icon" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="w-full text-center font-body-sm px-1 py-1 border border-outline rounded focus:border-secondary focus:ring-1 focus:ring-secondary text-sm bg-surface-container-lowest">'+iconsOptions+'</select></div>';
         h += '<div class="px-2 flex justify-center"><button data-action="remove-day" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="text-error/70 hover:text-error p-1 rounded transition-colors" title="Eliminar día"><span class="material-symbols-outlined text-sm">close</span></button></div>';
         h += '</div>';
         return h;
@@ -1320,6 +1344,10 @@
             var value = el.type==="checkbox" ? el.checked : el.value;
             updateDayField(locId, dayId, field, value);
             if(field==="checked") renderConfirmationSummary();
+            if(field==="icon"){
+                var prev = document.querySelector('[data-icon-preview][data-day-id="'+dayId+'"]');
+                if(prev) prev.src = iconoSenamhi(value);
+            }
         });
 
         document.getElementById("forecast-container").addEventListener("input",function(e){
