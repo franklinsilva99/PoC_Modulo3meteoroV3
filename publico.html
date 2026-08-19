@@ -134,6 +134,31 @@
     }
     .dark .p-marker { border-color: #1e1e1e; }
 
+    .p-marker-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        width: 54px;
+    }
+    .p-marker-temp {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        line-height: 14px;
+        white-space: nowrap;
+        color: #1a1c1c;
+        background: rgba(255,255,255,0.92);
+        border: 1px solid rgba(0,0,0,0.18);
+        border-radius: 6px;
+        padding: 0 4px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+    }
+    .dark .p-marker-temp {
+        color: #e0e0e0;
+        background: rgba(30,30,30,0.92);
+        border-color: rgba(255,255,255,0.2);
+    }
+
     .pub-popup { font-family: "Work Sans", sans-serif; min-width: 220px; }
     .pub-popup .mono { font-family: "JetBrains Mono", monospace; }
 
@@ -148,6 +173,39 @@
     .dark .leaflet-control-zoom a:hover { background: #333; }
 
     #legend-panel { box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+
+    .tab-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.625rem 1rem;
+        font-size: 13px;
+        line-height: 18px;
+        color: #43474f;
+        border-bottom: 2px solid transparent;
+        white-space: nowrap;
+        transition: color 0.15s, border-color 0.15s;
+    }
+    .tab-btn:hover { color: #001e40; }
+    .tab-btn.active { color: #005cba; border-bottom-color: #005cba; font-weight: 700; }
+    .dark .tab-btn { color: #b0b0b0; }
+    .dark .tab-btn:hover { color: #e0e0e0; }
+    .dark .tab-btn.active { color: #aac7ff; border-bottom-color: #aac7ff; }
+
+    .placeholder-slot {
+        border: 1px dashed #c3c6d1;
+        border-radius: 0.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 24px 16px;
+        text-align: center;
+        color: #737780;
+        min-height: 140px;
+    }
+    .dark .placeholder-slot { border-color: #444; color: #888; }
 </style>
 </head>
 <body class="bg-background text-on-background font-body-md h-screen overflow-hidden flex flex-col">
@@ -168,27 +226,73 @@
     </div>
 </header>
 
-<div id="published-bar" class="hidden bg-surface-container-lowest border-b border-outline-variant px-margin_page py-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-body-sm shrink-0"></div>
+<nav class="bg-surface-container-lowest border-b border-outline-variant flex items-center gap-1 px-margin_page overflow-x-auto shrink-0">
+    <button class="tab-btn active" data-section="pronostico">
+        <span class="material-symbols-outlined text-base">map</span>
+        Pronóstico
+    </button>
+    <button class="tab-btn" data-section="avisos">
+        <span class="material-symbols-outlined text-base">warning</span>
+        Avisos
+    </button>
+</nav>
 
-<div id="map-container" class="flex-1 relative">
-    <div id="map" class="absolute inset-0 z-0"></div>
-
-    <div id="empty-state" class="hidden absolute inset-0 z-10 flex items-center justify-center p-4">
-        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-lg p-8 max-w-md w-full text-center">
-            <div class="w-14 h-14 mx-auto rounded-full bg-surface-container-high flex items-center justify-center text-primary mb-4">
-                <span class="material-symbols-outlined text-3xl">public</span>
+<main class="flex-1 overflow-y-auto p-margin_page">
+    <section id="section-pronostico">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-stack_md">
+            <div class="flex flex-col gap-stack_md">
+                <div id="published-bar" class="hidden bg-surface-container-lowest border border-outline-variant rounded p-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-body-sm"></div>
+                <div class="hidden lg:block">
+                    <div class="placeholder-slot">
+                        <span class="material-symbols-outlined text-2xl">widgets</span>
+                        <span class="font-body-sm text-body-sm">Espacio para próximos elementos</span>
+                    </div>
+                </div>
             </div>
-            <h2 class="font-headline-md text-title-sm text-primary font-bold mb-2">No hay pronóstico publicado</h2>
-            <p class="text-body-sm text-on-surface-variant mb-5">Aún no se ha guardado ningún pronóstico para mostrar al público. Desde la vista del pronosticador, edita las estaciones y presiona <strong>Guardar</strong>.</p>
-            <button id="btn-empty-admin" class="inline-flex items-center gap-2 bg-secondary text-on-secondary hover:bg-secondary/80 px-5 py-2.5 rounded transition-colors font-title-sm text-body-sm">
-                <span class="material-symbols-outlined text-sm">admin_panel_settings</span>
-                Ir a la vista pronosticador
-            </button>
-        </div>
-    </div>
+            <div class="lg:col-span-2">
+                <div class="relative rounded-xl overflow-hidden border border-outline-variant shadow-sm bg-surface-container-lowest h-[380px] md:h-[480px]">
+                    <div id="map" class="absolute inset-0 z-0"></div>
 
-    <div id="legend-panel" class="hidden absolute bottom-4 left-4 z-[500] bg-surface-container-lowest border border-outline-variant rounded-lg p-3 text-body-sm shadow-sm max-w-[200px]"></div>
-</div>
+                    <div id="empty-state" class="hidden absolute inset-0 z-10 flex items-center justify-center p-4">
+                        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-lg p-8 max-w-md w-full text-center">
+                            <div class="w-14 h-14 mx-auto rounded-full bg-surface-container-high flex items-center justify-center text-primary mb-4">
+                                <span class="material-symbols-outlined text-3xl">public</span>
+                            </div>
+                            <h2 class="font-headline-md text-title-sm text-primary font-bold mb-2">No hay pronóstico publicado</h2>
+                            <p class="text-body-sm text-on-surface-variant mb-5">Aún no se ha guardado ningún pronóstico para mostrar al público. Desde la vista del pronosticador, edita las estaciones y presiona <strong>Guardar</strong>.</p>
+                            <button id="btn-empty-admin" class="inline-flex items-center gap-2 bg-secondary text-on-secondary hover:bg-secondary/80 px-5 py-2.5 rounded transition-colors font-title-sm text-body-sm">
+                                <span class="material-symbols-outlined text-sm">admin_panel_settings</span>
+                                Ir a la vista pronosticador
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="legend-panel" class="hidden absolute bottom-3 left-3 z-[500] bg-surface-container-lowest border border-outline-variant rounded-lg p-3 text-body-sm shadow-sm max-w-[200px]"></div>
+                </div>
+            </div>
+            <div class="flex flex-col gap-stack_md">
+                <div class="placeholder-slot">
+                    <span class="material-symbols-outlined text-2xl">widgets</span>
+                    <span class="font-body-sm text-body-sm">Espacio para próximos elementos</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="section-avisos" class="hidden">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+            <div class="flex items-center gap-2 mb-4">
+                <span class="material-symbols-outlined text-secondary">warning</span>
+                <h2 class="font-headline-md text-title-sm text-primary font-bold">Avisos meteorológicos</h2>
+            </div>
+            <div id="avisos-empty" class="border border-dashed border-outline-variant rounded-lg p-8 text-center text-body-sm text-on-surface-variant">
+                No hay avisos publicados por el momento.
+                <br/>Esta sección se personalizará próximamente.
+            </div>
+            <div id="avisos-list" class="flex flex-col gap-stack_sm"></div>
+        </div>
+    </section>
+</main>
 
 <script src="catalogo_data.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -250,15 +354,6 @@
         return null;
     }
 
-    function getDzDeptos(dzKey){
-        if(typeof DZ_MAP !== "undefined"){
-            for(var i=0;i<DZ_MAP.length;i++){
-                if(DZ_MAP[i].dz === dzKey) return DZ_MAP[i].deptos.join(", ");
-            }
-        }
-        return dzKey;
-    }
-
     function parseSavedForecasts(){
         var result = [];
         try {
@@ -297,10 +392,13 @@
         return ICONO_COLORS[value] ? value : "cloud";
     }
 
-    function markerIcon(iconValue){
+    function markerIcon(iconValue, maxTemp, minTemp){
         var color = ICONO_COLORS[iconValue] || "#64748b";
-        var html = '<div class="p-marker" style="background:'+color+'"><span class="material-symbols-outlined">'+esc(iconValue)+'</span></div>';
-        return L.divIcon({ html: html, className: "", iconSize: [34,34], iconAnchor: [17,17], popupAnchor: [0,-20] });
+        var html = '<div class="p-marker-wrap">';
+        html += '<div class="p-marker" style="background:'+color+'"><span class="material-symbols-outlined">'+esc(iconValue)+'</span></div>';
+        html += '<div class="p-marker-temp"><span style="color:#ef4444">'+esc(maxTemp)+'°</span> / <span style="color:#3b82f6">'+esc(minTemp)+'°</span></div>';
+        html += '</div>';
+        return L.divIcon({ html: html, className: "", iconSize: [54,52], iconAnchor: [27,34], popupAnchor: [0,-32] });
     }
 
     function buildPopup(station, dzKey, days){
@@ -324,21 +422,12 @@
         return h;
     }
 
-    function renderBar(count, sectorCounts, latestSend){
+    function renderBar(count, latestSend){
         var el = document.getElementById("published-bar");
         el.classList.remove("hidden");
         var h = "";
         h += '<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider flex items-center gap-1"><span class="material-symbols-outlined text-sm">public</span> Pronóstico publicado</span>';
         h += '<span class="font-data-mono text-secondary font-bold">'+count+' estaciones</span>';
-        var keys = Object.keys(sectorCounts);
-        if(keys.length > 0){
-            h += '<div class="flex items-center gap-1.5 flex-wrap">';
-            for(var i=0;i<keys.length;i++){
-                var k = keys[i];
-                h += '<span title="'+esc(getDzDeptos(k))+'" class="px-2 py-0.5 rounded-full bg-secondary/15 text-secondary font-data-mono text-body-sm border border-secondary/30 cursor-default">'+esc(k)+' ('+sectorCounts[k]+')</span>';
-            }
-            h += '</div>';
-        }
         if(latestSend){
             h += '<span class="text-on-surface-variant">Actualizado: <span class="font-data-mono text-on-surface">'+esc(fmtDateTime(latestSend))+'</span></span>';
         }
@@ -367,7 +456,6 @@
     function renderMarkers(entries){
         var latlngs = [];
         var iconSet = {};
-        var sectorCounts = {};
         var latestSend = null;
         for(var e=0;e<entries.length;e++){
             var p = entries[e].payload;
@@ -392,13 +480,12 @@
                 iconSet[ic] = true;
 
                 var marker = L.marker([r.info.lat, r.info.lon], {
-                    icon: markerIcon(ic),
+                    icon: markerIcon(ic, days[todayIdx].max, days[todayIdx].min),
                     title: r.info.name
                 });
                 marker.bindPopup(buildPopup(r.info, sector, days), { maxWidth: 320 });
                 marker.addTo(state.map);
                 latlngs.push([r.info.lat, r.info.lon]);
-                sectorCounts[sector] = (sectorCounts[sector] || 0) + 1;
             }
         }
 
@@ -410,7 +497,7 @@
             state.map.fitBounds(latlngs, { padding: [40,40] });
         }
 
-        renderBar(latlngs.length, sectorCounts, latestSend);
+        renderBar(latlngs.length, latestSend);
         renderLegend(iconSet);
     }
 
@@ -443,6 +530,19 @@
         window.open("intpronostico.html", "_blank");
     }
 
+    function showSection(name){
+        var sections = ["pronostico","avisos"];
+        for(var i=0;i<sections.length;i++){
+            var sec = document.getElementById("section-"+sections[i]);
+            var tab = document.querySelector('.tab-btn[data-section="'+sections[i]+'"]');
+            if(sec) sec.classList.toggle("hidden", sections[i] !== name);
+            if(tab) tab.classList.toggle("active", sections[i] === name);
+        }
+        if(name === "pronostico"){
+            setTimeout(function(){ if(state.map) state.map.invalidateSize(); }, 60);
+        }
+    }
+
     function init(){
         initDarkMode();
 
@@ -451,6 +551,13 @@
             maxZoom: 18,
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         }).addTo(state.map);
+
+        var tabBtns = document.querySelectorAll(".tab-btn");
+        for(var i=0;i<tabBtns.length;i++){
+            (function(btn){
+                btn.addEventListener("click", function(){ showSection(btn.dataset.section); });
+            })(tabBtns[i]);
+        }
 
         var entries = parseSavedForecasts();
 
@@ -464,6 +571,8 @@
             state.map.setView([-9.19,-75.02], 5);
             showEmptyState();
         }
+
+        setTimeout(function(){ state.map.invalidateSize(); }, 80);
     }
 
     document.addEventListener("DOMContentLoaded", init);
