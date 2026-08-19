@@ -340,8 +340,10 @@
     };
 
     function iconoPath(value){
-        var ic = ICONO_SENAMHI[value] || "icon003";
-        return "iconos_senamhi/" + ic + ".png";
+        var v = String(value == null ? "" : value);
+        if(ICONO_SENAMHI[v]) return "iconos_senamhi/" + ICONO_SENAMHI[v] + ".png";
+        if(/^icon\d{3}$/.test(v)) return "iconos_senamhi/" + v + ".png";
+        return "iconos_senamhi/icon003.png";
     }
 
     function esc(s){
@@ -408,7 +410,9 @@
     }
 
     function safeIcon(value){
-        return ICONO_COLORS[value] ? value : "cloud";
+        var v = String(value == null ? "" : value);
+        if(/^icon\d{3}$/.test(v)) return v;
+        return ICONO_COLORS[v] ? v : "cloud";
     }
 
     function markerIcon(iconValue, maxTemp, minTemp){
@@ -428,9 +432,10 @@
             var d = new Date(days[i].date);
             var ic = safeIcon(days[i].icon);
             h += '<div class="flex items-center gap-2 py-0.5">';
-            h += '<span class="mono text-body-sm text-on-surface-variant w-16">'+esc(getDayLabel(d))+'</span>';
+            h += '<span class="mono text-body-sm text-on-surface-variant w-20 whitespace-nowrap">'+esc(getDayLabel(d))+'</span>';
             h += '<img class="pub-icon" src="'+iconoPath(ic)+'" alt="'+esc(ICONOS_CLIMA[ic]||ic)+'"/>';
             h += '<span class="mono text-body-sm text-[#ef4444]">'+esc(Number(days[i].max))+'°</span>';
+            h += '<span class="mono text-body-sm text-on-surface-variant">/</span>';
             h += '<span class="mono text-body-sm text-[#3b82f6]">'+esc(Number(days[i].min))+'°</span>';
             h += '</div>';
             h += '<div class="text-body-sm text-on-surface-variant pb-1">'+esc(days[i].condition)+'</div>';

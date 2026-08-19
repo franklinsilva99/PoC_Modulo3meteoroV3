@@ -199,6 +199,41 @@
         border: 1px solid #c3c6d1;
     }
     .dark .icon-preview { border-color: #555; }
+    .icon-picker-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        padding: 2px 4px;
+        border: 1px solid transparent;
+        border-radius: 0.25rem;
+        transition: border-color 0.15s, background 0.15s;
+    }
+    .icon-picker-btn:hover { border-color: #c3c6d1; background: #f3f3f3; }
+    .dark .icon-picker-btn:hover { border-color: #444; background: #2a2a2a; }
+    .icon-picker-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 8px 4px;
+        border: 1px solid #c3c6d1;
+        border-radius: 0.375rem;
+        background: #fff;
+        cursor: pointer;
+        transition: all 0.15s;
+    }
+    .icon-picker-item img { width: 40px; height: 40px; }
+    .icon-picker-item span {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: #43474f;
+    }
+    .icon-picker-item:hover { border-color: #005cba; background: #f3f8ff; }
+    .icon-picker-item.selected { border-color: #005cba; border-width: 2px; background: #d5e3ff; }
+    .dark .icon-picker-item { background: #1e1e1e; border-color: #555; }
+    .dark .icon-picker-item span { color: #b0b0b0; }
+    .dark .icon-picker-item:hover { border-color: #aac7ff; background: #252525; }
+    .dark .icon-picker-item.selected { border-color: #aac7ff; background: #2a3a52; }
     @keyframes panelIn {
         from { opacity: 0; transform: scale(0.95) translateY(10px); }
         to { opacity: 1; transform: scale(1) translateY(0); }
@@ -325,6 +360,15 @@
 
 <div id="toast-container" class="fixed bottom-4 right-4 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
 <div id="station-panel-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;" onclick="window._closeStationPanel()"></div>
+<div id="icon-picker-overlay" class="hidden fixed inset-0 z-[400] bg-black/50 flex items-center justify-center p-4" onclick="window._closeIconPicker()">
+    <div id="icon-picker-panel" class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-lg w-full max-w-xl flex flex-col max-h-[80vh]" onclick="event.stopPropagation()">
+        <div class="flex items-center justify-between p-4 border-b border-outline-variant shrink-0">
+            <h3 class="font-headline-md text-title-sm text-primary font-bold">Seleccionar icono SENAMHI</h3>
+            <button type="button" onclick="window._closeIconPicker()" class="text-on-surface-variant hover:text-error p-1"><span class="material-symbols-outlined">close</span></button>
+        </div>
+        <div id="icon-picker-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2 p-4 overflow-y-auto"></div>
+    </div>
+</div>
 
 <script src="catalogo_data.js"></script>
 <script>
@@ -333,17 +377,6 @@
 
     var DIAS_SEMANA = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
     var MESES = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
-    var ICONOS_CLIMA = [
-        {value:"sunny",label:"Soleado"},
-        {value:"partly_cloudy_day",label:"Parcialmente nublado"},
-        {value:"cloud",label:"Nublado"},
-        {value:"rainy",label:"Lluvia"},
-        {value:"thunderstorm",label:"Tormenta"},
-        {value:"foggy",label:"Neblina"},
-        {value:"weather_snowy",label:"Nieve"},
-        {value:"air",label:"Ventoso"}
-    ];
-
     var ICONO_SENAMHI = {
         sunny: "icon001",
         partly_cloudy_day: "icon003",
@@ -355,9 +388,19 @@
         air: "icon029"
     };
 
-    function iconoSenamhi(value){
-        var ic = ICONO_SENAMHI[value] || "icon003";
-        return "iconos_senamhi/" + ic + ".png";
+    var ICONOS_SENAMHI_LISTA = [
+        "icon001","icon002","icon003","icon004","icon005","icon006","icon007","icon008","icon009",
+        "icon010","icon011","icon012","icon013","icon014","icon015","icon016","icon017","icon018","icon019",
+        "icon021","icon022","icon023","icon024","icon025","icon026","icon027","icon028","icon029",
+        "icon031","icon032","icon033","icon034","icon035","icon036","icon037","icon038","icon039","icon040",
+        "icon041","icon042","icon043","icon044","icon045"
+    ];
+
+    function iconoPath(value){
+        var v = String(value == null ? "" : value);
+        if(ICONO_SENAMHI[v]) return "iconos_senamhi/" + ICONO_SENAMHI[v] + ".png";
+        if(/^icon\d{3}$/.test(v)) return "iconos_senamhi/" + v + ".png";
+        return "iconos_senamhi/icon003.png";
     }
 
     var idCounter = 0;
@@ -824,17 +867,13 @@
     }
 
     function renderDay(locationId, day){
-        var iconsOptions = "";
-        for(var i=0;i<ICONOS_CLIMA.length;i++){
-            iconsOptions += '<option value="'+ICONOS_CLIMA[i].value+'"'+(day.icon===ICONOS_CLIMA[i].value?' selected':'')+'>'+ICONOS_CLIMA[i].label+'</option>';
-        }
         var h = '<div class="grid grid-cols-[1.3fr_0.35fr_0.35fr_1.6fr_0.3fr_0.45fr_0.3fr] gap-2 p-3 items-center hover:bg-surface-bright transition-colors border-b border-outline-variant border-dashed day-row">';
         h += '<div class="px-2 font-body-md text-body-sm text-on-surface-variant flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-secondary block shrink-0"></span> '+getDayLabel(day.date)+'</div>';
         h += '<div class="px-2"><input data-field="max" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="w-full text-center font-data-mono px-2 py-1 border border-outline rounded focus:border-secondary focus:ring-1 focus:ring-secondary text-sm" type="number" value="'+day.max+'"></div>';
         h += '<div class="px-2"><input data-field="min" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="w-full text-center font-data-mono px-2 py-1 border border-outline rounded focus:border-secondary focus:ring-1 focus:ring-secondary text-sm" type="number" value="'+day.min+'"></div>';
         h += '<div class="px-2"><textarea data-field="condition" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="w-full px-2 py-1 border border-outline rounded focus:border-secondary focus:ring-1 focus:ring-secondary text-sm resize-y min-h-[36px] font-body-sm text-on-surface-variant" rows="1">'+esc(day.condition)+'</textarea></div>';
         h += '<div class="px-2 flex justify-center"><input data-field="checked" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="w-4 h-4 text-secondary border-outline rounded focus:ring-secondary" type="checkbox"'+(day.checked?' checked':'')+'></div>';
-        h += '<div class="px-2 flex items-center gap-1.5"><img data-icon-preview data-day-id="'+day.id+'" class="icon-preview shrink-0" src="'+iconoSenamhi(day.icon)+'" alt="Icono clima"/><select data-field="icon" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="w-full text-center font-body-sm px-1 py-1 border border-outline rounded focus:border-secondary focus:ring-1 focus:ring-secondary text-sm bg-surface-container-lowest">'+iconsOptions+'</select></div>';
+        h += '<div class="px-2 flex justify-center"><button type="button" data-action="pick-icon" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="icon-picker-btn" title="Seleccionar icono SENAMHI"><img data-icon-preview data-day-id="'+day.id+'" class="icon-preview shrink-0" src="'+iconoPath(day.icon)+'" alt="Icono clima"/><span class="material-symbols-outlined text-sm text-on-surface-variant">arrow_drop_down</span></button></div>';
         h += '<div class="px-2 flex justify-center"><button data-action="remove-day" data-location-id="'+locationId+'" data-day-id="'+day.id+'" class="text-error/70 hover:text-error p-1 rounded transition-colors" title="Eliminar día"><span class="material-symbols-outlined text-sm">close</span></button></div>';
         h += '</div>';
         return h;
@@ -1096,6 +1135,42 @@
         day[field] = value;
     }
 
+    // ===== ICON PICKER =====
+    var iconPickerState = { locationId: null, dayId: null };
+
+    function openIconPicker(locationId, dayId){
+        var day = findDay(locationId, dayId);
+        if(!day) return;
+        iconPickerState.locationId = locationId;
+        iconPickerState.dayId = dayId;
+        var grid = document.getElementById("icon-picker-grid");
+        var h = "";
+        for(var i=0;i<ICONOS_SENAMHI_LISTA.length;i++){
+            var code = ICONOS_SENAMHI_LISTA[i];
+            var sel = day.icon === code ? " selected" : "";
+            h += '<button type="button" class="icon-picker-item'+sel+'" data-icon-value="'+code+'">';
+            h += '<img src="iconos_senamhi/'+code+'.png" alt="'+code+'"/>';
+            h += '<span>'+code+'</span>';
+            h += '</button>';
+        }
+        grid.innerHTML = h;
+        document.getElementById("icon-picker-overlay").classList.remove("hidden");
+    }
+
+    function selectIcon(value){
+        var day = findDay(iconPickerState.locationId, iconPickerState.dayId);
+        if(day) day.icon = value;
+        var prev = document.querySelector('[data-icon-preview][data-day-id="'+iconPickerState.dayId+'"]');
+        if(prev) prev.src = iconoPath(value);
+        closeIconPicker();
+    }
+
+    function closeIconPicker(){
+        document.getElementById("icon-picker-overlay").classList.add("hidden");
+        iconPickerState.locationId = null;
+        iconPickerState.dayId = null;
+    }
+
     function getConfirmationSummary(){
         var locs = state.forecast.locations;
         var total = 0, confirmed = 0;
@@ -1317,6 +1392,7 @@
             if(info) showStationPanel(info);
         };
         window._closeStationPanel = function(){ closeStationPanel(); };
+        window._closeIconPicker = function(){ closeIconPicker(); };
 
         document.getElementById("forecast-container").addEventListener("click",function(e){
             var btn = e.target.closest("[data-action]");
@@ -1328,6 +1404,7 @@
             if(action==="remove-location"){ removeLocation(locId); return; }
             if(action==="add-day"){ addDay(locId); return; }
             if(action==="remove-day"){ removeDay(locId, dayId); return; }
+            if(action==="pick-icon"){ openIconPicker(locId, dayId); return; }
             if(action==="ver-datos"){ var stInfo = getEstacionInfo(state.forecast.sector, findLocation(locId).stationId); if(stInfo) showStationPanel(stInfo); return; }
             if(action==="nearby"){ showNearbyStations(locId, btn); return; }
             if(action==="details"){ showStationDetails(locId, btn); return; }
@@ -1344,10 +1421,6 @@
             var value = el.type==="checkbox" ? el.checked : el.value;
             updateDayField(locId, dayId, field, value);
             if(field==="checked") renderConfirmationSummary();
-            if(field==="icon"){
-                var prev = document.querySelector('[data-icon-preview][data-day-id="'+dayId+'"]');
-                if(prev) prev.src = iconoSenamhi(value);
-            }
         });
 
         document.getElementById("forecast-container").addEventListener("input",function(e){
@@ -1378,6 +1451,18 @@
         document.getElementById("btn-dark-mode").addEventListener("click",toggleDarkMode);
         document.getElementById("menu-toggle").addEventListener("click",toggleSidebar);
         document.getElementById("sidebar-overlay").addEventListener("click",closeSidebar);
+
+        document.getElementById("icon-picker-grid").addEventListener("click",function(e){
+            var btn = e.target.closest("[data-icon-value]");
+            if(btn) selectIcon(btn.dataset.iconValue);
+        });
+
+        document.addEventListener("keydown",function(e){
+            if(e.key === "Escape"){
+                var overlay = document.getElementById("icon-picker-overlay");
+                if(overlay && !overlay.classList.contains("hidden")) closeIconPicker();
+            }
+        });
 
         document.getElementById("forecast-container").addEventListener("click",function(e){
             if(e.target.closest && e.target.closest("#btn-add-station")){
