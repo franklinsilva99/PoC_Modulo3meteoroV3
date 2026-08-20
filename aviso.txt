@@ -1,0 +1,65 @@
+Módulo de Avisos Meteorológicos
+
+prueba de concepto (PoC)
+
+### 1. Estado Local y Estructura de Datos (Mock)
+
+Define un objeto/estado local para representar la estructura del aviso sin persistencia en BD:
+
+* **Aviso Principal**:
+  - `codigo`: string (ej. `230-2026-SENAMHI/DMA/SPM`).
+  - `titulo`: string (ej. "AVISO DE CORTO PLAZO ANTE LLUVIAS INTENSAS").
+  - `fecha_emision`: datetime.
+  - `valido_desde` y `valido_hasta`: datetimes de vigencia.
+  - `proxima_actualizacion`: datetime.
+  - `departamentos_alertados`: array o string (ej. "LORETO, UCAYALI, HUÁNUCO, PASCO").
+  - `estado`: string ("Cargado", "Publicado").
+  - `responsable`: string.
+  - `mapa_url`: string (data-URI o URL de imagen previa).
+
+* **Perspectivas (por región)**:
+  - Objetos para `SELVA`, `SIERRA` y `COSTA` con su campo `descripcion` (hasta 1000 caracteres).
+
+* **Detalles Técnicos (por región)**:
+  - Filas para `SELVA`, `SIERRA` y `COSTA` con los campos: `tipo_precipitacion`, `max_cantidad_pp` (mm/24h), `probabilidad` (`A` - Alta >60%, `M` - Moderada 40-60%), y `fenomenos_asociados`.
+
+---
+
+### 2. Panel Administrativo (CRUD Simulado)
+
+Crea las vistas administrativas gestionadas mediante el estado de la aplicación:
+
+1. **Listado de Avisos / Mapas**:
+   - Tabla interactiva que liste el/los avisos cargados en el estado local.
+   - Columnas: `#Aviso`, `#Mapa`, `Nivel (max)`, `Fecha Emisión`, `Fecha Inicio`, `Fecha Fin`, `#Sede`, `Estado` (con badge verde/amarillo), `#Evento`, `Responsable` y `Acciones`.
+   - Acciones: Botón "Ver" (para conmutar a la vista pública/previa), "Eliminar" (remover del estado) y botón "Crear Aviso".
+
+2. **Formulario Crear / Editar Aviso**:
+   - Formulario que actualice directamente el estado de la PoC.
+   - Campos de cabecera (Código, Fechas, Título).
+   - Textareas de hasta 1000 caracteres para la descripción por región (`Sierra`, `Selva`, `Costa`).
+   - Inputs/Dropdowns para la tabla técnica por región (`TIPO DE PRECIPITACIÓN`, `MÁX. CANTIDAD DE PP`, `PROBABILIDAD`, `FENÓMENOS ASOCIADOS`).
+   - Carga de imagen local (preview inmediato del mapa de alerta).
+
+---
+
+### 3. Vista Pública y Generación de PDF
+
+1. **Vista Previa / Pública**:
+   - Diseñar la vista pública que consuma los datos ingresados en el formulario/estado local.
+   - Mostrar el mapa cargado con sus leyendas de intensidad y tipo de probabilidad.
+   - Mostrar el bloque de **PERSPECTIVAS** con formato resaltado en negrita por región.
+   - Mostrar la tabla técnica resumida.
+
+2. **Exportación a PDF (Cliente/Lado del navegador)**:
+   - Implementa la descarga directa del PDF utilizando bibliotecas del lado del cliente (ej. `html2pdf.js`, `jspdf` + `html2canvas`, o la función nativa de impresión CSS `@media print`).
+   - El PDF debe renderizarse en un único lienzo/hoja A4 con la siguiente estructura de maquetación:
+     * **Encabezado**: Logos institucionales en las esquinas, código del aviso, título `AVISO DE CORTO PLAZO ANTE LLUVIAS INTENSAS` y caja de vigencia de fechas.
+     * **Cuerpo a 2 Columnas**: 
+       - Columna izquierda: Imagen del mapa con la leyenda de intensidades y tipo de probabilidad.
+       - Columna derecha: Sección `PERSPECTIVAS:` (`SELVA`, `SIERRA`, `COSTA`), `DEPARTAMENTOS ALERTADOS:` y fecha de próxima actualización.
+     * **Tabla Inferior**: Encabezados oscuros/azules con las columnas `REGIÓN`, `TIPO DE PRECIPITACIÓN`, `MÁX. CANTIDAD DE PP (mm/24h)`, `PROBABILIDAD`, `FENÓMENOS ASOCIADOS` y los datos de las tres regiones.
+     * **Pie de página**: Datos institucionales de contacto (Dirección de Meteorología, Subdirección de Vigilancia) y franja oficial.
+
+---
+

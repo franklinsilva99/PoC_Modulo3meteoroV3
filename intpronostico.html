@@ -191,6 +191,35 @@
         animation: panelIn 0.25s ease;
     }
     .dark #station-data-panel { background: #1e1e1e; color: #e0e0e0; }
+    #aviso-preview-panel {
+        background: #fff;
+        border-radius: 0.5rem;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        max-width: 760px;
+        width: 95%;
+        max-height: 90vh;
+        overflow-y: auto;
+        animation: panelIn 0.25s ease;
+    }
+    .dark #aviso-preview-panel { background: #1e1e1e; color: #e0e0e0; }
+
+    .tab-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.625rem 1rem;
+        font-size: 13px;
+        line-height: 18px;
+        color: #43474f;
+        border-bottom: 2px solid transparent;
+        white-space: nowrap;
+        transition: color 0.15s, border-color 0.15s;
+    }
+    .tab-btn:hover { color: #001e40; }
+    .tab-btn.active { color: #005cba; border-bottom-color: #005cba; font-weight: 700; }
+    .dark .tab-btn { color: #b0b0b0; }
+    .dark .tab-btn:hover { color: #e0e0e0; }
+    .dark .tab-btn.active { color: #aac7ff; border-bottom-color: #aac7ff; }
     .icon-preview {
         width: 20px;
         height: 20px;
@@ -326,40 +355,71 @@
     </aside>
 
     <main class="flex-1 md:ml-sidebar_width p-margin_page w-full min-w-0 flex flex-col gap-stack_md">
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-outline-variant bg-surface-container-lowest p-4 rounded shadow-sm">
-            <h2 id="page-title" class="font-headline-md text-headline-md text-primary flex items-center gap-2">
-                <span class="material-symbols-outlined text-secondary">cloud_queue</span>
-                Pronóstico DZ 8 - Loreto
-            </h2>
-            <div class="flex items-center gap-2 flex-wrap">
-                <button id="btn-dark-mode" class="bg-surface-container-high text-on-surface-variant hover:bg-surface-dim p-2 rounded flex items-center justify-center transition-colors border border-outline" title="Cambiar tema">
-                    <span id="dark-mode-icon" class="material-symbols-outlined text-sm">dark_mode</span>
-                </button>
-                <button id="btn-save" class="bg-primary text-on-primary hover:bg-primary-container px-4 py-2 rounded flex items-center gap-2 transition-colors font-title-sm text-body-sm border border-primary">
-                    <span class="material-symbols-outlined text-sm">save</span>
-                    Guardar
-                </button>
-                <button id="btn-publico" class="bg-secondary text-on-secondary hover:bg-secondary/80 px-4 py-2 rounded flex items-center gap-2 transition-colors font-title-sm text-body-sm" title="Abrir la vista pública del pronóstico (mapa)">
-                    <span class="material-symbols-outlined text-sm">public</span>
-                    <span class="hidden lg:inline">Ver público</span>
-                </button>
-                <button id="btn-back" class="bg-surface-container-lowest text-primary hover:bg-surface-container-low px-4 py-2 rounded flex items-center gap-2 transition-colors font-title-sm text-body-sm border border-outline">
-                    <span class="material-symbols-outlined text-sm">arrow_back</span>
-                    Atrás
-                </button>
-                <button id="btn-close" class="bg-error/10 text-error hover:bg-error/20 p-2 rounded flex items-center justify-center transition-colors border border-error/30" title="Cerrar">
-                    <span class="material-symbols-outlined text-sm">close</span>
+        <nav class="bg-surface-container-lowest border border-outline-variant rounded shadow-sm flex items-center gap-1 px-2 overflow-x-auto shrink-0">
+            <button class="tab-btn active" data-adminview="pronostico">
+                <span class="material-symbols-outlined text-base">cloud</span>
+                Pronóstico
+            </button>
+            <button class="tab-btn" data-adminview="avisos">
+                <span class="material-symbols-outlined text-base">warning</span>
+                Avisos
+            </button>
+        </nav>
+
+        <section id="view-pronostico" class="flex flex-col gap-stack_md">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-outline-variant bg-surface-container-lowest p-4 rounded shadow-sm">
+                <h2 id="page-title" class="font-headline-md text-headline-md text-primary flex items-center gap-2">
+                    <span class="material-symbols-outlined text-secondary">cloud_queue</span>
+                    Pronóstico DZ 8 - Loreto
+                </h2>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button id="btn-dark-mode" class="bg-surface-container-high text-on-surface-variant hover:bg-surface-dim p-2 rounded flex items-center justify-center transition-colors border border-outline" title="Cambiar tema">
+                        <span id="dark-mode-icon" class="material-symbols-outlined text-sm">dark_mode</span>
+                    </button>
+                    <button id="btn-save" class="bg-primary text-on-primary hover:bg-primary-container px-4 py-2 rounded flex items-center gap-2 transition-colors font-title-sm text-body-sm border border-primary">
+                        <span class="material-symbols-outlined text-sm">save</span>
+                        Guardar
+                    </button>
+                    <button id="btn-publico" class="bg-secondary text-on-secondary hover:bg-secondary/80 px-4 py-2 rounded flex items-center gap-2 transition-colors font-title-sm text-body-sm" title="Abrir la vista pública del pronóstico (mapa)">
+                        <span class="material-symbols-outlined text-sm">public</span>
+                        <span class="hidden lg:inline">Ver público</span>
+                    </button>
+                    <button id="btn-back" class="bg-surface-container-lowest text-primary hover:bg-surface-container-low px-4 py-2 rounded flex items-center gap-2 transition-colors font-title-sm text-body-sm border border-outline">
+                        <span class="material-symbols-outlined text-sm">arrow_back</span>
+                        Atrás
+                    </button>
+                    <button id="btn-close" class="bg-error/10 text-error hover:bg-error/20 p-2 rounded flex items-center justify-center transition-colors border border-error/30" title="Cerrar">
+                        <span class="material-symbols-outlined text-sm">close</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="metadata-container"></div>
+            <div id="forecast-container"></div>
+        </section>
+
+        <section id="view-avisos" class="flex flex-col gap-stack_md" style="display:none;">
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 pb-4 border-b border-outline-variant bg-surface-container-lowest p-4 rounded shadow-sm">
+                <h2 class="font-headline-md text-headline-md text-primary flex items-center gap-2">
+                    <span class="material-symbols-outlined text-secondary">warning</span>
+                    Avisos Meteorológicos
+                </h2>
+                <button id="btn-crear-aviso" class="bg-secondary text-on-secondary hover:bg-secondary/80 px-4 py-2 rounded flex items-center gap-2 transition-colors font-title-sm text-body-sm">
+                    <span class="material-symbols-outlined text-sm">add</span>
+                    Crear Aviso
                 </button>
             </div>
-        </div>
-
-        <div id="metadata-container"></div>
-        <div id="forecast-container"></div>
+            <div id="avisos-listado" class="bg-surface-container-lowest border border-outline-variant rounded shadow-sm overflow-hidden"></div>
+            <div id="avisos-form-panel" class="hidden bg-surface-container-lowest border border-outline-variant rounded shadow-sm p-5"></div>
+        </section>
     </main>
 </div>
 
 <div id="toast-container" class="fixed bottom-4 right-4 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
 <div id="station-panel-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;" onclick="window._closeStationPanel()"></div>
+<div id="aviso-preview-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:250;" onclick="window._cerrarAvisoPreview()">
+    <div id="aviso-preview-panel" onclick="event.stopPropagation()"></div>
+</div>
 <div id="icon-picker-overlay" class="hidden fixed inset-0 z-[400] bg-black/50 flex items-center justify-center p-4" onclick="window._closeIconPicker()">
     <div id="icon-picker-panel" class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-lg w-full max-w-xl flex flex-col max-h-[80vh]" onclick="event.stopPropagation()">
         <div class="flex items-center justify-between p-4 border-b border-outline-variant shrink-0">
@@ -698,6 +758,7 @@
 
     var state = {
         darkMode: false,
+        avisos: null,
         currentUser: {
             name: "JUAN BENITO VALDERRAMA ARTEAGA",
             dependency: "DIRECCION GENERAL DE METEOROLOGIA",
@@ -1457,6 +1518,36 @@
             if(btn) selectIcon(btn.dataset.iconValue);
         });
 
+        var adminTabs = document.querySelectorAll(".tab-btn[data-adminview]");
+        for(var i=0;i<adminTabs.length;i++){
+            (function(btn){
+                btn.addEventListener("click", function(){ mostrarVistaAdmin(btn.dataset.adminview); });
+            })(adminTabs[i]);
+        }
+        window._cerrarAvisoPreview = function(){ cerrarAvisoPreview(); };
+        document.getElementById("btn-crear-aviso").addEventListener("click", function(){ abrirFormAviso(null); });
+        document.getElementById("avisos-listado").addEventListener("click", function(e){
+            var btn = e.target.closest("[data-aviso-action]");
+            if(!btn) return;
+            var action = btn.dataset.avisoAction;
+            var id = btn.dataset.avisoId;
+            if(action==="ver"){ verAviso(id); return; }
+            if(action==="editar"){ abrirFormAviso(id); return; }
+            if(action==="eliminar"){ eliminarAviso(id); return; }
+        });
+        document.getElementById("avisos-form-panel").addEventListener("click", function(e){
+            if(e.target.closest("#aviso-form-save")){ guardarFormAviso(); return; }
+            if(e.target.closest("#aviso-form-cancel") || e.target.closest("#aviso-form-cancel-btn")){ cerrarFormAviso(); return; }
+        });
+        document.getElementById("avisos-form-panel").addEventListener("input", function(e){
+            var el = e.target;
+            if(el.id && el.id.indexOf("aviso-persp-") === 0){
+                var reg = el.id.replace("aviso-persp-","");
+                var c = document.getElementById("aviso-persp-count-"+reg);
+                if(c) c.textContent = el.value.length + "/1000";
+            }
+        });
+
         document.addEventListener("keydown",function(e){
             if(e.key === "Escape"){
                 var overlay = document.getElementById("icon-picker-overlay");
@@ -1495,10 +1586,386 @@
         });
     }
 
+    // ===== AVISOS =====
+    var AVISOS_KEY = "avisos_publicados";
+    var REGIONES_AVISO = ["SELVA","SIERRA","COSTA"];
+
+    function readAvisos(){
+        try {
+            var raw = localStorage.getItem(AVISOS_KEY);
+            if(raw){
+                var list = JSON.parse(raw);
+                if(Object.prototype.toString.call(list) === "[object Array]") return list;
+            }
+        } catch(e){}
+        return null;
+    }
+
+    function writeAvisos(list){
+        try { localStorage.setItem(AVISOS_KEY, JSON.stringify(list)); return true; } catch(e){ return false; }
+    }
+
+    function avisoNivel(a){
+        var dets = a.detalles || {};
+        for(var i=0;i<REGIONES_AVISO.length;i++){
+            if(dets[REGIONES_AVISO[i]] && dets[REGIONES_AVISO[i]].probabilidad === "A") return "Alta";
+        }
+        return "Moderada";
+    }
+
+    function avisoDefault(){
+        return {
+            id: uid(),
+            codigo: "",
+            titulo: "",
+            evento: "",
+            sede: "SEDE CENTRAL",
+            responsable: state.currentUser.name,
+            fecha_emision: new Date(),
+            valido_desde: new Date(),
+            valido_hasta: new Date(new Date().getTime() + 86400000),
+            proxima_actualizacion: new Date(),
+            departamentos_alertados: "",
+            estado: "Cargado",
+            mapa_url: "",
+            perspectivas: { SELVA:"", SIERRA:"", COSTA:"" },
+            detalles: {
+                SELVA: {tipo_precipitacion:"", max_cantidad_pp:"", probabilidad:"M", fenomenos_asociados:""},
+                SIERRA:{tipo_precipitacion:"", max_cantidad_pp:"", probabilidad:"M", fenomenos_asociados:""},
+                COSTA: {tipo_precipitacion:"", max_cantidad_pp:"", probabilidad:"M", fenomenos_asociados:""}
+            }
+        };
+    }
+
+    function avisoEjemplo(){
+        var now = new Date();
+        return {
+            id: uid(),
+            codigo: "230-2026-SENAMHI/DMA/SPM",
+            titulo: "AVISO DE CORTO PLAZO ANTE LLUVIAS INTENSAS",
+            evento: "LLUVIAS INTENSAS",
+            sede: "DZ 08",
+            responsable: state.currentUser.name,
+            fecha_emision: now,
+            valido_desde: now,
+            valido_hasta: new Date(now.getTime() + 3*86400000),
+            proxima_actualizacion: new Date(now.getTime() + 86400000),
+            departamentos_alertados: "LORETO, UCAYALI, HUÁNUCO, PASCO",
+            estado: "Publicado",
+            mapa_url: "",
+            perspectivas: {
+                SELVA: "Lluvias intensas durante el día, con descargas eléctricas y ráfagas de viento.",
+                SIERRA: "Cielo nublado con llovizna ligera por la tarde.",
+                COSTA: "Cielo nublado parcial con brillo solar."
+            },
+            detalles: {
+                SELVA: {tipo_precipitacion:"Lluvia intensa", max_cantidad_pp:"60", probabilidad:"A", fenomenos_asociados:"Descargas eléctricas, ráfagas de viento"},
+                SIERRA:{tipo_precipitacion:"Llovizna", max_cantidad_pp:"10", probabilidad:"M", fenomenos_asociados:"Neblina"},
+                COSTA: {tipo_precipitacion:"Ninguna", max_cantidad_pp:"0", probabilidad:"M", fenomenos_asociados:"Brillo solar"}
+            }
+        };
+    }
+
+    function mostrarVistaAdmin(name){
+        document.getElementById("view-pronostico").style.display = name === "pronostico" ? "" : "none";
+        document.getElementById("view-avisos").style.display = name === "avisos" ? "" : "none";
+        var tabs = document.querySelectorAll(".tab-btn[data-adminview]");
+        for(var i=0;i<tabs.length;i++){
+            tabs[i].classList.toggle("active", tabs[i].dataset.adminview === name);
+        }
+        if(name === "avisos") renderAvisos();
+    }
+
+    function renderAvisos(){
+        var list = state.avisos || [];
+        var cont = document.getElementById("avisos-listado");
+        var h = '<div class="overflow-x-auto"><table class="w-full text-body-sm border-collapse">';
+        h += '<thead><tr class="bg-surface-container-low text-on-surface-variant font-label-caps text-label-caps">';
+        h += '<th class="p-2 text-left">#Aviso</th><th class="p-2 text-center">#Mapa</th><th class="p-2 text-center">Nivel</th><th class="p-2 text-center">Emisión</th><th class="p-2 text-center">Inicio</th><th class="p-2 text-center">Fin</th><th class="p-2 text-center">#Sede</th><th class="p-2 text-center">Estado</th><th class="p-2 text-center">#Evento</th><th class="p-2 text-center">Responsable</th><th class="p-2 text-center">Acciones</th>';
+        h += '</tr></thead><tbody>';
+        if(list.length === 0){
+            h += '<tr><td colspan="11" class="p-6 text-center text-on-surface-variant">No hay avisos. Usa el botón "Crear Aviso".</td></tr>';
+        } else {
+            for(var i=0;i<list.length;i++){ h += renderAvisoRow(list[i]); }
+        }
+        h += '</tbody></table></div>';
+        cont.innerHTML = h;
+    }
+
+    function renderAvisoRow(a){
+        var nivel = avisoNivel(a);
+        var badgeNivel = nivel === "Alta"
+            ? 'bg-error/10 text-error border border-error/30'
+            : 'bg-yellow-100 text-yellow-800 border border-yellow-300 dark:bg-yellow-900/40 dark:text-yellow-300';
+        var badgeEstado = a.estado === "Publicado"
+            ? 'bg-green-100 text-green-800 border border-green-300 dark:bg-green-900/40 dark:text-green-300'
+            : 'bg-yellow-100 text-yellow-800 border border-yellow-300 dark:bg-yellow-900/40 dark:text-yellow-300';
+        var h = '<tr class="border-b border-outline-variant/40 hover:bg-surface-bright transition-colors">';
+        h += '<td class="p-2 font-data-mono text-on-surface">'+esc(a.codigo||"-")+'</td>';
+        h += '<td class="p-2 text-center">';
+        if(a.mapa_url){ h += '<img src="'+esc(a.mapa_url)+'" alt="Mapa" class="inline-block w-9 h-9 object-cover rounded border border-outline-variant"/>'; }
+        else { h += '<span class="text-on-surface-variant text-xs">—</span>'; }
+        h += '</td>';
+        h += '<td class="p-2 text-center"><span class="inline-block px-2 py-0.5 rounded text-xs font-bold '+badgeNivel+'">'+esc(nivel)+'</span></td>';
+        h += '<td class="p-2 text-center font-data-mono text-on-surface">'+esc(fmtFechaShort(new Date(a.fecha_emision)))+'</td>';
+        h += '<td class="p-2 text-center font-data-mono text-on-surface">'+esc(fmtFechaShort(new Date(a.valido_desde)))+'</td>';
+        h += '<td class="p-2 text-center font-data-mono text-on-surface">'+esc(fmtFechaShort(new Date(a.valido_hasta)))+'</td>';
+        h += '<td class="p-2 text-center text-on-surface-variant">'+esc(a.sede||"-")+'</td>';
+        h += '<td class="p-2 text-center"><span class="inline-block px-2 py-0.5 rounded text-xs font-bold '+badgeEstado+'">'+esc(a.estado)+'</span></td>';
+        h += '<td class="p-2 text-center text-on-surface">'+esc(a.evento||"-")+'</td>';
+        h += '<td class="p-2 text-center text-on-surface-variant">'+esc(a.responsable||"-")+'</td>';
+        h += '<td class="p-2 text-center whitespace-nowrap">';
+        h += '<button data-aviso-action="ver" data-aviso-id="'+a.id+'" class="station-action-btn text-primary border border-outline-variant hover:bg-surface-container-high" title="Ver"><span class="material-symbols-outlined text-sm">visibility</span></button>';
+        h += '<button data-aviso-action="editar" data-aviso-id="'+a.id+'" class="station-action-btn text-secondary border border-outline-variant hover:bg-surface-container-high" title="Editar"><span class="material-symbols-outlined text-sm">edit</span></button>';
+        h += '<button data-aviso-action="eliminar" data-aviso-id="'+a.id+'" class="station-action-btn text-error border border-error/30 hover:bg-error/10" title="Eliminar"><span class="material-symbols-outlined text-sm">delete</span></button>';
+        h += '</td></tr>';
+        return h;
+    }
+
+    // ----- Formulario -----
+    var avisoFormState = { editingId: null, mapaTmp: "" };
+
+    function campoTexto(id, label, val){
+        return '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">'+esc(label)+'</label><input id="'+id+'" type="text" class="w-full font-body-md text-body-sm px-3 py-2 bg-surface-container-lowest border border-outline rounded focus:border-secondary focus:ring-1 focus:ring-secondary outline-none" value="'+esc(val)+'"></div>';
+    }
+    function campoFecha(id, label, date){
+        var d = date ? new Date(date) : new Date();
+        function p(n){ return ("0"+n).slice(-2); }
+        var val = d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"T"+p(d.getHours())+":"+p(d.getMinutes());
+        return '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">'+esc(label)+'</label><input id="'+id+'" type="datetime-local" class="w-full font-data-mono text-body-sm px-3 py-2 bg-surface-container-lowest border border-outline rounded focus:border-secondary focus:ring-1 focus:ring-secondary outline-none" value="'+val+'"></div>';
+    }
+
+    function renderAvisoFormHTML(a){
+        var h = '';
+        h += '<div class="flex items-center justify-between mb-4">';
+        h += '<h3 class="font-headline-md text-title-sm text-primary font-bold">'+(avisoFormState.editingId ? "Editar Aviso" : "Crear Aviso")+'</h3>';
+        h += '<button type="button" id="aviso-form-cancel" class="text-on-surface-variant hover:text-error p-1" title="Cerrar"><span class="material-symbols-outlined">close</span></button>';
+        h += '</div>';
+
+        h += '<div class="grid grid-cols-1 md:grid-cols-2 gap-stack_md mb-4">';
+        h += campoTexto("aviso-codigo","Código", a.codigo);
+        h += campoTexto("aviso-titulo","Título", a.titulo);
+        h += campoTexto("aviso-evento","Evento", a.evento);
+        h += campoTexto("aviso-sede","#Sede", a.sede);
+        h += campoTexto("aviso-responsable","Responsable", a.responsable);
+        h += '<div class="flex flex-col gap-1"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Estado</label><select id="aviso-estado" class="form-select w-full font-body-md text-body-sm px-3 py-2 bg-surface-container-lowest border border-outline rounded focus:border-secondary focus:ring-1 focus:ring-secondary outline-none"><option value="Cargado"'+(a.estado==="Cargado"?' selected':'')+'>Cargado</option><option value="Publicado"'+(a.estado==="Publicado"?' selected':'')+'>Publicado</option></select></div>';
+        h += campoFecha("aviso-fecha-emision","Fecha de emisión", a.fecha_emision);
+        h += campoFecha("aviso-valido-desde","Válido desde", a.valido_desde);
+        h += campoFecha("aviso-valido-hasta","Válido hasta", a.valido_hasta);
+        h += campoFecha("aviso-proxima-actualizacion","Próxima actualización", a.proxima_actualizacion);
+        h += '<div class="flex flex-col gap-1 md:col-span-2"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Departamentos alertados</label><textarea id="aviso-departamentos" rows="2" class="w-full px-3 py-2 bg-surface-container-lowest border border-outline rounded focus:border-secondary focus:ring-1 focus:ring-secondary outline-none text-body-sm">'+esc(a.departamentos_alertados)+'</textarea></div>';
+        h += '</div>';
+
+        h += '<h4 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider mb-2">Perspectivas por región</h4>';
+        for(var i=0;i<REGIONES_AVISO.length;i++){
+            var reg = REGIONES_AVISO[i];
+            var txt = (a.perspectivas && a.perspectivas[reg]) || "";
+            h += '<div class="mb-3"><label class="font-body-md text-body-sm font-bold text-on-surface">'+reg+'</label><textarea id="aviso-persp-'+reg+'" rows="3" maxlength="1000" class="w-full px-3 py-2 bg-surface-container-lowest border border-outline rounded focus:border-secondary focus:ring-1 focus:ring-secondary outline-none text-body-sm">'+esc(txt)+'</textarea><div class="text-right text-xs font-data-mono text-on-surface-variant" id="aviso-persp-count-'+reg+'">'+txt.length+'/1000</div></div>';
+        }
+
+        h += '<h4 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider mb-2">Detalles técnicos por región</h4>';
+        h += '<div class="overflow-x-auto mb-4"><table class="w-full text-body-sm border-collapse"><thead><tr class="bg-surface-container-low text-on-surface-variant font-label-caps text-label-caps"><th class="p-2 text-left">Región</th><th class="p-2 text-left">Tipo de precipitación</th><th class="p-2 text-left">Máx. cantidad PP (mm/24h)</th><th class="p-2 text-left">Probabilidad</th><th class="p-2 text-left">Fenómenos asociados</th></tr></thead><tbody>';
+        for(var j=0;j<REGIONES_AVISO.length;j++){
+            var r = REGIONES_AVISO[j];
+            var dt = (a.detalles && a.detalles[r]) || {};
+            h += '<tr class="border-b border-outline-variant/40"><td class="p-2 font-bold text-on-surface">'+r+'</td>';
+            h += '<td class="p-2"><input id="aviso-dt-'+r+'-tipo" type="text" class="w-full font-body-sm text-body-sm px-2 py-1 bg-surface-container-lowest border border-outline rounded focus:border-secondary outline-none" value="'+esc(dt.tipo_precipitacion||"")+'"></td>';
+            h += '<td class="p-2"><input id="aviso-dt-'+r+'-pp" type="number" min="0" class="w-20 font-data-mono text-body-sm px-2 py-1 bg-surface-container-lowest border border-outline rounded focus:border-secondary outline-none" value="'+esc(dt.max_cantidad_pp||"")+'"></td>';
+            h += '<td class="p-2"><select id="aviso-dt-'+r+'-prob" class="form-select font-body-sm text-body-sm px-2 py-1 bg-surface-container-lowest border border-outline rounded focus:border-secondary outline-none"><option value="A"'+(dt.probabilidad==="A"?' selected':'')+'>A - Alta (&gt;60%)</option><option value="M"'+(dt.probabilidad!=="A"?' selected':'')+'>M - Moderada (40-60%)</option></select></td>';
+            h += '<td class="p-2"><input id="aviso-dt-'+r+'-fen" type="text" class="w-full font-body-sm text-body-sm px-2 py-1 bg-surface-container-lowest border border-outline rounded focus:border-secondary outline-none" value="'+esc(dt.fenomenos_asociados||"")+'"></td>';
+            h += '</tr>';
+        }
+        h += '</tbody></table></div>';
+
+        h += '<div class="mb-4"><label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Mapa del aviso</label>';
+        h += '<div class="flex items-center gap-4 mt-2">';
+        h += '<img id="aviso-mapa-preview" class="w-32 h-32 object-cover rounded border border-outline-variant'+(a.mapa_url?'':' hidden')+'" src="'+esc(a.mapa_url)+'" alt="Mapa del aviso"/>';
+        h += '<div class="flex flex-col gap-2">';
+        h += '<input id="aviso-mapa-file" type="file" accept="image/*" class="text-body-sm text-on-surface-variant"/>';
+        h += '<button type="button" id="aviso-mapa-quitar" class="text-error text-body-sm font-body-sm flex items-center gap-1'+(a.mapa_url?'':' hidden')+'"><span class="material-symbols-outlined text-sm">delete</span> Quitar imagen</button>';
+        h += '</div></div></div>';
+
+        h += '<div class="flex justify-end gap-2 border-t border-outline-variant pt-4">';
+        h += '<button type="button" id="aviso-form-cancel-btn" class="bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low px-4 py-2 rounded flex items-center gap-2 border border-outline font-title-sm text-body-sm">Cancelar</button>';
+        h += '<button type="button" id="aviso-form-save" class="bg-primary text-on-primary hover:bg-primary-container px-4 py-2 rounded flex items-center gap-2 font-title-sm text-body-sm border border-primary"><span class="material-symbols-outlined text-sm">save</span> Guardar Aviso</button>';
+        h += '</div>';
+        return h;
+    }
+
+    function abrirFormAviso(id){
+        var a = null;
+        if(id){
+            for(var i=0;i<state.avisos.length;i++){ if(state.avisos[i].id===id){ a = state.avisos[i]; break; } }
+        }
+        if(!a) a = avisoDefault();
+        avisoFormState.editingId = id || null;
+        avisoFormState.mapaTmp = a.mapa_url || "";
+        document.getElementById("avisos-form-panel").innerHTML = renderAvisoFormHTML(a);
+        document.getElementById("avisos-form-panel").classList.remove("hidden");
+        document.getElementById("avisos-listado").classList.add("hidden");
+        document.getElementById("avisos-form-panel").scrollIntoView({behavior:"smooth", block:"start"});
+        var fileInput = document.getElementById("aviso-mapa-file");
+        if(fileInput){
+            fileInput.addEventListener("change", function(ev){
+                var file = ev.target.files && ev.target.files[0];
+                if(!file) return;
+                var reader = new FileReader();
+                reader.onload = function(){ avisoFormState.mapaTmp = String(reader.result); actualizarPreviewMapa(); };
+                reader.readAsDataURL(file);
+            });
+        }
+        var btnQuitar = document.getElementById("aviso-mapa-quitar");
+        if(btnQuitar){
+            btnQuitar.addEventListener("click", function(){ avisoFormState.mapaTmp = ""; actualizarPreviewMapa(); });
+        }
+    }
+
+    function actualizarPreviewMapa(){
+        var img = document.getElementById("aviso-mapa-preview");
+        var btn = document.getElementById("aviso-mapa-quitar");
+        if(avisoFormState.mapaTmp){
+            if(img){ img.src = avisoFormState.mapaTmp; img.classList.remove("hidden"); }
+            if(btn) btn.classList.remove("hidden");
+        } else {
+            if(img) img.classList.add("hidden");
+            if(btn) btn.classList.add("hidden");
+        }
+    }
+
+    function cerrarFormAviso(){
+        document.getElementById("avisos-form-panel").classList.add("hidden");
+        document.getElementById("avisos-listado").classList.remove("hidden");
+        avisoFormState.editingId = null;
+        avisoFormState.mapaTmp = "";
+    }
+
+    function guardarFormAviso(){
+        var editando = !!avisoFormState.editingId;
+        var a = null;
+        if(avisoFormState.editingId){
+            for(var i=0;i<state.avisos.length;i++){ if(state.avisos[i].id===avisoFormState.editingId){ a = state.avisos[i]; break; } }
+        }
+        if(!a){ a = avisoDefault(); state.avisos.push(a); }
+        function g(id){ var el = document.getElementById(id); return el ? el.value : ""; }
+        a.codigo = g("aviso-codigo").trim();
+        a.titulo = g("aviso-titulo").trim();
+        a.evento = g("aviso-evento").trim();
+        a.sede = g("aviso-sede").trim();
+        a.responsable = g("aviso-responsable").trim();
+        a.estado = g("aviso-estado");
+        a.departamentos_alertados = g("aviso-departamentos").trim();
+        function fe(id){ var el = document.getElementById(id); return (el && el.value) ? new Date(el.value) : null; }
+        var feEmision = fe("aviso-fecha-emision");
+        var vDesde = fe("aviso-valido-desde");
+        var vHasta = fe("aviso-valido-hasta");
+        var pAct = fe("aviso-proxima-actualizacion");
+        if(feEmision) a.fecha_emision = feEmision;
+        if(vDesde) a.valido_desde = vDesde;
+        if(vHasta) a.valido_hasta = vHasta;
+        if(pAct) a.proxima_actualizacion = pAct;
+        for(var j=0;j<REGIONES_AVISO.length;j++){
+            var r = REGIONES_AVISO[j];
+            if(!a.perspectivas[r]) a.perspectivas[r] = "";
+            a.perspectivas[r] = g("aviso-persp-"+r).trim();
+            if(!a.detalles[r]) a.detalles[r] = {};
+            a.detalles[r].tipo_precipitacion = g("aviso-dt-"+r+"-tipo").trim();
+            a.detalles[r].max_cantidad_pp = g("aviso-dt-"+r+"-pp").trim();
+            a.detalles[r].probabilidad = g("aviso-dt-"+r+"-prob");
+            a.detalles[r].fenomenos_asociados = g("aviso-dt-"+r+"-fen").trim();
+        }
+        a.mapa_url = avisoFormState.mapaTmp;
+        if(!a.codigo){ toast("El código es obligatorio","warning"); return; }
+        if(!a.titulo){ toast("El título es obligatorio","warning"); return; }
+        writeAvisos(state.avisos);
+        cerrarFormAviso();
+        renderAvisos();
+        toast(editando ? "Aviso actualizado" : "Aviso creado","success");
+    }
+
+    function eliminarAviso(id){
+        var a = null;
+        for(var i=0;i<state.avisos.length;i++){ if(state.avisos[i].id===id){ a = state.avisos[i]; break; } }
+        if(!a) return;
+        if(!confirm("¿Eliminar el aviso "+a.codigo+"?")) return;
+        state.avisos = state.avisos.filter(function(x){ return x.id!==id; });
+        writeAvisos(state.avisos);
+        renderAvisos();
+        toast("Aviso eliminado","warning");
+    }
+
+    // ----- Previsualización (Ver) -----
+    function verAviso(id){
+        var a = null;
+        for(var i=0;i<state.avisos.length;i++){ if(state.avisos[i].id===id){ a = state.avisos[i]; break; } }
+        if(!a) return;
+        var overlay = document.getElementById("aviso-preview-overlay");
+        var panel = document.getElementById("aviso-preview-panel");
+        panel.innerHTML = renderAvisoDetalleHTML(a);
+        overlay.style.display = "flex";
+        overlay.style.alignItems = "center";
+        overlay.style.justifyContent = "center";
+    }
+
+    function cerrarAvisoPreview(){
+        var overlay = document.getElementById("aviso-preview-overlay");
+        overlay.style.display = "none";
+        document.getElementById("aviso-preview-panel").innerHTML = "";
+    }
+
+    function renderAvisoDetalleHTML(a){
+        var nivel = avisoNivel(a);
+        var h = '<div class="p-6">';
+        h += '<div class="flex items-center justify-between mb-2">';
+        h += '<h3 class="font-headline-md text-title-sm text-primary font-bold">'+esc(a.codigo||"-")+'</h3>';
+        h += '<button type="button" onclick="window._cerrarAvisoPreview()" class="text-on-surface-variant hover:text-error p-1"><span class="material-symbols-outlined">close</span></button>';
+        h += '</div>';
+        h += '<p class="text-body-md font-bold text-on-surface mb-3">'+esc(a.titulo||"-")+'</p>';
+        h += '<div class="flex flex-wrap items-center gap-2 mb-4 text-body-sm">';
+        h += '<span class="inline-block px-2 py-0.5 rounded text-xs font-bold bg-green-100 text-green-800 border border-green-300 dark:bg-green-900/40 dark:text-green-300">'+esc(a.estado)+'</span>';
+        h += '<span class="inline-block px-2 py-0.5 rounded text-xs font-bold '+(nivel==="Alta"?'bg-error/10 text-error border border-error/30':'bg-yellow-100 text-yellow-800 border border-yellow-300 dark:bg-yellow-900/40 dark:text-yellow-300')+'">Nivel '+esc(nivel)+'</span>';
+        h += '<span class="text-on-surface-variant">Sede: <strong class="text-on-surface">'+esc(a.sede||"-")+'</strong></span>';
+        h += '<span class="text-on-surface-variant">Evento: <strong class="text-on-surface">'+esc(a.evento||"-")+'</strong></span>';
+        h += '<span class="text-on-surface-variant">Responsable: <strong class="text-on-surface">'+esc(a.responsable||"-")+'</strong></span>';
+        h += '</div>';
+        h += '<div class="grid grid-cols-2 md:grid-cols-4 gap-2 mb-4 text-body-sm">';
+        h += '<div class="text-on-surface-variant">Emisión: <strong class="text-on-surface font-data-mono">'+esc(fmtDateTime(new Date(a.fecha_emision)))+'</strong></div>';
+        h += '<div class="text-on-surface-variant">Válido: <strong class="text-on-surface font-data-mono">'+esc(fmtFechaShort(new Date(a.valido_desde)))+' → '+esc(fmtFechaShort(new Date(a.valido_hasta)))+'</strong></div>';
+        h += '<div class="text-on-surface-variant">Próx. actualización: <strong class="text-on-surface font-data-mono">'+esc(fmtDateTime(new Date(a.proxima_actualizacion)))+'</strong></div>';
+        h += '<div class="text-on-surface-variant">Deptos alertados: <strong class="text-on-surface">'+esc(a.departamentos_alertados||"-")+'</strong></div>';
+        h += '</div>';
+        if(a.mapa_url){
+            h += '<img src="'+esc(a.mapa_url)+'" alt="Mapa" class="w-full max-h-64 object-cover rounded border border-outline-variant mb-4"/>';
+        }
+        h += '<h4 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider mb-2">Perspectivas</h4>';
+        for(var i=0;i<REGIONES_AVISO.length;i++){
+            var reg = REGIONES_AVISO[i];
+            h += '<div class="mb-2"><span class="font-bold text-on-surface">'+reg+': </span><span class="text-on-surface-variant">'+esc((a.perspectivas&&a.perspectivas[reg])||"-")+'</span></div>';
+        }
+        h += '<h4 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider mb-2 mt-4">Detalles técnicos</h4>';
+        h += '<div class="overflow-x-auto"><table class="w-full text-body-sm border-collapse"><thead><tr class="bg-surface-container-low text-on-surface-variant font-label-caps text-label-caps"><th class="p-2 text-left">Región</th><th class="p-2 text-left">Tipo de precipitación</th><th class="p-2 text-left">Máx. PP (mm/24h)</th><th class="p-2 text-left">Probabilidad</th><th class="p-2 text-left">Fenómenos asociados</th></tr></thead><tbody>';
+        for(var j=0;j<REGIONES_AVISO.length;j++){
+            var r = REGIONES_AVISO[j];
+            var dt = (a.detalles&&a.detalles[r])||{};
+            h += '<tr class="border-b border-outline-variant/40"><td class="p-2 font-bold text-on-surface">'+r+'</td>';
+            h += '<td class="p-2 text-on-surface-variant">'+esc(dt.tipo_precipitacion||"-")+'</td>';
+            h += '<td class="p-2 text-on-surface-variant">'+esc(dt.max_cantidad_pp||"-")+'</td>';
+            h += '<td class="p-2 text-on-surface-variant">'+esc(dt.probabilidad||"-")+'</td>';
+            h += '<td class="p-2 text-on-surface-variant">'+esc(dt.fenomenos_asociados||"-")+'</td></tr>';
+        }
+        h += '</tbody></table></div>';
+        h += '</div>';
+        return h;
+    }
+
     function init(){
         initDarkMode();
         if(!loadForecast()){
             initForecastData();
+        }
+        if(!state.avisos){
+            var list = readAvisos();
+            if(!list){ list = [avisoEjemplo()]; writeAvisos(list); }
+            state.avisos = list;
         }
         renderAll();
         setupEvents();
